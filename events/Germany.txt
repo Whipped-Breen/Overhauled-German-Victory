@@ -7251,6 +7251,8 @@ country_event = {
 			base = 1
 		}
 		FROM = { puppet = ROOT }
+		
+		if = { limit = { owns_state = 46 } give_resource_rights = { receiver = FROM state = 46 } }
 	}
 	option = { 
 		name = germany_plus.1.b
@@ -7576,12 +7578,8 @@ country_event = {
 			}
 		}
 		trigger = {
-			IRQ = {
-				is_puppet = no
-			}
-			IRQ = {
-				has_war_with = ENG
-			}
+			IRQ = { is_puppet = no }
+			IRQ = { has_war_with = ENG }
 			IRQ = {
 				any_other_country = {
 					is_in_faction_with = ENG
@@ -7628,23 +7626,19 @@ country_event = {
 				transfer_state = 266			
 				transfer_state = 418
 				transfer_state = 416
+				transfer_state = 417
 				SOV = { set_autonomy = { target = new_country autonomy_state = autonomy_collaboration_government } }
 			}
 		}
 		hidden_effect = {
 			PER = {
-				set_victory_points = {
-					province = 8117
-					value = 10
-				}
+				set_victory_points = { province = 8117 value = 10 }
 				add_country_leader_role = {
 					character = "PER_reza_shah_pahlavi"
-					country_leader = {
-						ideology=gen_nazism
-						expire="1965.1.1"
-					}
+					country_leader = { ideology=gen_nazism expire="1965.1.1" }
 					promote_leader = yes
 				}
+				transfer_units_fraction = { target = new_country size = 0.4 }
 			}
 		}
 	}
@@ -7665,12 +7659,8 @@ country_event = {
 			}
 		}
 		trigger = {
-			PER = {
-				is_puppet = no
-			}
-			PER = {
-				has_war_with = ENG
-			}
+			PER = { is_puppet = no }
+			PER = { has_war_with = ENG }
 			PER = {
 				any_other_country = {
 					is_in_faction_with = ENG
@@ -7711,7 +7701,8 @@ country_event = {
 		}
 		SOV = {
 			hidden_effect = { AFG = { set_variable = { collaboration_formed_by = SOV } } }
-			set_autonomy = { target = AFG autonomy_state = autonomy_collaboration_government }
+			annex_country = { target = AFG transfer_troops = yes }
+			release_autonomy = { target = AFG autonomy_state = autonomy_collaboration_government }
 		}
 	}
 	
@@ -7729,21 +7720,15 @@ country_event = {
 			}
 		}
 		trigger = {
-			AFG = {
-				is_puppet = no
-			}
-			AFG = {
-				has_war_with = ENG
-			}
+			AFG = { is_puppet = no }
+			AFG = { has_war_with = ENG }
 			AFG = {
 				any_other_country = {
 					is_in_faction_with = ENG
 					has_war_with = AFG
 				}
 			}
-			ENG = {
-				is_faction_leader = yes
-			}
+			ENG = { is_faction_leader = yes }
 		}
 		ENG = { add_to_faction = AFG }
 		AFG = {
@@ -7919,9 +7904,7 @@ country_event = {
 
 	is_triggered_only = yes
 
-	immediate  = {
-		set_global_flag = axis_occupation_yugoslavia
-	}
+	immediate  = { set_global_flag = axis_occupation_yugoslavia }
 	
 	option = {
 		name = germany_plus.13.a
@@ -7939,7 +7922,6 @@ country_event = {
 				start_civil_war = {
 					ideology = fascism
 					size = 1
-
 					hidden_effect = { set_capital = { state = 109 } }
 				}
 			}
@@ -7963,10 +7945,7 @@ country_event = {
 			}
 		}
 		random_other_country = {
-			limit = {
-				original_tag = CRO
-				is_subject_of = GER
-			}
+			limit = { original_tag = CRO is_subject_of = GER }
 			set_state_controller = 104
 			set_state_controller = 804
 			hidden_effect = {
@@ -7980,16 +7959,14 @@ country_event = {
 		set_state_controller = 764
 		ITA = {
 			if = {
-				limit = {
-					has_war_with = YUG
-					NOT = {
-						owns_state = 105
-						owns_state = 802
-					}
-				}
-				set_state_controller = 105
+				limit = { has_war_with = YUG }
 				set_state_controller = 853
-				hidden_effect = { add_state_claim = 105 }
+				hidden_effect = { add_state_claim = 853 }
+				if = {
+					limit = { MNT = { exists = no } }
+					set_state_controller = 105
+					hidden_effect = { add_state_claim = 105 }
+				}
 				if = {
 					limit = { ALB = { is_subject_of = ITA } }
 					ALB = { set_state_controller = 802 }
@@ -8002,17 +7979,13 @@ country_event = {
 		}
 		HUN = {
 			if = {
-				limit = {
-					has_war_with = YUG
-				}
+				limit = { has_war_with = YUG }
 				set_state_controller = 45
 			}
 		}
 		BUL = {
 			if = {
-				limit = {
-					has_war_with = YUG
-				}
+				limit = { has_war_with = YUG }
 				set_state_controller = 803
 				set_state_controller = 106
 			}
@@ -8046,27 +8019,16 @@ country_event = {
 		}
 		HUN = {
 			if = {
-				limit = {
-					has_war_with = YUG
-				}
+				limit = { has_war_with = YUG }
 				set_state_controller = 45
 			}
-		#	else = {
-		#		transfer_state = 45
-		#	}
 		}
 		BUL = {
 			if = {
-				limit = {
-					has_war_with = YUG
-				}
+				limit = { has_war_with = YUG }
 				set_state_controller = 803
 				set_state_controller = 106
 			}
-		#	else = {
-		#		transfer_state = 803
-		#		transfer_state = 106
-		#	}
 		}
 	}
 }
@@ -8101,15 +8063,10 @@ country_event = {
 			}
 		}
 		GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_satellite } }
-		PER = {
-			add_country_leader_role = {
-				character = "PER_reza_shah_pahlavi"
-				country_leader = {
-					ideology=gen_nazism
-					expire="1965.1.1"
-				}
-				promote_leader = yes
-			}
+		add_country_leader_role = {
+			character = "PER_reza_shah_pahlavi"
+			country_leader = { ideology=gen_nazism expire="1965.1.1" }
+			promote_leader = yes
 		}
 	}
 	option = { 

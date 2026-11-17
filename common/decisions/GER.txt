@@ -934,7 +934,6 @@ GER_reichskommissariats = {
 			create_dynamic_country = {
 				original_tag = SOV
 				set_temp_variable = { new_reichskommissariat = this }
-
 				every_core_state = {
 					limit = {
 						OR = {
@@ -975,6 +974,8 @@ GER_reichskommissariats = {
 							state = 827
 							state = 828
 							state = 821
+							state = 652
+							state = 582
 						}
 					}
 					remove_core_of = new_reichskommissariat
@@ -995,8 +996,7 @@ GER_reichskommissariats = {
 						ideology = nazism
 					}
 					set_capital = { state = 219 }
-					load_focus_tree = reichskommissariat_focus 
-					inherit_technology = GER
+					load_focus_tree = reichskommissariat_focus
 					add_ideas = war_economy
 					if = {
 						limit = { has_dlc = "La Resistance" }
@@ -1114,6 +1114,8 @@ GER_reichskommissariats = {
 				add_state_core = 833
 				add_state_core = 399
 				add_state_core = 256
+				add_state_core = 652
+				add_state_core = 582
 				GER = { release_autonomy = { target = PREV autonomy_state = autonomy_reichskommissariat } }
 				every_core_state = {
 					limit = { is_fully_controlled_by = GER }
@@ -1297,44 +1299,6 @@ GER_reichskommissariats = {
 			}
 		}
 	}
-#	GER_reichsprotectorate_brittany = {
-#
-#		icon = ger_reichskommissariats
-#
-#		available = {
-#			14 = { CONTROLLER = { OR = { tag = GER AND = { original_tag = FRA is_in_faction_with = GER } } } }
-#		}
-#
-#		cost = 25
-#
-#		ai_will_do = {
-#			factor = 0
-#			modifier = {
-#				add = 1
-#				ENG = { has_capitulated = yes }
-#			}
-#		}
-#
-#		visible = {
-#			has_completed_focus = GER_form_the_reichskommissariats
-#			has_government = fascism
-#			NOT = { country_exists = BRI }
-#		}
-#
-#		complete_effect = {
-#			hidden_effect = {
-#				BRI = {
-#					inherit_technology = FRA
-#					set_politics = { ruling_party = ROOT elections_allowed = no }
-#				}
-#			}
-#			random_country = {
-#				limit = { controls_state = 14 }
-#				release_on_controlled = BRI
-#				GER = { set_autonomy = { target = BRI autonomy_state = autonomy_reichsprotectorate freedom_level = 0.1 } }
-#			}
-#		}
-#	}
 	GER_reichskommissariat_burgund = {
 
 		icon = ger_reichskommissariats
@@ -2397,7 +2361,7 @@ GER_aid_hun_rom_democratic_civil_war = {
 
 }
 
-GER_takeover_hun_rom_bul_margarethe = {
+GER_takeover_margarethe = {
 	
 	GER_margarethe_hun = {
 		

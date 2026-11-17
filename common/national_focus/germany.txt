@@ -2751,7 +2751,7 @@ focus_tree = {
 		}
 		
 		completion_reward = {
-			unlock_decision_category_tooltip = GER_takeover_hun_rom_bul_margarethe
+			unlock_decision_category_tooltip = GER_takeover_margarethe
 		}
 	}
 
@@ -3281,9 +3281,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_extra_tech_slot
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -3698,9 +3696,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = GER_soviet_ally
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 		completion_reward = {
 			TUR = { country_event = { id = germany.79 days = 1 } }
 		}
@@ -4067,9 +4063,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = GER_ussr_war_goal
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 
 		available_if_capitulated = no
 		completion_reward = {
@@ -4089,9 +4083,7 @@ focus_tree = {
 						}
 						GER = { is_faction_leader = yes }
 					}
-					TUR = {
-						country_event = generic.5
-					}
+					TUR = { country_event = generic.5 }
 					add_ai_strategy = {
 						type = alliance
 						id = "GER"
@@ -4157,9 +4149,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_turkey_friend
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 
 		available_if_capitulated = no
 		completion_reward = {
@@ -4202,9 +4192,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_iraq
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 
 		available_if_capitulated = no
 		completion_reward = {
@@ -4268,9 +4256,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_persia_friend
 		cost = 5
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 
 		available_if_capitulated = no
 		completion_reward = {
@@ -4305,9 +4291,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = GER_form_the_reichskommissariats
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 
 		available_if_capitulated = no
 		completion_reward = {
@@ -6499,9 +6483,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_plan_z
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 		completion_reward = {
 			DEN = {
 				add_opinion_modifier = { target = GER modifier = ger_naval_intimidation_focus }
@@ -6630,9 +6612,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_denmark_friend
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 		completion_reward = {
 			HOL = {
 				add_opinion_modifier = { target = GER modifier = ger_naval_intimidation_focus }
@@ -6693,9 +6673,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_norway_friend
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 		completion_reward = {
 			SWE = {
 				add_opinion_modifier = { target = GER modifier = ger_naval_intimidation_focus }
@@ -6826,9 +6804,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = GER_anschluss
 		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
+		ai_will_do = { factor = 1 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			add_named_threat = { threat = 2 name = GER_demand_slovenia_threat }

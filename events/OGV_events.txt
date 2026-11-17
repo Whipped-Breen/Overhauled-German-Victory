@@ -93,15 +93,6 @@ country_event = {
 					navy_ratio = 0.0
 					air_ratio = 0.6
 				}
-				881 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
-				transfer_units_fraction= {
-					target = KAZ
-					size = 0.05
-					stockpile_ratio = 0.1
-					army_ratio = 0.06
-					navy_ratio = 0.0
-					air_ratio = 0.1
-				}
 				transfer_units_fraction= { target = FER size = 0.0 navy_ratio = 0.2 }
 			}
 			MAN = {
@@ -123,7 +114,7 @@ country_event = {
 					limit = { OR = { is_core_of = MON state = 329 } }
 					MEN = { add_state_core = PREV transfer_state = PREV }
 				}
-				MEN = { set_capital = { state = 330 } }
+				MEN = { set_capital = { state = 330 } diplomatic_relation = { country = BYA relation = military_access } }
 			}
 			else_if = {
 				limit = { MAN = { owns_state = 611 owns_state = 612 has_capitulated = no } }
@@ -131,6 +122,10 @@ country_event = {
 					limit = { OR = { is_core_of = MON state = 329 } }
 					MAN = { add_state_core = PREV transfer_state = PREV }
 				}
+				MAN = { diplomatic_relation = { country = BYA relation = military_access } }
+			}
+			else = {
+				every_state = { limit = { OR = { is_core_of = MON state = 329 } } add_core_of = MEN }
 			}
 			SOV = {
 				every_character = { limit = { has_character_flag = SOV_exiled_flag is_navy_leader = yes } clr_character_flag = SOV_exiled_flag }
@@ -139,55 +134,35 @@ country_event = {
 			JAP = {
 				if = {
 					limit = { is_subject = no }
+					diplomatic_relation = { country = BYA relation = military_access }
 					puppet = FER
-					division_template = {
-						name = "Siberia Division"
-						division_names_group = JAP_INF_01
-						priority = 1
-						regiments = {
-							infantry = { x = 0 y = 0 }
-							infantry = { x = 0 y = 1 }
-							infantry = { x = 1 y = 0 }
-							infantry = { x = 1 y = 1 }
-						}
-						support = { engineer = { x = 0 y = 0 } }
-					}
-					every_state = { 
-						limit = { is_owned_by = FER } 
-						create_unit = { division = "division_template = \"Siberia Division\" start_experience_factor = 0.1" owner = JAP }
-					}
 					FER = {
 						set_politics = { ruling_party = ROOT }
-						add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = SOV }
-						create_country_leader = {
-							name = "Grigory Semyonov"
-							desc = "POLITICS_GRIGORY_SEMYONOV_DESC"
-							picture = GFX_portrait_SOV_grigory_semyonov
-							expire = "1965.1.1"
-							ideology = conservatism
-							traits = {}
-						}
-						create_country_leader = {
-							name = "Grigory Semyonov"
-							desc = "POLITICS_GRIGORY_SEMYONOV_DESC"
-							picture = GFX_portrait_SOV_grigory_semyonov
-							expire = "1965.1.1"
-							ideology = fascism_ideology
-							traits = {}
-						}
-						create_country_leader = {
-							name = "Grigory Semyonov"
-							desc = "POLITICS_GRIGORY_SEMYONOV_DESC"
-							picture = GFX_portrait_SOV_grigory_semyonov
-							expire = "1965.1.1"
-							ideology = despotism
-							traits = {}
+						add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+						MAN = { SOV_grigory_semyonov = { set_nationality = FER } }
+						if = {
+							limit = { has_character = SOV_grigory_semyonov }
+							add_country_leader_role = {
+								character = "SOV_grigory_semyonov"
+								country_leader = { ideology=conservatism expire="1965.1.1" }
+								promote_leader = yes
+							}
+							add_country_leader_role = {
+								character = "SOV_grigory_semyonov"
+								country_leader = { ideology=fascism_ideology expire="1965.1.1" }
+								promote_leader = yes
+							}
+							add_country_leader_role = {
+								character = "SOV_grigory_semyonov"
+								country_leader = { ideology=despotism expire="1965.1.1" }
+								promote_leader = yes
+							}
 						}
 					}
 				}
 			}
 			if = {
-				limit = { country_exists = FIN SOV = { owns_state = 146 } }
+				limit = { FIN = { exists = yes NOT = { has_war_with = SOV } } SOV = { owns_state = 146 } }
 				FIN = { transfer_state = 146 }
 			}
 		}
@@ -197,22 +172,21 @@ country_event = {
 		name = OGV_soviet.1.a
 	}
 }
-
-# Britain
+# UK
 
 country_event = {
 	id = OGV_britain.1
 	title = OGV_britain.1.t
 	desc = OGV_britain.1.desc
-	picture = GFX_report_event_generic_sign_treaty2
+	picture = GFX_report_event_ANZAC_day
 
 	is_triggered_only = yes
+	
+	immediate = { set_country_flag = OGV_britain_1_flag }
 
 	option = {
 		name = OGV_britain.1.a
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 		if = {
 			limit = { NOT = { CAN = { has_war_with = GER } } }
 			CAN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
@@ -226,9 +200,7 @@ country_event = {
 	}
 	option = {
 		name = OGV_britain.1.b
-		ai_chance = {
-			base = 0
-		}
+		ai_chance = { base = 0 }
 		if = {
 			limit = { NOT = { CAN = { has_war_with = GER } } }
 			CAN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
@@ -242,9 +214,69 @@ country_event = {
 		set_country_flag = ENG_collaborator_flag
 		custom_effect_tooltip = collaborator_tooltip
 	}
+	option = {
+		name = OGV_britain.1.c
+		ai_chance = { base = 1 }
+		ENG = {
+			set_autonomy = { target = CAN autonomy_state = autonomy_free }
+			set_autonomy = { target = AST autonomy_state = autonomy_free }
+			set_autonomy = { target = NZL autonomy_state = autonomy_free }
+			set_autonomy = { target = SAF autonomy_state = autonomy_free }
+			set_autonomy = { target = RAJ autonomy_state = autonomy_free }
+		}
+		CAN = {
+			create_faction = "ENG_commonwealth_of_nations"
+			add_to_faction = SAF
+			add_to_faction = AST
+			add_to_faction = NZL
+			add_to_faction = RAJ
+		}
+		GER = {
+			white_peace = CAN
+			white_peace = AST
+			white_peace = NZL
+			white_peace = SAF
+			white_peace = RAJ
+		}
+		hidden_effect = {
+			every_controlled_state = {
+				limit = { OR = { is_on_continent = north_america is_on_continent = south_america } }
+				CAN = { transfer_state = PREV }
+			}
+			every_controlled_state = {
+				limit = { OR = { is_on_continent = australia is_on_continent = asia } }
+				AST = { transfer_state = PREV }
+			}
+			every_controlled_state = {
+				limit = { is_on_continent = middle_east }
+				RAJ = { transfer_state = PREV }
+			}
+			every_controlled_state = {
+				limit = { is_on_continent = africa NOT = { is_core_of = EGY is_core_of = SUD is_core_of = KEN state = 548 } }
+				SAF = { transfer_state = PREV }
+			}
+			ENG = {
+				transfer_state = 453
+				transfer_state = 454
+				transfer_state = 455
+				transfer_state = 269
+			}
+			RAJ = { 
+				transfer_state = 422 
+				transfer_state = 281
+				transfer_state = 320
+			}
+			SAF = {
+				release_puppet = NGA
+				release_puppet = GHA
+				release_puppet = SIE
+				release_puppet = GAM
+			}
+			AST = { puppet = MAL puppet = INS }
+		}
+		news_event = { hours = 6 id = OGV_news.2 }
+	}
 }
-
-
 country_event = {
 	id = OGV_britain.2
 	title = OGV_britain.2.t
@@ -253,18 +285,13 @@ country_event = {
 
 	fire_only_once = yes
 
-	trigger = {
-		tag = GER
-		ENG = { surrender_progress > 0.4 }
-	}
+	trigger = { tag = GER ENG = { surrender_progress > 0.4 } }
 
 	mean_time_to_happen = { days = 2 }
 
 	option = { 
 		name = OGV_britain.2.a
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 		custom_effect_tooltip = british_puppet_regime_tooltip
 		hidden_effect = {
 			create_dynamic_country = {
@@ -277,11 +304,8 @@ country_event = {
 					picture = "Portrait_Britain_Edward_VIII.dds"
 					expire = "1965.1.1"
 					ideology = fascism_ideology
-					traits = {
-						autocratic_imperialist
-					}
+					traits = { autocratic_imperialist }
 				}
-				set_capital = { state = 126 }
 				transfer_state = 126
 				remove_state_core = 119
 				every_state = {
@@ -316,9 +340,7 @@ country_event = {
 				set_cosmetic_tag = ENG_british_reich
 				add_ideas = tot_economic_mobilisation
 				add_ideas = extensive_conscription
-				add_ideas = limited_exports
 				load_focus_tree = british_focus
-
 				complete_national_focus = limited_rearmament_focus
 				complete_national_focus = air_defense_focus
 				complete_national_focus = radar_focus
@@ -326,8 +348,6 @@ country_event = {
 				complete_national_focus = uk_empire_focus
 				complete_national_focus = uk_service_focus
 				complete_national_focus = uk_colonial_focus
-				complete_national_focus = uk_mediterranean_focus
-				complete_national_focus = uk_asia_focus
 				complete_national_focus = uk_commonwealth_focus
 				GER = {
 					set_autonomy = { target = event_target:british_reich autonomy_state = autonomy_satellite }
@@ -350,7 +370,9 @@ country_event = {
 							}
 						}
 					}
+					ENG_jfc_fuller = { set_nationality = event_target:british_reich }
 					ENG_john_beckett = { set_nationality = event_target:british_reich }
+					ENG_mary_sophia_allen = { set_nationality = event_target:british_reich }
 				}
 				if = {
 					limit = {
@@ -363,6 +385,13 @@ country_event = {
 						set_state_controller = 116
 						set_state_controller = 183
 					}
+				}
+				if = {
+					limit = { has_dlc = "La Resistance" has_intelligence_agency = no }
+					create_intelligence_agency = { name = "SS-GB" icon = "GFX_intelligence_agency_logo_uk" }
+					upgrade_intelligence_agency = upgrade_army_department
+					upgrade_intelligence_agency = upgrade_interrogation_techniques
+					upgrade_intelligence_agency = upgrade_passive_defense
 				}
 				set_popularities = {
 					fascism = 30
@@ -400,9 +429,7 @@ country_event = {
 	}
 	option = { 
 		name = OGV_britain.2.b
-		ai_chance = {
-			base = 0
-		}
+		ai_chance = { base = 0 }
 		create_wargoal = {
 			type = annex_everything
 			target = IRE
@@ -413,7 +440,6 @@ country_event = {
 		}
 	}
 }
-
 country_event = {
 	id = OGV_britain.3
 	title = OGV_britain.3.t
@@ -426,9 +452,7 @@ country_event = {
 	
 	option = { 
 		name = OGV_britain.3.a
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 		IRE = {
 			hidden_effect = {				
 				set_state_controller = 113
@@ -458,12 +482,9 @@ country_event = {
 	}
 	option = { 
 		name = OGV_britain.3.b
-		ai_chance = {
-			base = 0
-		}
+		ai_chance = { base = 0 }
 	}
 }
-
 country_event = {
 	id = OGV_britain.4
 	title = OGV_britain.4.t
@@ -488,9 +509,7 @@ country_event = {
 
 	option = { 
 		name = OGV_britain.4.a
-		ai_chance = {
-			base = 0
-		}
+		ai_chance = { base = 0 }
 		random_country = {
 			limit = {
 				controls_state = 121
@@ -524,12 +543,9 @@ country_event = {
 	}
 	option = { 
 		name = OGV_britain.4.b
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 	}
 }
-
 country_event = {
 	id = OGV_britain.5
 	title = OGV_britain.5.t
@@ -540,9 +556,7 @@ country_event = {
 
 	option = {
 		name = OGV_britain.5.a
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 		CAN = {
 			add_state_core = 696
 			transfer_state = 696
@@ -569,9 +583,7 @@ country_event = {
 	}
 	option = {
 		name = OGV_britain.5.b
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 		ENG = {
 			add_ideas = ENG_imperial_conscription_idea
 			add_legitimacy = 50
@@ -599,7 +611,6 @@ country_event = {
 		}
 	}
 }
-
 country_event = {
 	id = OGV_britain.6
 	title = OGV_britain.6.t
@@ -624,9 +635,7 @@ country_event = {
 
 	option = { 
 		name = OGV_britain.6.a
-		ai_chance = {
-			base = 0
-		}
+		ai_chance = { base = 0 }
 		random_country = {
 			limit = {
 				controls_state = 122
@@ -657,12 +666,9 @@ country_event = {
 	}
 	option = { 
 		name = OGV_britain.6.b
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 	}
 }
-
 # France
 
 country_event = {
@@ -675,17 +681,13 @@ country_event = {
 
 	option = {
 		name = OGV_france.1.a
-		ai_chance = {
-			base = 1
-		}
+		ai_chance = { base = 1 }
 		drop_cosmetic_tag = yes
 		set_cosmetic_tag = FRA_french_state
 		set_capital = { state = 16 }
 
 		if = {
-			limit = {
-				is_dynamic_country = yes
-			}
+			limit = { is_dynamic_country = yes }
 			remove_state_core = 28
 			remove_state_core = 735
 			GER = {
@@ -709,7 +711,6 @@ country_event = {
 		complete_national_focus = FRA_ban_communism
 	}
 }
-
 add_namespace = OGV_news
 
 news_event = {

@@ -72,14 +72,14 @@ debug_decisions = {
     GER_DEBUG_invasion_goals = {
 
 		available = {
-			NOT = {
-                has_completed_focus = GER_ussr_war_goal
-                has_completed_focus = GER_danzig_or_war
-                has_completed_focus = GER_around_maginot
-                has_completed_focus = GER_war_with_france
-                has_completed_focus = GER_operation_tannenbaum
-                has_completed_focus = GER_weserubung
-                has_completed_focus = GER_demand_slovenia
+			OR = {
+                NOT = { has_completed_focus = GER_ussr_war_goal }
+                NOT = { has_completed_focus = GER_danzig_or_war }
+                NOT = { has_completed_focus = GER_around_maginot }
+                NOT = { has_completed_focus = GER_war_with_france }
+                NOT = { has_completed_focus = GER_operation_tannenbaum }
+                NOT = { has_completed_focus = GER_weserubung }
+                NOT = { has_completed_focus = GER_demand_slovenia }
             }
 		}
 

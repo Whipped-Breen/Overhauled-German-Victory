@@ -33,7 +33,7 @@ siberian_nationalist_independence = {
 				}
 			}
 			if = {
-				limit = { owner = { not = { is_subject_of = JAP } } }
+				limit = { owner = { not = { tag = FER } } JAP = { is_subject = yes } }
 				create_unit = { division = "name = \"Independence Division\" division_template = \"Independence Division\" start_experience_factor = 0.05" owner = var:siberian_nationalist_country count = 1 }
 			}
 		}

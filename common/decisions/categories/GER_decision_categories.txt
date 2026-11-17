@@ -65,7 +65,7 @@ GER_aid_hun_rom_democratic_civil_war = {
 	}
 }
 
-GER_takeover_hun_rom_bul_margarethe = {
+GER_takeover_margarethe = {
 	icon = generic_foreign_policy
 	allowed = {
 		original_tag = GER
