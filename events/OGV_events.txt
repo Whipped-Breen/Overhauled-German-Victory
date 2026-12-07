@@ -55,6 +55,7 @@ country_event = {
 				add_state_core = 654
 				add_state_core = 565
 				add_state_core = 588
+				add_state_core = 655
 			}
 			WSI = { 
 				add_state_core = 579
@@ -326,12 +327,7 @@ country_event = {
 				set_politics = {
 					ruling_party = fascism
 					elections_allowed = no
-				}
-				set_popularities = {
-					fascism = 55
-					democratic = 44
-					communism = 1
-				}		
+				}			
 				
 				create_country_leader = {
 					name = "Edward VIII"
@@ -344,9 +340,9 @@ country_event = {
 					}
 				}
 				remove_ideas = { ENG_george_vi }
-				add_political_power = 450
-
 				set_capital = 126
+				add_political_power = 1000
+
 				transfer_state = 126
 				transfer_state = 125
 				transfer_state = 129
@@ -375,13 +371,37 @@ country_event = {
 				transfer_state = 720
 				transfer_state = 709
 				transfer_state = 659
+
 				remove_state_core = 119
+
+				unlock_national_focus = limited_rearmament_focus
+				unlock_national_focus = air_defense_focus
+				unlock_national_focus = shadow_scheme_focus
+				complete_national_focus = radar_focus
+				complete_national_focus = uk_empire_focus
+				complete_national_focus = uk_service_focus
+				complete_national_focus = uk_colonial_focus
+				complete_national_focus = ENG_enact_the_mosley_manifesto
 
 				set_cosmetic_tag = ENG_british_reich
 				add_ideas = war_economy
 				add_ideas = extensive_conscription
 				add_ideas = limited_exports
-				load_focus_tree = british_focus
+				load_focus_tree = { tree = british_focus keep_completed = yes }
+
+				GER = {
+					set_autonomy = { 
+						target = PREV 
+						autonomy_state = autonomy_satellite
+						freedom_level = 0.1
+					}
+					set_state_controller = 127
+				}
+				set_popularities = {
+					fascism = 55
+					democratic = 44
+					communism = 1
+				}
 				if = {
 					limit = {
 						ITA = { has_war_with = ENG }
@@ -400,12 +420,10 @@ country_event = {
 						navy_ratio = 0.85
 						air_ratio = 1.0
 					}
+					retire_ideology_leader = fascism
 					every_unit_leader = {
 						set_nationality = event_target:british_reich
 					}
-				}
-				GER = {
-					set_autonomy = { target = event_target:british_reich autonomy_state = autonomy_satellite }
 				}
 				every_unit_leader = {
 					limit = {
@@ -969,13 +987,13 @@ country_event = {
 	desc = OGV_france.1.desc
 	picture = GFX_report_event_german_parade_paris
 
-#	trigger = {
-#		original_tag = FRA
-#		has_government = fascism
-#		controls_state = 16
-#		26 = { is_capital = yes }
-#		16 = { is_capital = no }
-#	}
+	trigger = {
+		original_tag = FRA
+		has_government = fascism
+		controls_state = 16
+		26 = { is_capital = yes }
+		16 = { is_capital = no }
+	}
 
 	mean_time_to_happen = {
 		days = 2
@@ -988,7 +1006,9 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		
+		drop_cosmetic_tag = yes
+		set_cosmetic_tag = FRA_french_state
+		set_capital = 16
 	}
 }
 

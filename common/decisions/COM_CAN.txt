@@ -1,0 +1,30 @@
+political_actions = {
+
+	integrate_canada = {
+		
+		icon = eng_install_government
+
+		allowed = {
+			original_tag = ENG
+		}
+		
+		available = {
+			is_in_faction_with = CAN
+		}
+		
+		visible = {
+			has_country_flag = OGV_britain_5_a_flag
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+		
+		days_remove = 30
+
+		remove_effect = {
+			annex_country = { target = CAN transfer_troops = yes }
+			set_capital = 276
+		}
+	}
+}

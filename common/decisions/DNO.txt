@@ -1,0 +1,135 @@
+DNO_surrender = {
+	DNO_peace = {
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		available = {
+			OR = {
+				SOV = {
+					surrender_progress > 0.7
+				}
+				AND = {
+					SOV = { surrender_progress > 0.05 }
+					RKK = {is_puppet_of = GER}
+				}
+			}
+		}
+
+		visible = {
+			has_war = yes
+		}
+
+		cost = 0
+
+		days_remove = -1
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		modifier = {
+			forced_surrender_limit = -1.0
+		}
+
+		remove_effect = {
+
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = soviet_collapse_tooltip
+			hidden_effect = {
+				news_event = { days = 1 id = DNO_news.1 }
+				SOV = {
+					release = KAZ
+					release = KYR
+					release = TAJ
+					release = TMS
+					release = UZB
+					transfer_state = 407
+					transfer_state = 406
+					329 = { remove_core_of = SOV }
+					655 = { remove_core_of = SOV }
+				}
+				FAE = {
+					644 = { add_core_of = FAE }
+					574 = { add_core_of = FAE }
+					561 = { add_core_of = FAE }
+					574 = { add_core_of = FAE }
+					563 = { add_core_of = FAE }
+					564 = { add_core_of = FAE }
+					566 = { add_core_of = FAE }
+					408 = { add_core_of = FAE }
+					409 = { add_core_of = FAE }
+					560 = { add_core_of = FAE }
+					562 = { add_core_of = FAE }
+					637 = { add_core_of = FAE } 
+				}
+				ESI = {
+					516 = { add_core_of = ESI }
+					577 = { add_core_of = ESI }
+					576 = { add_core_of = ESI }
+					575 = { add_core_of = ESI }
+					567 = { add_core_of = ESI }
+					329 = { add_core_of = ESI }
+					568 = { add_core_of = ESI }
+					569 = { add_core_of = ESI }
+					578 = { add_core_of = ESI }
+					570 = { add_core_of = ESI }
+					40 = { add_core_of = ESI }
+					654 = { add_core_of = ESI }
+					565 = { add_core_of = ESI } 
+				}
+				WSI = { 
+					579 = { add_core_of = WSI }
+					580 = { add_core_of = WSI }
+					653 = { add_core_of = WSI }
+					403 = { add_core_of = WSI }
+					572 = { add_core_of = WSI }
+					583 = { add_core_of = WSI }
+					590 = { add_core_of = WSI }
+					571 = { add_core_of = WSI } 
+				}
+				SOV = { 
+					release = FAE 
+					release = ESI
+					release = WSI 
+				}
+				MAN = {
+					408 = { set_state_name = "Haishenwai" }
+					set_province_name = { id = 957 name = "Haishenwai"}
+					transfer_state = 408
+					transfer_state = 409
+					transfer_state = 657
+					transfer_state = 560
+					408 = { add_core_of = MAN }
+					409 = { add_core_of = MAN }
+					657 = { add_core_of = MAN }
+					560 = { add_core_of = MAN }
+				}
+				MEN = {
+					transfer_state = 330
+					transfer_state = 329
+					621 = { add_core_of = MEN }
+					330 = { add_core_of = MEN }
+					329 = { add_core_of = MEN }
+					set_capital = 330
+				}
+				OOS = {
+					transfer_state = 562
+					transfer_state = 637
+					562 = { add_core_of = OOS }
+					637 = { add_core_of = OOS }
+				}
+				JAP = {
+					transfer_state = 655
+					set_autonomy = { target = OOS autonomy_state = autonomy_wtt_imperial_protectorate
+				}
+				GEO = {
+					transfer_state = 406
+				}
+			}
+		}
+	}
+}

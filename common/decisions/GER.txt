@@ -487,21 +487,17 @@ GER_reichskommissariats = {
 
 					transfer_state = 110
 					GER = {
-						release = var:new_reichskommissariat
-						puppet = var:new_reichskommissariat
-						set_autonomy = { target = var:new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
 					}
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -563,14 +559,10 @@ GER_reichskommissariats = {
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -629,14 +621,10 @@ GER_reichskommissariats = {
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -763,14 +751,10 @@ GER_reichskommissariats = {
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -861,14 +845,10 @@ GER_reichskommissariats = {
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -956,14 +936,10 @@ GER_reichskommissariats = {
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -1137,14 +1113,10 @@ GER_reichskommissariats = {
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -1218,14 +1190,10 @@ GER_reichskommissariats = {
 					every_state = {
 						limit = {
 							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -1284,6 +1252,14 @@ GER_reichskommissariats = {
 					add_state_core = 249
 					add_state_core = 582
 					add_state_core = 652
+
+					hidden_effect = {
+						RKM = {
+							remove_state_core = 651
+							remove_state_core = 582
+							remove_state_core = 652
+						}
+					}
 					
 					load_focus_tree = reichskommissariat_focus 
 					add_ideas = war_economy
@@ -1307,15 +1283,11 @@ GER_reichskommissariats = {
 					}
 					every_state = {
 						limit = {
-							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							CONTROLLER = { OR = { tag = ROOT tag = RKM } }
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
-						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
 						}
 					}
 				}
@@ -1405,84 +1377,15 @@ GER_reichskommissariats = {
 					}
 					every_state = {
 						limit = {
-							is_fully_controlled_by = GER
-							is_core_of = event_target:new_reichskommissariat
+							CONTROLLER = { OR = { tag = ROOT is_subject_of = GER } }
+							is_core_of = new_reichskommissariat
 						}
 						var:new_reichskommissariat = {
 							set_state_controller = PREV
 						}
-						if = {
-							limit = { is_owned_by = GER }
-							transfer_state = PREV
-						}
 					}
 				}
 				custom_effect_tooltip = GER_new_reichskommissariat_MEK_tt
-			}
-		}
-	}
-	GER_reichskommissariat_skandinavien = {
-
-		icon = ger_reichskommissariats
-
-		available = {
-			any_country = { original_tag = NOR is_subject_of = ROOT }
-			any_country = { original_tag = SWE is_subject_of = ROOT }
-			any_country = { original_tag = DEN is_subject_of = ROOT }
-		}
-
-		cost = 0
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		visible = {
-			has_completed_focus = GER_form_the_reichskommissariats
-			has_government = fascism
-			OR = {
-				any_country = { original_tag = NOR is_subject_of = ROOT }
-				any_country = { original_tag = SWE is_subject_of = ROOT }
-				any_country = { original_tag = DEN is_subject_of = ROOT }
-			}
-		}
-
-		complete_effect = {
-			random_other_country = {
-				limit = {
-					original_tag = NOR is_subject_of = ROOT
-				}
-				save_event_target_as = Reichskommissariat_Norwegen
-				set_cosmetic_tag = SCA_reichskommissariat
-				set_capital = 140
-			}
-			random_other_country = {
-				limit = {
-					original_tag = DEN is_subject_of = ROOT
-				}
-				every_state = {
-					limit = {
-						is_core_of = PREV
-					}
-					add_core_of = event_target:Reichskommissariat_Norwegen
-				}
-				event_target:Reichskommissariat_Norwegen = {
-					annex_country = { target = PREV  transfer_troops = yes }
-				}
-			}
-			random_other_country = {
-				limit = {
-					original_tag = SWE is_subject_of = ROOT
-				}
-				every_state = {
-					limit = {
-						is_core_of = PREV
-					}
-					add_core_of = event_target:Reichskommissariat_Norwegen
-				}
-				event_target:Reichskommissariat_Norwegen = {
-					annex_country = { target = PREV  transfer_troops = yes }
-				}
 			}
 		}
 	}
@@ -1620,7 +1523,7 @@ GER_reichskommissariats = {
 			}
 		}
 		
-		days_remove = 1
+		days_remove = 180
 
 		remove_effect = {
 			BUR = {
@@ -1687,8 +1590,9 @@ political_actions = {
 
 		available = {
 			any_country = {
-				is_subject_of = GER
-				owns_state = 141
+				original_tag = SWE
+				has_government = fascism
+				exists = yes
 			}
 			145 = { is_owned_and_controlled_by = FIN }
 			NOT = { has_war_with = FIN }
@@ -1704,8 +1608,10 @@ political_actions = {
 
 		visible = {
 			any_country = {
+				original_tag = SWE
 				is_subject_of = GER
-				owns_state = 141
+				exists = yes
+				NOT = { owns_state = 145 }
 			}
 		}
 

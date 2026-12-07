@@ -6372,27 +6372,23 @@ country_event = {
 					remove_core_of = new_reichskommissariat
 				}
 				add_political_power = 450
-				
-				every_state = {
-					limit = {
-						OR = {
-							state = 39
-							state = 160
-							state = 159
-							state = 158
-							state = 161
-							state = 736
-							state = 102
-							state = 735
-						}
-					}
-					var:new_reichskommissariat = {
-						add_state_core = PREV
-						transfer_state = PREV
-					}
-				}
+				add_state_core = 39
+				add_state_core = 160
+				add_state_core = 159
+				add_state_core = 158
+				add_state_core = 161
+				add_state_core = 736
+				add_state_core = 102
+				add_state_core = 735
 				
 				load_focus_tree = reichskommissariat_focus 
+
+				transfer_state = 159
+				transfer_state = 39
+				transfer_state = 160
+				transfer_state = 158
+				transfer_state = 161
+				transfer_state = 736
 				GER = { puppet = PREV }
 
 				if = {
@@ -6518,19 +6514,19 @@ country_event = {
 			add_state_core = 1
 			add_state_core = 116
 		}
-		every_state = {
-			limit = {
-				OR = {
-					state = 39
-					state = 160
-					state = 159
-				}
-			}
-			GER = {
-				add_state_core = PREV
-				transfer_state = PREV
-			}
+		add_state_core = 39
+		transfer_state = 39
+		160 = {
+			add_core_of = GER
 		}
+		159 = {
+			add_core_of = GER
+		}
+		736 = {
+			add_core_of = GER
+		}	
+		transfer_state = 160
+		transfer_state = 159
 		transfer_state = 736
 	}
 }
@@ -6610,7 +6606,9 @@ country_event = {
 	immediate = {
 		every_country = {
 			limit = {
-				owns_state = 141
+				original_tag = SWE
+				has_government = fascism
+				exists = yes
 			}
 			add_state_core = 145
 		}
@@ -6623,7 +6621,9 @@ country_event = {
 		}
 		every_country = {
 			limit = {
-				owns_state = 141
+				original_tag = SWE
+				has_government = fascism
+				exists = yes
 			}
 			transfer_state = 145
 		}		
@@ -7014,6 +7014,10 @@ country_event = {
 		ai_chance = {
 			factor = 1
 		}
+		GER = {
+			set_state_controller = 37
+			set_state_controller = 99
+		}
 		DEN = {
 			drop_cosmetic_tag = yes
 			set_politics = { ruling_party = democratic elections_allowed = yes }
@@ -7056,11 +7060,14 @@ country_event = {
 				value = 200
 			}
 		}
-		DEN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
-		ENG = { add_to_faction = DEN }
-		GER = {
-			set_state_controller = 37
-			set_state_controller = 99
+		hidden_effect = {
+			if = {
+				limit = {
+					ENG = { has_war_with = GER }
+				}
+				DEN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
+				ENG = { add_to_faction = DEN }
+			}
 		}
 	}
 }
