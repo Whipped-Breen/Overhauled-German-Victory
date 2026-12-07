@@ -287,15 +287,15 @@ entity = {
 
 entity = { 
 	clone = "reichskommissariat_light_armor_entity"
-	name = "LBD_reichskommissariat_light_armor_entity"
+	name = "RKI_reichskommissariat_light_armor_entity"
 }
 
 entity = { 
 	clone = "reichskommissariat_medium_armor_entity"
-	name = "LBD_reichskommissariat_medium_armor_entity"
+	name = "RKI_reichskommissariat_medium_armor_entity"
 }
 
 entity = { 
 	clone = "reichskommissariat_heavy_armor_entity"
-	name = "LBD_reichskommissariat_heavy_armor_entity"
+	name = "RKI_reichskommissariat_heavy_armor_entity"
 }

@@ -59,7 +59,7 @@ SCA_reichskommissariat = {
 	color_ui = rgb { 122 145 93 }
 }
 
-LBD_reichskommissariat = {
+RKI_reichskommissariat = {
 	color = rgb { 115 115 115 }
 	color_ui = rgb { 87 165 82 }
 }

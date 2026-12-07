@@ -1,6 +1,6 @@
 	entity = {
 		name = "reichskommissariat_mechanized_entity"
-		pdxmesh = "reichskommissariatmechanized_mesh"
+		pdxmesh = "GER_mechanized_mesh"
 		
 		state = { name = "idle"				animation = "idle" 				animation_blend_time = 0.3 animation_speed = 1.0 }
 		state = { name = "retreat"			animation = "move" 	 		animation_blend_time = 0.3 animation_speed = 1.0 
@@ -278,17 +278,17 @@ entity = {
 
 entity = { 
 	clone = "reichskommissariat_mechanized_entity"
-	name = "LBD_reichskommissariat_mechanized_entity"
+	name = "RKI_reichskommissariat_mechanized_entity"
 }
 
 entity = { 
 	clone = "reichskommissariat_motorized_entity"
-	name = "LBD_reichskommissariat_motorized_entity"
+	name = "RKI_reichskommissariat_motorized_entity"
 }
 
 entity = { 
 	clone = "reichskommissariat_vehicle_infantry_rifle_entity"
-	name = "LBD_reichskommissariat_vehicle_infantry_rifle_entity"
+	name = "RKI_reichskommissariat_vehicle_infantry_rifle_entity"
 }
 #####################################################################
 

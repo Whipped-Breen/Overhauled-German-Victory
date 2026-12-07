@@ -1708,6 +1708,8 @@ country_event = {
 					state = 557
 					state = 272
 					state = 556
+					state = 898
+					state = 899
 					state = 780
 					state = 779
 					state = 778
@@ -1739,6 +1741,8 @@ country_event = {
 						state = 557
 						state = 272
 						state = 556
+						state = 898
+						state = 899
 						state = 780
 						state = 779
 						state = 778
@@ -1860,7 +1864,14 @@ country_event = {
 	option = {
 		name = lar_compensate_italy.1.a #agree
 		ai_chance = {
-			factor = 100
+			base = 0
+			modifier = {
+				add = 100
+				OR = {
+					ITA_is_monarchist_ai = yes
+					ITA_is_alt_fascist_grandi_ai = yes
+				}
+			}
 		}
 		FRA = {
 			country_event = lar_compensate_italy.2
@@ -1874,7 +1885,7 @@ country_event = {
 	option = {
 		name = lar_compensate_italy.1.b #refuse
 		ai_chance = {
-			factor = 0
+			base = 1
 		}
 		FRA = {
 			country_event = lar_compensate_italy.3
@@ -2472,7 +2483,19 @@ country_event = {
 	option = {
 		name = lar_concessions_to_italy.4.a #agree
 		ai_chance = {
-			factor = 80
+			base = 5
+			modifier = {
+				add = 75
+				OR = {
+					ITA_is_alt_fascist_grandi_ai = yes
+					ITA_is_christian_democracy_ai = yes
+					ITA_is_socialist_ai = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				is_in_faction = yes
+			}
 		}
 		set_global_flag = ITA_agrees_ENG_FRA_concessions
 		effect_tooltip = {
@@ -2492,7 +2515,13 @@ country_event = {
 	option = {
 		name = lar_concessions_to_italy.4.b #no deal
 		ai_chance = {
-			factor = 20
+			base = 20
+			modifier = {
+				factor = 0
+				ITA_is_alt_fascist_grandi_ai = no
+				ITA_is_christian_democracy_ai = no
+				ITA_is_socialist_ai = no
+			}
 		}
 		FROM = {
 			country_event = lar_concessions_to_italy.7
@@ -2971,33 +3000,33 @@ country_event = {
 			factor = 50
 		}
 		hidden_effect = { news_event = { id = lar_news.4 days = 3 random_days = 5 } }
-		every_state = { #take over core french territory that is being held by Germany
+		
+		remove_state_core = 28
+		remove_state_core = 735
+		every_core_state = { #take over core french territory that is being held by Germany
 			limit = {
-				is_core_of = ROOT
+				OR = {
+					is_controlled_by = GER
+					is_controlled_by = ITA
+				}
 				is_owned_by = FRA
+				NOT = { state = 29 }
 			}
 			ROOT = { transfer_state = PREV }
 		}
-		if = {
-			limit = {
-				NOT = { is_in_faction_with = FROM }
-			}
-			FROM = { add_to_faction = ROOT }
-		}
+		
+		GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_satellite } }
+		
 		drop_cosmetic_tag = yes
 		set_cosmetic_tag = FRA_french_state
 		set_capital = { state = 16 }
-
+		
 		load_focus_tree = french_focus
 		unlock_national_focus = FRA_revive_the_national_bloc
 		unlock_national_focus = FRA_utilize_the_leagues
 		unlock_national_focus = FRA_national_regeneration
 		unlock_national_focus = FRA_diplomatic_freedom
 		unlock_national_focus = FRA_towards_a_new_europe
-		
-		unlock_national_focus = FRA_right_wing_rhetoric
-		unlock_national_focus = FRA_army_of_aggression
-		unlock_national_focus = FRA_join_germany
 	}
 }
 
@@ -3366,7 +3395,7 @@ country_event = {
 		else_if = {
 			limit = { has_government = democratic }
 			set_variable = { volunteer_strength = FRA.party_popularity@democratic }
-			multiply_variable = { volunteer_strength = FRA.war_support } #special modifier to reduce impact of democratic support
+			multiply_variable = { volunteer_strength = 0.5 } #special modifier to reduce impact of democratic support [no longer war support, or we reach 0 often, also it is HIDDEN]
 		}
 		else_if = {
 			limit = { has_government = neutrality }

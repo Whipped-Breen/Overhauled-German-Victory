@@ -30,6 +30,20 @@ ideas = {
 				experience_gain_army_factor = 0.1
 			}
 		}
+		OSB_germaniation = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_fascist_workers
+			
+			modifier = {
+				conscription_factor = 0.25
+			}
+		}
 		OSB_complete_SS_state = {
 		
 			allowed_civil_war = {
@@ -108,7 +122,7 @@ ideas = {
 			}
 
 			equipment_bonus = {
-				infantry_weapons = {
+				infantry_equipment = {
 					instant = yes
 					build_cost_ic = -0.1
 				}
@@ -197,285 +211,6 @@ ideas = {
 				monthly_population = 0.2
 				research_speed_factor = 0.1
 			}
-		}
-	}
-
-	political_advisor = {
-
-		OSB_pot = {
-
-			picture = generic_political_advisor_europe_2
-
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { prince_of_terror }
-		}
-
-		OSB_coi = {
-
-			picture = generic_political_advisor_europe_1
-				
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { captain_of_industry }
-		}
-
-		OSB_win = {
-
-			picture = generic_political_advisor_europe_4
-				
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { war_industrialist }
-		}
-
-		OSB_stc = {
-
-			picture = generic_political_advisor_europe_3
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { smooth_talking_charmer }
-		}
-	}
-
-	army_chief = {
-
-		OSB_aco2 = {
-
-			picture = generic_army_europe_4
-			
-			allowed = {
-				original_tag = OSB
-			}		
-			
-			traits = { army_chief_organizational_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		OSB_acd2 = {
-
-			picture = generic_army_europe_1
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { army_chief_defensive_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-	}
-
-	air_chief = {
-
-		OSB_acr = {
-
-			picture = generic_air_europe_3
-			
-			allowed = {
-				original_tag = MAF
-			}
-			
-			traits = { air_chief_reform_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		OSB_acgs = {
-
-			picture = generic_air_europe_3
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { air_chief_ground_support_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-	}
-
-	navy_chief = {
-
-		OSB_nccr = {
-
-			picture = generic_navy_europe_2
-			
-			allowed = {
-				original_tag = OSB
-			}
-					
-			traits = { navy_chief_commerce_raiding_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		OSB_ncm = {
-
-			picture = generic_navy_europe_3
-			
-			allowed = {
-				original_tag = OSB
-			}
-					
-			traits = { navy_chief_maneuver_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-	}
-
-	high_command = {
-
-		OSB_ar = {
-			ledger = army
-			
-			picture = generic_army_europe_5
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { army_regrouping_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-		
-		OSB_ai2 = {
-			ledger = army
-
-			picture = generic_army_europe_3
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { army_infantry_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		OSB_aa2 = {
-			ledger = army
-
-			picture = generic_army_europe_2
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { army_armored_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		OSB_acas = {
-			ledger = air
-
-			picture = generic_air_europe_2
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { air_close_air_support_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-
-		OSB_ncs = {
-			ledger = navy
-
-			picture = generic_navy_europe_2
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			traits = { navy_capital_ship_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-	}	
-
-	theorist = {
-		OSB_mt = {
-			ledger = army
-			
-			picture = generic_army_europe_6
-
-			allowed = {
-				original_tag = OSB
-			}
-			
-			research_bonus = {
-				land_doctrine = 0.10
-			}
-			
-			traits = { military_theorist }
-		}
-		
-		OSB_nt = {
-			ledger = navy
-
-			picture = generic_navy_europe_3
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			research_bonus = {
-				naval_doctrine = 0.10
-			}
-			
-			traits = { naval_theorist }
-		}	
-
-		OSB_awt = {
-			ledger = air
-
-			picture = generic_air_europe_2
-			
-			allowed = {
-				original_tag = OSB
-			}
-			
-			research_bonus = {
-				air_doctrine = 0.10
-			}
-			
-			traits = { air_warfare_theorist }
 		}
 	}
 }

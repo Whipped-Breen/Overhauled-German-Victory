@@ -2,6 +2,8 @@
  OGV_surrender:0 "Surrender"
  OGV_peace:0 "Surrender European USSR"
  soviet_collapse_tooltip:0 "Surrenders the Soviet Union to the Axis Powers"
+
+ ENG_emergency_action:0 "Emergency Action"
  
  GER_reichskommissariat_schweden:0 "Reichskommissariat Schweden"
  GER_reichskommissariat_danemark:0 "Reichskommissariat Dänemark"

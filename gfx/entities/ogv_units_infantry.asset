@@ -286,12 +286,12 @@ entity = {
 
 entity = { 
 	clone = "reichskommissariat_infantry_entity"
-	name = "LBD_reichskommissariat_infantry_entity"
+	name = "RKI_reichskommissariat_infantry_entity"
 }
 
 entity = { 
 	clone = "reichskommissariat_infantry_2_entity"
-	name = "LBD_reichskommissariat_infantry_2_entity"
+	name = "RKI_reichskommissariat_infantry_2_entity"
 }
 #####################################################################
 
@@ -571,7 +571,7 @@ entity = {
 }
 
 entity = {
-	clone = "infantry_2_entity"
+	clone = "reichskommissariat_infantry_2_entity"
 	name = "RSB_infantry_2_entity"
 	pdxmesh = "SOV_infantry_mg_mesh"
 

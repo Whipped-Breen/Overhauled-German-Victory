@@ -3,7 +3,6 @@ siberian_nationalist_independence = {
 	division_template = {
 		name = "Resistance Fighters"
 		priority = 1
-		template_counter = 3
 		regiments = {
 			infantry = { x = 0 y = 0 }
 			infantry = { x = 0 y = 1 }
@@ -44,94 +43,6 @@ siberian_nationalist_independence = {
 		}
 	}
 }
-reichskommissariat_setup = {
-	hidden_effect = {
-		load_focus_tree = reichskommissariat_focus 
-		inherit_technology = GER
-		set_country_flag = reichskommissariat
-		if = {
-			limit = { GER = { has_idea = war_economy } }
-			add_ideas = war_economy
-		}
-		if = {
-			limit = { original_tag = SOV }
-			set_research_slots = 3
-		}
-		else = { set_research_slots = 2 }
-	}
-	GER = {
-		release_autonomy = {
-			target = new_reichskommissariat 
-			autonomy_state = autonomy_reichskommissariat 
-		}
-	}
-	hidden_effect = {
-		every_state = {
-			limit = {
-				is_core_of = new_reichskommissariat
-				OR = {
-					is_fully_controlled_by = GER
-					is_fully_controlled_by = any_country = { is_subject_of = GER }
-				}
-			}
-			var:new_reichskommissariat = { set_state_controller = PREV }
-		}
-	}
-}
-liberate_dennmark = {
-	DEN = {
-		drop_cosmetic_tag = yes
-		set_politics = { ruling_party = democratic elections_allowed = yes }
-		remove_ideas = GER_DEN_occupied
-		set_country_flag = DEN_free
-
-		add_popularity = { ideology = democratic popularity = 1 }
-		add_popularity = { ideology = neutrality popularity = -1 }
-		add_popularity = { ideology = fascism popularity = -1 }
-		transfer_state = 101
-		transfer_state = 337
-
-		add_ai_strategy = {
-			type = support
-			id = GER
-			value = -200
-		}
-		add_ai_strategy = {
-			type = befriend
-			id = GER
-			value = -200
-		}
-		add_ai_strategy = {
-			type = support
-			id = ENG
-			value = 200
-		}
-		add_ai_strategy = {
-			type = befriend
-			id = ENG
-			value = 200
-		}
-	}
-	if = {
-		limit = {
-			ENG = { has_war_with = GER }
-		}
-		DEN = { 
-			add_to_war = { 
-				targeted_alliance = ENG 
-				enemy = GER 
-				hostility_reason = asked_to_join 
-			}
-			delete_unit = { state = 37 }
-			delete_unit = { state = 99 }
-		}
-		ENG = { 
-			add_to_faction = DEN
-			set_state_controller = 337
-		}
-		USA = { set_state_controller = 101 }
-	}
-}
 change_state_controller = {
 	if = {
 		limit = {
@@ -142,41 +53,6 @@ change_state_controller = {
 		ROOT = {
 			set_state_controller = PREV
 		}
-	}
-}
-ROM_transnistria_transfer = {
-	834 = { add_core_of = ROM }
-	198 = { add_claim_by = ROM }
-	192 = { add_claim_by = ROM }
-	every_state = {
-		limit = {
-			OR = {
-				state = 198
-				state = 834
-				state = 192
-			}
-			OR = {
-				is_owned_by = GER
-				is_owned_by = RKU
-			}
-		}
-		ROM = { transfer_state = PREV }
-	}
-	every_state = {
-		limit = {
-			OR = {
-				state = 198
-				state = 834
-				state = 192
-			}
-			OR = {
-				is_controlled_by = GER
-				is_controlled_by = RKU
-			}
-			NOT = { is_owned_by = GER }
-			NOT = { is_owned_by = RKU }
-		}
-		ROM = { set_state_controller = PREV }
 	}
 }
 germany_takes_over_italy = {
@@ -220,6 +96,7 @@ germany_takes_over_italy = {
 			GER = { puppet = PREV }
 			clr_country_flag = GER_ita_subject
 		}
+		add
 		set_autonomy = {
 		    target = AOI
 		    autonomy_state = autonomy_puppet
@@ -249,16 +126,18 @@ break_up_the_soviet_union = {
 			add_state_core = 576
 			add_state_core = 566
 			inherit_technology = SOV
-			SOV_georgy_zhukov = {
+			if = {
+				limit = {
+					has_character = SOV_georgy_zhukov
+				}
 				add_country_leader_role = {
-					character = SOV_georgy_zhukov
+					character = "SOV_georgy_zhukov"
 					country_leader = {
-						expire = "1965.1.1"
-						ideology = anti_revisionism
+						ideology=anti_revisionism
+						expire="1965.1.1"
 					}
 					promote_leader = yes
 				}
-				promote_leader = yes
 			}
 		}
 		RSB = { siberian_nationalist_independence = yes }
@@ -277,8 +156,8 @@ break_up_the_soviet_union = {
 		YAK = { siberian_nationalist_independence = yes }
 		BYA = { siberian_nationalist_independence = yes }
 		FER = { siberian_nationalist_independence = yes }
-		NEN = { siberian_nationalist_independence = yes set_politics = { ruling_party = neutrality elections_allowed = no } }
-		KOM = { siberian_nationalist_independence = yes set_politics = { ruling_party = neutrality elections_allowed = no } add_popularity = { ideology = neutrality popularity = 0.57 } puppet = NEN }
+#		NEN = { siberian_nationalist_independence = yes set_politics = { ruling_party = neutrality elections_allowed = no } }
+#		KOM = { siberian_nationalist_independence = yes set_politics = { ruling_party = neutrality elections_allowed = no } }
 		transfer_units_fraction= {
 			target = RSB
 			target_organization = 1

@@ -79,45 +79,44 @@ characters={
 			}
 		}
 	}
-	OSB_acgs={
+	OSB_ar={
 		advisor={
-			slot = air_chief
-			idea_token = OSB_acgs
-			allowed  = {
+			slot = high_command
+			idea_token = OSB_ar
+			ledger  = army 
+				allowed  = {
 					original_tag  = OSB
 				}
 				traits  = {
-					air_chief_ground_support_2 
+					army_regrouping_2 
 				}
 				ai_will_do  = {
 					factor  = 1.000
 				}
 		}
-		name="OSB_acgs"
 		portraits={
 			army={
-				small="GFX_idea_generic_air_europe_3"
+				small="GFX_idea_GER_generic_land_1"
 			}
 		}
 	}
-	OSB_ncm={
+	OSB_acr={
 		advisor={
-			slot = navy_chief
-			idea_token = OSB_ncm
+			slot = air_chief
+			idea_token = OSB_acr
 			allowed  = {
 					original_tag  = OSB
 				}
 				traits  = {
-					navy_chief_maneuver_2 
+					air_chief_reform_2 
 				}
 				ai_will_do  = {
 					factor  = 1.000
 				}
 		}
-		name="OSB_ncm"
 		portraits={
 			army={
-				small="GFX_idea_generic_navy_europe_3"
+				small="GFX_idea_GER_generic_land_3"
 			}
 		}
 	}
@@ -129,61 +128,13 @@ characters={
 				allowed  = {
 					original_tag  = OSB
 				}
-				research_bonus  = {
-					land_doctrine  = 0.100
-				}
 				traits  = {
 					military_theorist 
 				}
 		}
-		name="OSB_mt"
 		portraits={
 			army={
-				small="GFX_idea_generic_army_europe_6"
-			}
-		}
-	}
-	OSB_nt={
-		advisor={
-			slot = theorist
-			idea_token = OSB_nt
-			ledger  = navy 
-				allowed  = {
-					original_tag  = OSB
-				}
-				research_bonus  = {
-					naval_doctrine  = 0.100
-				}
-				traits  = {
-					naval_theorist 
-				}
-		}
-		name="OSB_nt"
-		portraits={
-			army={
-				small="GFX_idea_generic_navy_europe_3"
-			}
-		}
-	}
-	OSB_ai2={
-		advisor={
-			slot = high_command
-			idea_token = OSB_ai2
-			ledger  = army 
-				allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					army_infantry_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="OSB_ai2"
-		portraits={
-			army={
-				small="GFX_idea_generic_army_europe_3"
+				small="GFX_idea_GER_generic_land_1"
 			}
 		}
 	}
@@ -198,10 +149,9 @@ characters={
 					smooth_talking_charmer 
 				}
 		}
-		name="OSB_stc"
 		portraits={
 			army={
-				small="GFX_idea_generic_political_advisor_europe_3"
+				small="GFX_idea_GER_generic_3"
 			}
 		}
 	}
@@ -220,154 +170,49 @@ characters={
 					factor  = 1.000
 				}
 		}
-		name="OSB_aa2"
 		portraits={
 			army={
-				small="GFX_idea_generic_army_europe_2"
+				small="GFX_idea_GER_generic_land_2"
 			}
 		}
 	}
-	OSB_ar={
-		advisor={
-			slot = high_command
-			idea_token = OSB_ar
-			ledger  = army 
-				allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					army_regrouping_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="OSB_ar"
-		portraits={
-			army={
-				small="GFX_idea_generic_army_europe_5"
-			}
-		}
-	}
-	OSB_win={
-		advisor={
-			slot = political_advisor
-			idea_token = OSB_win
-			allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					war_industrialist 
-				}
-		}
-		name="OSB_win"
-		portraits={
-			army={
-				small="GFX_idea_generic_political_advisor_europe_4"
-			}
-		}
-	}
-	OSB_acd2={
-		advisor={
-			slot = army_chief
-			idea_token = OSB_acd2
-			allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					army_chief_defensive_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="OSB_acd2"
-		portraits={
-			army={
-				small="GFX_idea_generic_army_europe_1"
-			}
-		}
-	}
-	OSB_acr={
+	OSB_acgs={
 		advisor={
 			slot = air_chief
-			idea_token = OSB_acr
+			idea_token = OSB_acgs
 			allowed  = {
-					original_tag  = MAF
+					original_tag  = OSB
 				}
 				traits  = {
-					air_chief_reform_2 
+					air_chief_ground_support_2 
 				}
 				ai_will_do  = {
 					factor  = 1.000
 				}
 		}
-		name="OSB_acr"
 		portraits={
 			army={
-				small="GFX_idea_generic_air_europe_3"
+				small="GFX_idea_GER_generic_land_3"
 			}
 		}
 	}
-	OSB_coi={
+	OSB_ncm={
 		advisor={
-			slot = political_advisor
-			idea_token = OSB_coi
+			slot = navy_chief
+			idea_token = OSB_ncm
 			allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					captain_of_industry 
-				}
-		}
-		name="OSB_coi"
-		portraits={
-			army={
-				small="GFX_idea_generic_political_advisor_europe_1"
+				original_tag  = OSB
+			}
+			traits  = {
+				navy_chief_maneuver_2 
+			}
+			ai_will_do  = {
+				factor  = 1.000
 			}
 		}
-	}
-	OSB_acas={
-		advisor={
-			slot = high_command
-			idea_token = OSB_acas
-			ledger  = air 
-				allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					air_close_air_support_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="OSB_acas"
 		portraits={
 			army={
-				small="GFX_idea_generic_air_europe_2"
-			}
-		}
-	}
-	OSB_awt={
-		advisor={
-			slot = theorist
-			idea_token = OSB_awt
-			ledger  = air 
-				allowed  = {
-					original_tag  = OSB
-				}
-				research_bonus  = {
-					air_doctrine  = 0.100
-				}
-				traits  = {
-					air_warfare_theorist 
-				}
-		}
-		name="OSB_awt"
-		portraits={
-			army={
-				small="GFX_idea_generic_air_europe_2"
+				small="GFX_idea_GER_generic_navy_3"
 			}
 		}
 	}
@@ -376,40 +221,132 @@ characters={
 			slot = navy_chief
 			idea_token = OSB_nccr
 			allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					navy_chief_commerce_raiding_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+				original_tag  = OSB
+			}
+			traits  = {
+				navy_chief_commerce_raiding_2 
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
 		}
-		name="OSB_nccr"
 		portraits={
 			army={
-				small="GFX_idea_generic_navy_europe_2"
+				small="GFX_idea_GER_generic_navy_2"
 			}
 		}
 	}
-	OSB_aco2={
+	OSB_coi={
 		advisor={
-			slot = army_chief
-			idea_token = OSB_aco2
+			slot = political_advisor
+			idea_token = OSB_coi
 			allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					army_chief_organizational_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+				original_tag  = OSB
+			}
+			traits  = {
+				captain_of_industry 
+			}
 		}
-		name="OSB_aco2"
 		portraits={
 			army={
-				small="GFX_idea_generic_army_europe_4"
+				small="GFX_idea_GER_generic_1"
+			}
+		}
+	}
+	OSB_democratic_guy={
+		advisor={
+			slot = political_advisor
+			idea_token = OSB_democratic_guy
+			allowed  = {
+				original_tag  = OSB
+			}
+			available = {
+				has_government = democratic 
+			}
+			traits  = {
+				democratic_reformer 
+			}
+			do_effect  = {
+				not  = {
+					has_government  = democratic 
+				}
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_1"
+			}
+		}
+	}
+	OSB_acd2={
+		advisor={
+			slot = army_chief
+			idea_token = OSB_acd2
+			allowed  = {
+				original_tag  = OSB
+			}
+			traits  = {
+				army_chief_defensive_2 
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_land_1"
+			}
+		}
+	}
+	OSB_acas={
+		advisor={
+			slot = high_command
+			idea_token = OSB_acas
+			ledger  = air 
+			allowed  = {
+				original_tag  = OSB
+			}
+			traits  = {
+				air_close_air_support_2 
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_land_2"
+			}
+		}
+	}
+	OSB_communist_guy={
+		advisor={
+			slot = political_advisor
+			idea_token = OSB_communist_guy
+			allowed  = {
+				original_tag  = OSB
+			}
+			available = {
+				has_government = communism 
+			}
+			traits  = {
+				communist_revolutionary 
+			}
+			do_effect  = {
+				not  = {
+					has_government  = communism 
+				}
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_3"
 			}
 		}
 	}
@@ -418,20 +355,96 @@ characters={
 			slot = high_command
 			idea_token = OSB_ncs
 			ledger  = navy 
-				allowed  = {
-					original_tag  = OSB
-				}
-				traits  = {
-					navy_capital_ship_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed  = {
+				original_tag  = OSB
+			}
+			traits  = {
+				navy_capital_ship_2 
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
 		}
-		name="OSB_ncs"
 		portraits={
 			army={
-				small="GFX_idea_generic_navy_europe_2"
+				small="GFX_idea_GER_generic_navy_2"
+			}
+		}
+	}
+	OSB_awt={
+		advisor={
+			slot = theorist
+			idea_token = OSB_awt
+			ledger  = air 
+			allowed  = {
+				original_tag  = OSB
+			}
+			traits  = {
+				air_warfare_theorist 
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_land_2"
+			}
+		}
+	}
+	OSB_ai2={
+		advisor={
+			slot = high_command
+			idea_token = OSB_ai2
+			ledger  = army 
+			allowed  = {
+				original_tag  = OSB
+			}
+			traits  = {
+				army_infantry_2 
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_land_3"
+			}
+		}
+	}
+	OSB_nt={
+		advisor={
+			slot = theorist
+			idea_token = OSB_nt
+			ledger  = navy 
+			allowed  = {
+				original_tag  = OSB
+			}
+			traits  = {
+				naval_theorist 
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_navy_3"
+			}
+		}
+	}
+	OSB_aco2={
+		advisor={
+			slot = army_chief
+			idea_token = OSB_aco2
+			allowed  = {
+				original_tag  = OSB
+			}
+			traits  = {
+				army_chief_organizational_2 
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_GER_generic_land_2"
 			}
 		}
 	}

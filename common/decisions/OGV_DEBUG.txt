@@ -192,6 +192,10 @@ debug_decisions = {
                     country_event = { id = wtt_denmark.1 days = 1 }
                 }
             }
+			declare_war_on = {
+                target = ENG
+                type = annex_everything
+            }
 		}
 
 		ai_will_do = {

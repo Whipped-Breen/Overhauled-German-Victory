@@ -57,7 +57,7 @@ country_event = {
 				add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join }
 			}
 		}
-		hidden_effect = { set_autonomy = { target = CAN autonomy_state = autonomy_free } }
+		hidden_effect = { ENG = { end_puppet = CAN } }
 		if = {
 			limit = {
 				ENG = { is_faction_leader = yes }
@@ -81,7 +81,7 @@ country_event = {
 				add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join }
 			}
 		}
-		hidden_effect = { set_autonomy = { target = CAN autonomy_state = autonomy_free } }
+		hidden_effect = { ENG = { end_puppet = CAN } }
 		if = {
 			limit = {
 				ENG = { is_faction_leader = yes }
@@ -105,8 +105,7 @@ country_event = {
 
 	trigger = {
 		tag = GER
-		controls_state = 126
-		controls_state = 132
+		ENG = { surrender_progress > 0.5 }
 	}
 
 	mean_time_to_happen = { days = 1 }
@@ -121,7 +120,7 @@ country_event = {
 			create_dynamic_country = {
 				original_tag = ENG
 				save_event_target_as = british_reich
-						
+				
 				create_country_leader = {
 					name = "Edward VIII"
 					desc = "POLITICS_EDWARD_EDWARD_DESC"
@@ -151,6 +150,9 @@ country_event = {
 				transfer_state = 700
 				transfer_state = 274
 				transfer_state = 558
+				transfer_state = 900
+				transfer_state = 901
+				transfer_state = 902
 				transfer_state = 703
 				transfer_state = 704
 				transfer_state = 707
@@ -158,10 +160,11 @@ country_event = {
 				transfer_state = 299
 				transfer_state = 720
 				transfer_state = 709
-				transfer_state = 659	
+				transfer_state = 659
+				transfer_state = 906
 
 				set_cosmetic_tag = ENG_british_reich
-				add_ideas = war_economy
+				add_ideas = tot_economic_mobilisation
 				add_ideas = extensive_conscription
 				add_ideas = limited_exports
 				load_focus_tree = british_focus
@@ -176,16 +179,6 @@ country_event = {
 				complete_national_focus = uk_mediterranean_focus
 				complete_national_focus = uk_asia_focus
 				complete_national_focus = uk_commonwealth_focus
-
-				if = {
-					limit = {
-						ITA = { has_war_with = ENG }
-					}
-					ITA = {
-						set_state_controller = 116
-						set_state_controller = 183
-					}
-				}
 				GER = {
 					set_autonomy = { target = event_target:british_reich autonomy_state = autonomy_satellite }
 					set_state_controller = 127
@@ -193,46 +186,44 @@ country_event = {
 				ENG = {
 					transfer_units_fraction = {
 						target = event_target:british_reich
-						size = 0
-						stockpile_ratio = 0.7
+						size = 0.4
+						stockpile_ratio = 0.8
 						army_ratio = 0.5
-						navy_ratio = 0.85
-						air_ratio = 1.0
+						navy_ratio = 0.5
+						air_ratio = 0.7
+						keep_unit_leaders_trigger = {
+							OR = {
+								has_trait = old_guard
+								has_trait = old_guard_navy
+								has_trait = exiled_leader
+								is_field_marshal = yes
+							}
+						}
 					}
 					ENG_john_beckett = { set_nationality = event_target:british_reich }
+				}
+				if = {
+					limit = {
+						ITA = { 
+							has_war_with = ENG
+							is_in_faction_with = GER
+						}
+					}
+					ITA = {
+						set_state_controller = 116
+						set_state_controller = 183
+					}
 				}
 				set_popularities = {
 					fascism = 30
 					democratic = 45
 					neutrality = 25
 				}
-				ENG = {
-					every_unit_leader = {
-						limit = {
-							OR = {
-								NOT = { has_id = 995 has_id = 994 has_id = 993 has_id = 998 has_id = 983 has_id = 984 has_id = 987 has_id = 988 has_trait = old_guard has_trait = old_guard_navy }
-							}
-						}
-						set_nationality = event_target:british_reich
-					}
-				}
-				every_unit_leader = {
-					limit = {
-						OR = {
-							has_trait = exiled_leader
-							has_trait = politically_connected
-							has_unit_leader_flag = flag_former_british_general
-							has_id = 997
-							has_id = 996
-						}
-					}
-					set_nationality = ENG
-				}
 				create_field_marshal = {
 					name = "Edward VIII"
 					picture = "Portrait_Britain_Edward_VIII.dds"
 					traits = { old_guard politically_connected media_personality harsh_leader infantry_leader }
-					skill = 3
+					skill = 4
 					attack_skill = 3
 					defense_skill = 3
 					planning_skill = 3
@@ -244,18 +235,13 @@ country_event = {
 					}
 					change_tag_from = ENG
 				}
-				set_temp_variable = { var = manpower_var value = manpower }
-				multiply_temp_variable = { var = manpower_var value = -0.2 }
-				set_temp_variable = { var = manpower_var1 value = manpower_var }
-				multiply_temp_variable = { var = manpower_var1 value = -1 }
-				ENG = { add_manpower = manpower_var }
-				add_manpower = manpower_var1
 			}
 			news_event = { days = 1 id = OGV_news.3 }
 		}
 		create_wargoal = {
 			type = annex_everything
 			target = IRE
+			expire = 0
 		}
 		hidden_effect = { 
 			ENG = { country_event = { id = OGV_britain.5 days = 7 } } 
@@ -270,6 +256,7 @@ country_event = {
 		create_wargoal = {
 			type = annex_everything
 			target = IRE
+			expire = 0
 		}
 		hidden_effect = { 
 			ENG = { country_event = { id = OGV_britain.5 days = 7 } } 
@@ -285,12 +272,7 @@ country_event = {
 
 	fire_only_once = yes
 
-	trigger = {
-		tag = GER
-		controls_state = 113
-		IRE = { has_capitulated = yes }
-		NOT = { has_global_flag = irish_reich }
-	}
+	is_triggered_only = yes
 
 	mean_time_to_happen = { days = 2 }
 	
@@ -310,14 +292,14 @@ country_event = {
 				ideology = fascism
 				size = 1
 
-				GER = { set_autonomy = { target = PREV autonomy_state = autonomy_reichsprotectorate } }
+				GER = { set_autonomy = { target = PREV autonomy_state = autonomy_reichsprotectorate end_wars = no end_civil_wars = no } }
 
 				hidden_effect = {
 					set_state_controller = 119
 					set_state_controller = 113
 					set_state_controller = 134
 					set_state_controller = 135
-					add_ideas = war_economy
+					add_ideas = tot_economic_mobilisation
 					add_ideas = limited_conscription
 					set_cosmetic_tag = IRE_irish_reich
 					set_capital = { state = 113 }
@@ -348,7 +330,11 @@ country_event = {
 			is_core_of = SCO
 			is_owned_or_subject_trigger = yes
 		}
-		NOT = { ENG { controls_state = 126 } }
+		NOT = {
+			ENG = {
+				controls_state = 126
+			}
+		}
 	}
 	mean_time_to_happen = { days = 2 }
 
@@ -480,7 +466,11 @@ country_event = {
 			is_core_of = WLS
 			is_owned_or_subject_trigger = yes
 		}
-		NOT = { ENG { controls_state = 126 } }
+		NOT = {
+			ENG = {
+				controls_state = 126
+			}
+		}
 	}
 	mean_time_to_happen = { days = 2 }
 
@@ -533,22 +523,9 @@ country_event = {
 	desc = OGV_france.1.desc
 	picture = GFX_report_event_german_parade_paris
 
-	trigger = {
-		original_tag = FRA
-		is_in_faction_with = GER
-		has_government = fascism
-		controls_state = 16
-		26 = { is_capital = yes }
-		16 = { is_capital = no }
-	}
+	is_triggered_only = yes
 
-	mean_time_to_happen = {
-		days = 2
-	}
-
-	fire_only_once = yes
-
-	option = { 
+	option = {
 		name = OGV_france.1.a
 		ai_chance = {
 			base = 1
@@ -556,6 +533,32 @@ country_event = {
 		drop_cosmetic_tag = yes
 		set_cosmetic_tag = FRA_french_state
 		set_capital = { state = 16 }
+
+		if = {
+			limit = {
+				is_dynamic_country = yes
+			}
+			remove_state_core = 28
+			remove_state_core = 735
+			GER = {
+				transfer_state = 28
+				transfer_state = 29
+				transfer_state = 735
+			}
+		}
+		load_focus_tree = french_focus
+
+		unlock_national_focus = FRA_begin_rearmament
+		unlock_national_focus = FRA_defensive_focus
+		unlock_national_focus = FRA_firepower_kills
+		unlock_national_focus = FRA_devalue_the_franc
+		unlock_national_focus = FRA_invest_in_the_metropole
+
+		unlock_national_focus = FRA_revive_the_national_bloc
+		unlock_national_focus = FRA_right_wing_rhetoric
+
+		complete_national_focus = FRA_agricultural_protectionism
+		complete_national_focus = FRA_ban_communism
 	}
 }
 

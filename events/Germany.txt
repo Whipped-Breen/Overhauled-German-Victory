@@ -4408,19 +4408,9 @@ country_event = {
 					transfer_state = 352
 					transfer_state = 800
 					transfer_state = 350
-					transfer_state = 344
 					set_variable = { collaboration_formed_by = SOV }
 				}
 				set_autonomy = { target = KUR autonomy_state = autonomy_collaboration_government }
-
-				if = {
-					limit = {
-						TUR = {
-							owns_state = 799
-						}
-					}
-					transfer_state = 799
-				}
 			}
 		}
 		hidden_effect = {
@@ -5099,6 +5089,24 @@ country_event = {
 			add_stability = -0.2
 			create_faction = "the_berlin_moscow_axis"
 			add_to_faction = SOV
+			if = {
+				limit = {
+					TAN = {
+						has_government = communism
+						is_in_faction = no
+					}
+				}
+				add_to_faction = TAN
+			}
+			if = {
+				limit = {
+					MON = {
+						has_government = communism
+						is_in_faction = no
+					}
+				}
+				add_to_faction = MON
+			}
 			add_named_threat = { threat = 10 name = germany.89.t }
 			every_other_country = {
 				limit = {
@@ -7251,14 +7259,10 @@ country_event = {
 		}
 		GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_satellite } }
 		PER = {
-			add_country_leader_role = {
+			promote_character = {
 				character = PER_reza_shah_pahlavi
-				country_leader = {
-					expire = "1965.1.1"
-					ideology = gen_nazism
-				}
+				ideology = gen_nazism
 			}
-			retire_country_leader = yes
 		}
 	}
 	option = { 
@@ -7327,10 +7331,10 @@ country_event = {
 		hidden_effect = {
 			ITA = { remove_state_core = 39 }
 		}
-		LBD = {
+		RKI = {
 			set_temp_variable = { new_reichskommissariat = this }
 
-			set_cosmetic_tag = LBD_reichskommissariat
+			set_cosmetic_tag = RKI_reichskommissariat
 			create_country_leader = {
 				name = "Karl Wolff"
 				desc = "POLITICS_KARL_WOLFF_DESC"
@@ -7352,7 +7356,7 @@ country_event = {
 
 			every_state = {
 				limit = {
-					is_core_of = LBD
+					is_core_of = RKI
 					is_controlled_by_ROOT_or_ally = yes
 				}
 				GER = { transfer_state = PREV }
@@ -7621,13 +7625,15 @@ country_event = {
 		}
 		GER = { set_autonomy = { target = PER autonomy_state = autonomy_reichskommissariat } }
 		SOV = {
+			add_state_core = 419
+			transfer_state = 419
+			add_state_core = 420
+			transfer_state = 420
 			create_dynamic_country = {
 				original_tag = PER
 				set_variable = { collaboration_formed_by = SOV }
 				set_temp_variable = { new_country = this }
-				transfer_state = 266
-				transfer_state = 419
-				transfer_state = 420			
+				transfer_state = 266			
 				transfer_state = 418
 				transfer_state = 416
 				SOV = { set_autonomy = { target = new_country autonomy_state = autonomy_collaboration_government } }
@@ -7639,6 +7645,14 @@ country_event = {
 					province = 8117
 					value = 10
 				}
+				add_country_leader_role = {
+					character = PER_reza_shah_pahlavi
+					country_leader = {
+						expire = "1965.1.1"
+						ideology = gen_nazism
+					}
+				}
+				retire_country_leader = yes
 			}
 		}
 	}
@@ -7915,8 +7929,22 @@ country_event = {
 				value = 200
 			}
 		}
-		DEN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
-		ENG = { add_to_faction = DEN }
+		if = {
+			limit = {
+				ENG = { has_war_with = GER }
+			}
+			DEN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
+			ENG = { add_to_faction = DEN }
+		}
+		else = {
+			GER = {
+				create_wargoal = {
+					type = annex_everything
+					target = DEN
+					expire = 0
+				}
+			}
+		}
 		GER = {
 			set_state_controller = 37
 			set_state_controller = 99
@@ -7960,7 +7988,7 @@ country_event = {
 			limit = {
 				CRO = { exists = yes }
 				any_country = {
-					exist = yes
+					exists = yes
 					original_tag = CRO
 					has_cosmetic_tag = dalmatia
 				}
@@ -8018,9 +8046,6 @@ country_event = {
 				}
 				set_state_controller = 45
 			}
-		#	else = {
-		#		transfer_state = 45
-		#	}
 		}
 		BUL = {
 			if = {
@@ -8030,10 +8055,6 @@ country_event = {
 				set_state_controller = 803
 				set_state_controller = 106
 			}
-		#	else = {
-		#		transfer_state = 803
-		#		transfer_state = 106
-		#	}
 		}
 	}
 	option = {
