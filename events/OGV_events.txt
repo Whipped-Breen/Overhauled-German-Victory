@@ -1,4 +1,8 @@
 add_namespace = OGV_soviet
+add_namespace = OGV_britain
+add_namespace = OGV_france
+
+# USSR
 	
 country_event = {
 	id = OGV_soviet.1
@@ -11,10 +15,10 @@ country_event = {
 	trigger = {
 		tag = SOV
 		has_war = yes
-		surrender_progress > 0.65
-		NOT = { controls_state = 195 }
+		has_civil_war = no
+		surrender_progress > 0.8
 		NOT = { controls_state = 219 }
-		NOT = { controls_state = 217 }
+		controls_state = 570
 	}
 
 	mean_time_to_happen = {
@@ -23,16 +27,178 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			break_up_the_soviet_union = yes
+			set_global_flag = collapse_of_ussr
+			news_event = { days = 1 id = OGV_news.1 }
+
+			SOV = {
+				SOV_georgy_zhukov = { set_nationality = RSB }
+				every_army_leader = {
+					limit = { has_trait = trait_SOV_cowed_by_stalin_army }
+					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_army
+				}
+				every_navy_leader = {
+					limit = { has_trait = trait_SOV_cowed_by_stalin_navy }
+					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
+				}
+				RSB = {
+					add_state_core = 653
+					add_state_core = 403
+					add_state_core = 572
+					add_state_core = 571
+					add_state_core = 578
+					add_state_core = 570
+					add_state_core = 569
+					add_state_core = 568
+					add_state_core = 575
+					add_state_core = 567
+					add_state_core = 565
+					add_state_core = 576
+					add_state_core = 566
+					inherit_technology = SOV
+					if = {
+						limit = { has_character = SOV_georgy_zhukov }
+						add_country_leader_role = {
+							character = "SOV_georgy_zhukov"
+							country_leader = {
+								ideology=anti_revisionism
+								expire="1965.1.1"
+							}
+							promote_leader = yes
+						}
+					}
+				}
+				RSB = { siberian_nationalist_independence = yes }
+				KAZ = { siberian_nationalist_independence = yes }
+				KHI = { siberian_nationalist_independence = yes }
+				TAJ = { siberian_nationalist_independence = yes }
+				KYR = { siberian_nationalist_independence = yes }
+				TMS = { siberian_nationalist_independence = yes }
+				KKP = { siberian_nationalist_independence = yes }
+				BUK = { siberian_nationalist_independence = yes }
+				UZB = { siberian_nationalist_independence = yes }
+				ALT = { siberian_nationalist_independence = yes }
+				OVO = { siberian_nationalist_independence = yes }
+				YAM = { siberian_nationalist_independence = yes }
+				TAY = { siberian_nationalist_independence = yes }
+				YAK = { siberian_nationalist_independence = yes }
+				BYA = { siberian_nationalist_independence = yes }
+				FER = { siberian_nationalist_independence = yes }
+				transfer_units_fraction= {
+					target = RSB
+					target_organization = 1
+					source_organization = 0.9
+					size = 0.75
+					stockpile_ratio = 0.4
+					army_ratio = 0.4
+					navy_ratio = 0.0
+					air_ratio = 0.6
+				}
+				881 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+				transfer_units_fraction= {
+					target = KAZ
+					size = 0.05
+					stockpile_ratio = 0.1
+					army_ratio = 0.06
+					navy_ratio = 0.0
+					air_ratio = 0.1
+				}
+				transfer_units_fraction= { target = FER size = 0.0 navy_ratio = 0.2 }
+			}
+			MAN = {
+				add_state_core = 408
+				add_state_core = 409
+				add_state_core = 657
+				if = {
+					limit = { exists = yes has_capitulated = no }
+					408 = { set_state_name = "Haishenwai" }
+					set_province_name = { id = 957 name = "Haishenwai"}
+					transfer_state = 408
+					transfer_state = 409
+					transfer_state = 657
+				}
+			}
+			if = {
+				limit = { MEN = { exists = yes has_capitulated = no } }
+				every_state = {
+					limit = { OR = { is_core_of = MON state = 329 } }
+					MEN = { add_state_core = PREV transfer_state = PREV }
+				}
+				MEN = { set_capital = { state = 330 } }
+			}
+			else_if = {
+				limit = { MAN = { owns_state = 611 owns_state = 612 has_capitulated = no } }
+				every_state = {
+					limit = { OR = { is_core_of = MON state = 329 } }
+					MAN = { add_state_core = PREV transfer_state = PREV }
+				}
+			}
+			SOV = {
+				every_character = { limit = { has_character_flag = SOV_exiled_flag is_navy_leader = yes } clr_character_flag = SOV_exiled_flag }
+				for_loop_effect = { end = 4 random_character = { limit = { is_navy_leader = yes } set_nationality = FER } }
+			}
+			JAP = {
+				if = {
+					limit = { is_subject = no }
+					puppet = FER
+					division_template = {
+						name = "Siberia Division"
+						division_names_group = JAP_INF_01
+						priority = 1
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+						}
+						support = { engineer = { x = 0 y = 0 } }
+					}
+					every_state = { 
+						limit = { is_owned_by = FER } 
+						create_unit = { division = "division_template = \"Siberia Division\" start_experience_factor = 0.1" owner = JAP }
+					}
+					FER = {
+						set_politics = { ruling_party = ROOT }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = SOV }
+						create_country_leader = {
+							name = "Grigory Semyonov"
+							desc = "POLITICS_GRIGORY_SEMYONOV_DESC"
+							picture = GFX_portrait_SOV_grigory_semyonov
+							expire = "1965.1.1"
+							ideology = conservatism
+							traits = {}
+						}
+						create_country_leader = {
+							name = "Grigory Semyonov"
+							desc = "POLITICS_GRIGORY_SEMYONOV_DESC"
+							picture = GFX_portrait_SOV_grigory_semyonov
+							expire = "1965.1.1"
+							ideology = fascism_ideology
+							traits = {}
+						}
+						create_country_leader = {
+							name = "Grigory Semyonov"
+							desc = "POLITICS_GRIGORY_SEMYONOV_DESC"
+							picture = GFX_portrait_SOV_grigory_semyonov
+							expire = "1965.1.1"
+							ideology = despotism
+							traits = {}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = FIN SOV = { owns_state = 146 } }
+				FIN = { transfer_state = 146 }
+			}
 		}
 	}
-	
+
 	option = {
 		name = OGV_soviet.1.a
 	}
 }
 
-add_namespace = OGV_britain
+# Britain
 
 country_event = {
 	id = OGV_britain.1
@@ -48,20 +214,12 @@ country_event = {
 			base = 1
 		}
 		if = {
-			limit = {
-				NOT = {
-					CAN = { has_war_with = GER }
-				}
-			}
-			CAN = { 
-				add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join }
-			}
+			limit = { NOT = { CAN = { has_war_with = GER } } }
+			CAN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
 		}
 		hidden_effect = { ENG = { end_puppet = CAN } }
 		if = {
-			limit = {
-				ENG = { is_faction_leader = yes }
-			}
+			limit = { ENG = { is_faction_leader = yes } }
 			CAN = { set_faction_leader = yes }
 		}
 		news_event = { hours = 6 id = OGV_news.2 }
@@ -72,20 +230,12 @@ country_event = {
 			base = 0
 		}
 		if = {
-			limit = {
-				NOT = {
-					CAN = { has_war_with = GER }
-				}
-			}
-			CAN = { 
-				add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join }
-			}
+			limit = { NOT = { CAN = { has_war_with = GER } } }
+			CAN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
 		}
 		hidden_effect = { ENG = { end_puppet = CAN } }
 		if = {
-			limit = {
-				ENG = { is_faction_leader = yes }
-			}
+			limit = { ENG = { is_faction_leader = yes } }
 			CAN = { set_faction_leader = yes }
 		}
 		news_event = { hours = 6 id = OGV_news.2 }
@@ -105,10 +255,10 @@ country_event = {
 
 	trigger = {
 		tag = GER
-		ENG = { surrender_progress > 0.5 }
+		ENG = { surrender_progress > 0.4 }
 	}
 
-	mean_time_to_happen = { days = 1 }
+	mean_time_to_happen = { days = 2 }
 
 	option = { 
 		name = OGV_britain.2.a
@@ -273,8 +423,6 @@ country_event = {
 	fire_only_once = yes
 
 	is_triggered_only = yes
-
-	mean_time_to_happen = { days = 2 }
 	
 	option = { 
 		name = OGV_britain.3.a
@@ -515,7 +663,7 @@ country_event = {
 	}
 }
 
-add_namespace = OGV_france
+# France
 
 country_event = {
 	id = OGV_france.1
@@ -613,10 +761,11 @@ news_event = {
 		}
 	}
 	option = {
-		name = OGV_news.1.desc
+		name = OGV_news.1.d
 		trigger = { 
 			capital_scope = { is_core_of = SOV }
-			is_in_faction = no
+			NOT = { is_in_faction_with = GER }
+			NOT = { is_in_faction_with = JAP }
 		}
 	}
 }

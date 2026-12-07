@@ -320,4 +320,22 @@ The British German puppet state now completes several focuses upon forming
 
 Minor improvements to the ‘Collapse of the USSR’ system
 
+#13
 
+Fixed error where ‘Collapse of the USSR’ event fired in a civil war
+
+"Grigory Semyonov" is now leader of Democratic, Fascist and Non-Aligned East Siberian Army
+
+East Siberian Army divisions (except for the one at the capital state) are now owned by Japan
+
+20% of the Soviet Navy is now transferred to the East Siberian Army on Soviet collapse
+
+4 random Soviet admirals are transferred to the East Siberian Army on Soviet collapse
+
+Fixed error where Mengkukuo annexes Mongolia and Tannu Tuva when Mengkukuo itself has been annexed by Manchukuo, Manchukuo now annexes Mongolia and Tannu Tuva
+
+Roughly 5% of the Soviet Army now goes to Kazakhstan, gains level 1 airport (it has non by default)
+
+East Siberian Army no longer has elections if Japan has non
+
+If now Manchukuo annexes Mengkukuo after it has annexed Mongolia and Tannu Tuva, it will gain cores on Mongolia and Tannu Tuva

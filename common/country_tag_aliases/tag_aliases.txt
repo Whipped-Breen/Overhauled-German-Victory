@@ -47,7 +47,7 @@
 
 BMP = {
 	original_tag = ENG
-	has_country_flag = british_reich
+	has_cosmetic_tag = ENG_british_reich
 }
 
 RKN = {

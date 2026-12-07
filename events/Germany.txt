@@ -4401,16 +4401,9 @@ country_event = {
 				}
 			}
 			SOV = {
-				add_state_core = 354
 				transfer_state = 354
-				KUR = {
-					transfer_state = 353
-					transfer_state = 352
-					transfer_state = 800
-					transfer_state = 350
-					set_variable = { collaboration_formed_by = SOV }
-				}
-				set_autonomy = { target = KUR autonomy_state = autonomy_collaboration_government }
+				transfer_state = 353
+				transfer_state = 352
 			}
 		}
 		hidden_effect = {
@@ -7257,13 +7250,7 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_satellite } }
-		PER = {
-			promote_character = {
-				character = PER_reza_shah_pahlavi
-				ideology = gen_nazism
-			}
-		}
+		FROM = { puppet = ROOT }
 	}
 	option = { 
 		name = germany_plus.1.b
@@ -7275,6 +7262,7 @@ country_event = {
 				type = puppet_wargoal_focus
 				target = ROOT
 			} 
+			country_event = germany_plus.15
 		}
 	}
 }
@@ -7309,6 +7297,7 @@ country_event = {
 				type = puppet_wargoal_focus
 				target = ROOT
 			} 
+			country_event = germany_plus.15
 		}
 	}
 }
@@ -7332,17 +7321,6 @@ country_event = {
 			ITA = { remove_state_core = 39 }
 		}
 		RKI = {
-			set_temp_variable = { new_reichskommissariat = this }
-
-			set_cosmetic_tag = RKI_reichskommissariat
-			create_country_leader = {
-				name = "Karl Wolff"
-				desc = "POLITICS_KARL_WOLFF_DESC"
-				picture = "gfx/leaders/Portrait_Germany_Karl_Wolff.dds"
-				expire = "1965.1.1"
-				ideology = nazism
-				traits = {}
-			}
 			add_state_core = 850
 			add_state_core = 160
 			add_state_core = 736
@@ -7353,19 +7331,32 @@ country_event = {
 			add_state_core = 158
 			add_state_core = 735
 			add_state_core = 846
-
-			every_state = {
-				limit = {
-					is_core_of = RKI
-					is_controlled_by_ROOT_or_ally = yes
+			
+			hidden_effect = {
+				set_cosmetic_tag = RKI_reichskommissariat
+				create_country_leader = {
+					name = "Karl Wolff"
+					desc = "POLITICS_KARL_WOLFF_DESC"
+					picture = "gfx/leaders/Portrait_Germany_Karl_Wolff.dds"
+					expire = "1965.1.1"
+					ideology = nazism
+					traits = {}
 				}
-				GER = { transfer_state = PREV }
+				load_focus_tree = reichskommissariat_focus 
+				inherit_technology = GER
+				add_ideas = war_economy
 			}
-			reichskommissariat_setup = yes
-
+			every_core_state = {
+				limit = { is_owned_and_controlled_by = ITA }
+				transfer_state_to = RKI
+			}
 			if = {
 				limit = { country_exists = VIC }
 				VIC = { remove_state_core = 735 }
+				transfer_state = 735
+			}
+			GER = {
+				set_autonomy = { target = RKI autonomy_state = autonomy_reichskommissariat } 
 			}
 		}
 	}
@@ -7424,6 +7415,7 @@ country_event = {
 		}		
 		hidden_effect = {
 			DEN = {
+				leave_faction = yes
 				set_cosmetic_tag = DEN_reichskommissariat
 				set_politics = { ruling_party = neutrality elections_allowed = yes }
 				set_popularities = {
@@ -7431,7 +7423,6 @@ country_event = {
 					fascism = 10
 					democratic = 43
 				}
-				leave_faction = yes
 				add_ideas = GER_DEN_occupied
 				set_global_flag = DEN_occupied_by_GER
 				add_ai_strategy = {
@@ -7531,7 +7522,7 @@ country_event = {
 					is_claimed_by = MAF
 					is_owned_by = POR
 				}
-				MAF = { transfer_state = PREV }
+				transfer_state_to = MAF
 			}
 		}
 	}
@@ -7551,6 +7542,7 @@ country_event = {
 				expire = 0
 				generator = { 540 796 544 705 }
 			}
+			country_event = germany_plus.15
 		}
 	}
 }
@@ -7646,13 +7638,13 @@ country_event = {
 					value = 10
 				}
 				add_country_leader_role = {
-					character = PER_reza_shah_pahlavi
+					character = "PER_reza_shah_pahlavi"
 					country_leader = {
-						expire = "1965.1.1"
-						ideology = gen_nazism
+						ideology=gen_nazism
+						expire="1965.1.1"
 					}
+					promote_leader = yes
 				}
-				retire_country_leader = yes
 			}
 		}
 	}
@@ -7782,6 +7774,7 @@ country_event = {
 			base = 100
 		}
 		GER = { country_event = { id = germany_plus.11 hours = 1 } }
+		add_ideas = GER_soviet_military
 		195 = {
 			create_unit = {
 				division = "name = \"1. SS Motorisierte Division Sankt Petersburg\" division_template = \"SS Motorisierte Division\" start_experience_factor = 0.6 start_equipment_factor = 0.9" 
@@ -7901,34 +7894,7 @@ country_event = {
 		ai_chance = {
 			factor = 1
 		}
-		DEN = {
-			drop_cosmetic_tag = yes
-			set_politics = { ruling_party = democratic elections_allowed = yes }
-			remove_ideas = GER_DEN_occupied
-			set_country_flag = DEN_free
-
-			hidden_effect = {
-				add_popularity = { ideology = democratic popularity = 1 }
-				add_popularity = { ideology = neutrality popularity = -1 }
-				add_popularity = { ideology = fascism popularity = -1 }
-				transfer_state = 101
-				transfer_state = 337
-				delete_unit = { state = 37 }
-				delete_unit = { state = 99 }
-				USA = { set_state_controller = 101 }
-				ENG = { set_state_controller = 337 }
-			}
-			add_ai_strategy = {
-				type = befriend
-				id = GER
-				value = -200
-			}
-			add_ai_strategy = {
-				type = support
-				id = ENG
-				value = 200
-			}
-		}
+		liberate_dennmark = yes
 		if = {
 			limit = {
 				ENG = { has_war_with = GER }
@@ -7937,13 +7903,7 @@ country_event = {
 			ENG = { add_to_faction = DEN }
 		}
 		else = {
-			GER = {
-				create_wargoal = {
-					type = annex_everything
-					target = DEN
-					expire = 0
-				}
-			}
+			GER = { declare_war_on = { target = DEN type = annex_everything } }
 		}
 		GER = {
 			set_state_controller = 37
@@ -7955,7 +7915,7 @@ country_event = {
 	id = germany_plus.13
 	title = germany_plus.13.t
 	desc = germany_plus.13.desc
-	picture = GFX_report_event_generic_military_parade
+	picture = GFX_report_event_yugoslavian_split
 
 	is_triggered_only = yes
 
@@ -8028,6 +7988,7 @@ country_event = {
 					}
 				}
 				set_state_controller = 105
+				set_state_controller = 853
 				hidden_effect = { add_state_claim = 105 }
 				if = {
 					limit = { ALB = { is_subject_of = ITA } }
@@ -8107,5 +8068,138 @@ country_event = {
 		#		transfer_state = 106
 		#	}
 		}
+	}
+}
+country_event = {
+	id = germany_plus.14
+	title = germany_plus.14.t
+	desc = germany_plus.14.desc
+	picture = GFX_report_event_gre_italian_troops
+
+	is_triggered_only = yes
+	
+	option = { 
+		name = germany_plus.14.a
+		ai_chance = {
+			factor = 20
+			modifier = {
+				threat > 20
+				factor = 2
+			}
+			modifier = {
+				is_in_faction = no
+				factor = 2
+			}
+			modifier = {
+				is_in_faction_with = FROM
+				factor = 2
+			}
+			modifier = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = FROM }
+				factor = 0.5
+			}
+		}
+		GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_satellite } }
+		PER = {
+			add_country_leader_role = {
+				character = "PER_reza_shah_pahlavi"
+				country_leader = {
+					ideology=gen_nazism
+					expire="1965.1.1"
+				}
+				promote_leader = yes
+			}
+		}
+	}
+	option = { 
+		name = germany_plus.14.b
+		ai_chance = {
+			factor = 25
+			modifier = {
+				threat > 20
+				factor = 2
+			}
+			modifier = {
+				is_in_faction = no
+				factor = 2
+			}
+			modifier = {
+				is_in_faction_with = FROM
+				factor = 2
+			}
+			modifier = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = FROM }
+				factor = 0.5
+			}
+		}
+		GER = {
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = ROOT
+			} 
+			country_event = germany_plus.15
+		}
+	}
+}
+country_event = {
+	id = germany_plus.15
+	title = germany_plus.15.t
+	desc = germany_plus.15.desc
+	picture = GFX_report_event_bul_artillery
+
+	is_triggered_only = yes
+
+	option = { 
+		name = germany_plus.15.a
+		ai_chance = {
+			base = 1
+		}
+		effect_tooltip = {
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = FROM
+			}
+		}
+	}
+}
+country_event = {
+	id = germany_plus.16
+	title = germany_plus.16.t
+	desc = germany_plus.16.desc
+	picture = GFX_report_event_bul_ff_troops_yugoslavia
+
+	is_triggered_only = yes
+
+	option = { 
+		name = germany_plus.16.a
+		ai_chance = {
+			base = 1
+		}
+		add_state_core = 834
+		if = {
+			limit = { any_allied_country = { owns_state = 198 } }
+			transfer_state = 198
+		}
+		else = { add_state_claim = 198 set_state_controller = 198 }
+		if = {
+			limit = { any_allied_country = { owns_state = 834 } }
+			transfer_state = 834
+		}
+		else = { set_state_controller = 834 }
+		if = {
+			limit = { any_allied_country = { owns_state = 192 } }
+			transfer_state = 192
+		}
+		else = { add_state_claim = 192 set_state_controller = 192 }
+	}
+	
+	option = { 
+		name = germany_plus.16.a
+		ai_chance = {
+			base = 1
+		}
+		
 	}
 }

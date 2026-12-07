@@ -5,7 +5,7 @@ RSB = {
 	color_ui = rgb { 163 17 31 }
 }
 OSB = {
-	color = rgb { 60 60 60 }
+	color = rgb { 54 54 54 }
 	color_ui = rgb { 115 115 115 }
 }
 MAF = {

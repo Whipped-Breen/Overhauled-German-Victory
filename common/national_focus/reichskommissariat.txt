@@ -3,11 +3,29 @@ focus_tree = {
 	
 	country = {
 		factor = 0
+		modifier = {
+			add = 10
+			OR = {
+				tag = RKN
+				tag = RKS
+				tag = RKD
+				tag = RKH
+				tag = RKB
+				tag = RKO
+				tag = RKU
+				tag = RKM
+				tag = RKK
+				tag = RKT
+				tag = RKV
+				tag = RKI
+				tag = OSB
+			}
+		}
 	}
 	
 	default = no
 
-	continuous_focus_position = { x = 100 y = 950 }
+	continuous_focus_position = { x = 100 y = 1200 }
 	
 	focus = {
 		id = reichskommissariat_submit_to_the_fuhrer_ost #Eastern Europe
@@ -248,6 +266,44 @@ focus_tree = {
 					type = arms_factory
 					level = 1
 					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = reichskommissariat_export_resources
+		icon = GFX_focus_generic_industry_1
+		prerequisite = { focus = reichskommissariat_reprivatize_land }
+		x = 4
+		y = 1
+		relative_position_id = reichskommissariat_reprivatize_land
+		cost = 10
+		
+		available_if_capitulated = yes
+		allow_branch = { is_debug = yes }
+		
+		ai_will_do = {
+			factor = 100
+		}
+
+		bypass = {
+		
+		}
+
+		completion_reward = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						has_resources_amount = { resource = oil amount > 0 }
+						has_resources_amount = { resource = aluminium amount > 0 }
+						has_resources_amount = { resource = rubber amount > 0 }
+						has_resources_amount = { resource = tungsten amount > 0 }
+						has_resources_amount = { resource = steel amount > 0 }
+						has_resources_amount = { resource = chromium amount > 0 }
+					}
+				}
+				ROOT = {
+					give_resource_rights = { receiver = GER state = PREV }
 				}
 			}
 		}
@@ -658,7 +714,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_stability = 0.02
+			add_stability = 0.2
 			add_ideas = reichskommissariat_collaborate_with_local_fascists
 		}
 	}
@@ -896,7 +952,7 @@ focus_tree = {
 	focus = {
 		id = OSB_submit_to_the_reichsfuhrer #Burgandy
 		icon = GFX_focus_ger_reichskommisariats
-		x = 13
+		x = 12
 		y = 0
 		cost = 10
 		
@@ -1359,7 +1415,7 @@ focus_tree = {
 		prerequisite = { focus = OSB_french_equipment focus = OSB_german_equipment }
 		prerequisite = { focus = OSB_waffen_ss_volunteers }
 		x = -3
-		y = 2
+		y = 3
 		relative_position_id = OSB_german_industrial_support
 		cost = 10
 		
@@ -1872,7 +1928,7 @@ focus_tree = {
 	focus = {
 		id = reichskommissariat_army_effort
 		icon = GFX_goal_generic_axis_build_infantry
-		x = 7
+		x = 6
 		y = 0
 		cost = 10
 		
@@ -2128,10 +2184,9 @@ focus_tree = {
 	focus = {
 		id = reichskommissariat_german_dockyards_3
 		icon = GFX_focus_POL_develop_polish_shipbuilding
-		prerequisite = { focus = reichskommissariat_german_dockyards }
-		prerequisite = { focus = reichskommissariat_german_industry_3 }
-		x = -2
-		y = 1
+		prerequisite = { focus = reichskommissariat_german_dockyards_2 }
+		x = 0
+		y = 2
 		relative_position_id = reichskommissariat_german_dockyards
 		cost = 10
 
@@ -2139,22 +2194,78 @@ focus_tree = {
 
 		completion_reward = {
 			set_temp_variable = { coastal_state_num = 0 }
-			every_controlled_state = {
+			random_controlled_state = {
 				limit = {
+					free_building_slots = {
+						building = dockyard
+						size > 1
+						include_locked = yes
+					}
 					is_coastal = yes
 				}
-				add_to_temp_variable = { coastal_state_num = 1 }
+				add_to_temp_variable = { coastal_state_num = 2 }
+				effect_tooltip = {
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = dockyard
+						size > 1
+						include_locked = yes
+					}
+					is_coastal = yes
+				}
+				add_to_temp_variable = { coastal_state_num = 2 }
+				effect_tooltip = {
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+				}
 			}
 			GER = { add_offsite_building = { type = dockyard level = coastal_state_num } }
 		}
 	}
 	focus = {
-		id = reichskommissariat_modular_construction
-		icon = GFX_focus_generic_navy_battleship2
-		prerequisite = { focus = reichskommissariat_german_dockyards }
-		x = 3
+		id = reichskommissariat_u_boats
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = reichskommissariat_german_industry_3 }
+		x = 2
 		y = 1
 		relative_position_id = reichskommissariat_german_dockyards
+		cost = 10
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = GER_u_boat_effort
+				bonus = 1.0
+				uses = 2
+				category = ss_tech
+			}
+			if = {
+				limit = {
+					has_dlc = "Man the Guns"
+				}
+				set_technology = { cruiser_submarines = 1 }
+			}
+		}
+	}
+	focus = {
+		id = reichskommissariat_modular_construction
+		icon = GFX_focus_generic_navy_battleship2
+		prerequisite = { focus = reichskommissariat_u_boats }
+		x = 0
+		y = 2
+		relative_position_id = reichskommissariat_u_boats
 		cost = 10
 		ai_will_do = {
 			factor = 1
@@ -2178,6 +2289,7 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
+			navy_experience = 50
 			add_tech_bonus = {
 				name = land_doc_bonus
 				bonus = 2.0
@@ -2207,12 +2319,9 @@ focus_tree = {
 		completion_reward = {
 			air_experience = 50
 			capital_scope = {
-				set_temp_variable = { capital_air_base = building_level@air_base }
-				subtract_from_temp_variable = { var = capital_air_base value = 10 }
-				multiply_temp_variable = { capital_air_base = -1 }
 				add_building_construction = {
 					type = air_base
-					level = capital_air_base
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -2223,18 +2332,87 @@ focus_tree = {
 		icon = GFX_goal_generic_air_doctrine
 		prerequisite = { focus = reichskommissariat_air_effort }
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = reichskommissariat_air_effort
 		cost = 8
 		
 		available_if_capitulated = yes
 
 		completion_reward = {
+			air_experience = 50
 			add_tech_bonus = {
 				name = air_doc_bonus
 				bonus = 2.0
 				uses = 1
 				category = air_doctrine
+			}
+		}
+	}
+	focus = {
+		id = reichskommissariat_CAS
+		icon = GFX_goal_generic_CAS
+		prerequisite = { focus = reichskommissariat_air_effort }
+		x = 1
+		y = 1
+		relative_position_id = reichskommissariat_air_effort
+		cost = 10
+		ai_will_do = {
+			factor = 0.25
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 1.0
+				uses = 2
+				category = cas_bomber			
+			}
+		}
+	}
+	focus = {
+		id = reichskommissariat_fighter_focus
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = reichskommissariat_CAS }
+		x = 0
+		y = 2
+		relative_position_id = reichskommissariat_CAS
+		cost = 10
+		ai_will_do = {
+			factor = 0.25
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = fighter_bonus
+				bonus = 1.0
+				uses = 3
+				category = light_fighter
+				category = cat_heavy_fighter
+			}
+		}
+	}
+	focus = {
+		id = reichskommissariat_naval_air
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = reichskommissariat_air_effort }
+		prerequisite = { focus = reichskommissariat_naval_effort }
+		x = -1
+		y = 3
+		relative_position_id = reichskommissariat_air_effort
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = nav_bomber_bonus
+				bonus = 1.0
+				uses = 2
+				category = naval_bomber
 			}
 		}
 	}

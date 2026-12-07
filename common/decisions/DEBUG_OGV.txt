@@ -1,26 +1,25 @@
 debug_decisions = {
-    GER_DEBUG_prepare_sov = {
-
-		available = {
-			NOT = { has_global_flag = collapse_of_ussr }
-		}
-
-		visible = {
-			original_tag = GER
-            has_government = fascism
-		}
-
-		fire_only_once = no
-		cost = 0
-
-		complete_effect = {
-			break_up_the_soviet_union = yes
-		}
-
-		ai_will_do = {
-			base = 0
-		}
-	}
+#    GER_DEBUG_prepare_sov = {
+#
+#		available = {
+#			NOT = { has_global_flag = collapse_of_ussr }
+#		}
+#
+#		visible = {
+#			original_tag = GER
+#            		has_government = fascism
+#		}
+#		
+#		complete_effect = {
+#			SOV = {
+#				country_event = OGV_soviet.1
+#			}
+#		}
+#
+#		ai_will_do = {
+#			base = 0
+#		}
+#	}
 
     GER_DEBUG_get_reichskommissariats = {
 
@@ -30,12 +29,9 @@ debug_decisions = {
 
 		visible = {
 			original_tag = GER
-            has_government = fascism
+            		has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
 			complete_national_focus = GER_form_the_reichskommissariats
 		}
@@ -58,12 +54,9 @@ debug_decisions = {
 
 		visible = {
 			original_tag = GER
-            has_government = fascism
+            		has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
 			complete_national_focus = GER_align_romania
 			complete_national_focus = GER_align_hungary
@@ -92,12 +85,9 @@ debug_decisions = {
 
 		visible = {
 			original_tag = GER
-            has_government = fascism
+            		has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
 			complete_national_focus = GER_ussr_war_goal
             complete_national_focus = GER_danzig_or_war
@@ -125,12 +115,9 @@ debug_decisions = {
 
 		visible = {
 			original_tag = GER
-            has_government = fascism
+            		has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
 			complete_national_focus = GER_demand_slovenia
             complete_national_focus = GER_first_ljubljana_award
@@ -150,12 +137,9 @@ debug_decisions = {
 
 		visible = {
 			original_tag = GER
-            has_government = fascism
+            		has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
             every_country = {
                 limit = {
@@ -213,10 +197,7 @@ debug_decisions = {
 			original_tag = GER
             has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
             declare_war_on = { target = SOV type = annex_everything }
 			
@@ -228,16 +209,39 @@ debug_decisions = {
 				every_state = {
 					limit = {
 						is_claimed_by = SOV
-						is_owned_by = POL
+						OR = {
+							is_owned_by = POL
+							is_owned_by = ROM
+						}
 					}
-					SOV = { transfer_state = PREV }
+					transfer_state_to = SOV
 				}
-				every_state = {
-					limit = {
-						is_claimed_by = SOV
-						is_owned_by = ROM
-					}
-					SOV = { transfer_state = PREV }
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+	
+	GER_DEBUG_war_Axis = {
+
+		available = {
+			has_war_with = ENG
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+		
+		complete_effect = {
+            every_other_country = {
+				limit = { is_in_faction_with = ROOT }
+				add_to_war = { 
+					targeted_alliance = GER 
+					enemy = ENG 
+					hostility_reason = asked_to_join 
 				}
 			}
 		}
@@ -257,10 +261,7 @@ debug_decisions = {
 			original_tag = GER
             has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
            YUG = {
                 complete_national_focus = YUG_united_autonomous_croatia
@@ -281,10 +282,7 @@ debug_decisions = {
 			original_tag = GER
             has_government = fascism
 		}
-
-		fire_only_once = no
-		cost = 0
-
+		
 		complete_effect = {
            YUG = {
                 complete_national_focus = YUG_devolved_croatia

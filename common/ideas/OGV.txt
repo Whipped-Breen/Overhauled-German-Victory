@@ -11,7 +11,7 @@ ideas = {
 			picture = saf_history_of_segregation
 			
 			modifier = {
-				conscription = -0.1
+				conscription = -0.2
 				industrial_capacity_factory = 0.5
 				industrial_capacity_dockyard = 0.5
 			}
@@ -29,7 +29,8 @@ ideas = {
 			modifier = {
 				cic_to_overlord_factor = 0.2
 				consumer_goods_factor = -0.5
-				min_export = 1
+				autonomy_gain_trade_factor -0.5
+				faction_trade_opinion_factor = 0.25
 			}
 		}
 		reichskommissariat_german_command = {
@@ -230,7 +231,7 @@ ideas = {
 
 			modifier = {
 				ai_license_acceptance = 100
-				license_production_speed = 1
+				license_production_speed = -1
 			}
 		}
 		reichskommissariat_local_research = {
@@ -245,7 +246,6 @@ ideas = {
 
 			modifier = {
 				ai_license_acceptance = 100
-				license_production_speed = 1
 				license_tech_difference_speed = 1
 			}
 		}
@@ -335,6 +335,26 @@ ideas = {
 				conscription = -1
 			}
 		}
+		
+		GER_soviet_military = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = ast_volunteer_defence_corps
+
+			modifier = {
+				supply_consumption_factor = -0.1
+				planning_speed = 0.2
+			}
+			equipment_bonus = {
+				support_equipment = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+
 		GER_SOV_surrender = {
 		
 			allowed_civil_war = {

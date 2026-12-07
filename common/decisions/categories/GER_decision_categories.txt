@@ -65,6 +65,17 @@ GER_aid_hun_rom_democratic_civil_war = {
 	}
 }
 
+GER_takeover_hun_rom_bul_margarethe = {
+	icon = generic_foreign_policy
+	allowed = {
+		original_tag = GER
+	}
+	visible = {
+		has_government = fascism
+		has_completed_focus = GER_balkans
+	}
+}
+
 GER_austro_hungarian_empire = {
 	allowed = {
 		OR = {
