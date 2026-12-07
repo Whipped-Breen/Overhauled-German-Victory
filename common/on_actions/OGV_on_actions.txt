@@ -1,0 +1,268 @@
+on_actions = {
+	# country 
+	# ROOT is capitulated country, FROM is winner
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						tag = GER
+						has_completed_focus = GER_form_the_reichskommissariats
+					}
+				}
+				every_other_country = {
+					limit = {
+						has_country_flag = reichskommissariat
+					}
+					if = {
+						limit = { owns_state = 145 }
+						FIN = { transfer_state = 145 }
+					}
+					if = {
+						limit = { has_cosmetic_tag = SCA_reichskommissariat }
+						every_state = {
+							limit = { is_owned_by = PREV is_core_of = SWE }
+							SWE = { transfer_state = PREV }
+						}
+						every_state = {
+							limit = { is_owned_by = PREV is_core_of = DEN }
+							DEN = { transfer_state = PREV }
+						}
+						ICE = { transfer_state = 100 }
+					}
+					if = {
+						limit = {
+							is_dynamic_country = yes
+						}
+						if = {
+							limit = { original_tag = SOV }
+							if = {
+								limit = { any_country = { exists = yes original_tag = SOV NOT = { has_country_flag = reichskommissariat } } }
+								SOV = { annex_country = { target = PREV } }
+							}
+							else = {
+								GER = { annex_country = { target = PREV } }
+							}
+						}
+						every_other_country = {
+							limit = {
+								original_tag = PREV
+								NOT = { has_country_flag = reichskommissariat }
+							}
+							set_temp_variable = { original_country = this }
+						}
+						every_state = {
+							limit = {
+								is_core_of = original_country
+								is_owned_by = PREV
+							}
+							var:original_country = { transfer_state = PREV }
+						}
+					}
+					else = {
+						drop_cosmetic_tag = yes
+						kill_ideology_leader = fascism
+						GER = { end_puppet = PREV }
+						if = {
+							limit = { has_focus_tree = reichskommissariat_focus }
+							load_focus_tree = generic_focus
+						}
+
+						if = {
+							limit = { original_tag = BEL }
+							remove_state_core = 29
+						}
+						if = {
+							limit = { original_tag = BLR }
+							every_state = {
+								limit = {
+									OR = {
+										is_core_of = EST
+										is_core_of = LAT
+										is_core_of = LIT
+										state = 210
+										state = 209
+									}
+									NOT = { state = 188 }
+								}
+								remove_core_of = BLR
+							}
+							set_capital = { state = 206 }
+						}
+						if = {
+							limit = { original_tag = UKR }
+							remove_state_core = 137
+							remove_state_core = 245
+							remove_state_core = 240
+							remove_state_core = 260
+							remove_state_core = 265
+							remove_state_core = 217
+							remove_state_core = 220
+							remove_state_core = 218
+							remove_state_core = 239
+							remove_state_core = 829
+							remove_state_core = 401
+							add_state_core = 91
+							add_state_core = 89
+						}
+						if = {
+							limit = { original_tag = GEO }
+							every_state = {
+								limit = {
+									is_RKK_state = yes
+								}
+								remove_core_of = GEO
+							}
+							add_state_core = 231
+							add_state_core = 826
+						}
+						if = {
+							limit = { original_tag = KAZ }
+							remove_state_core = 833
+							remove_state_core = 249
+							remove_state_core = 399
+							remove_state_core = 651
+						}
+						if = {
+							limit = { original_tag = VGE }
+							remove_state_core = 218
+							remove_state_core = 401
+							remove_state_core = 245
+							remove_state_core = 217
+							remove_state_core = 265
+							remove_state_core = 239
+							set_capital = { state = 829 }
+						}
+					}
+					if = {
+						limit = { original_tag = KAZ }
+						if = {
+							limit = { any_country = { exists = yes original_tag = SOV NOT = { has_country_flag = reichskommissariat } } }
+							SOV = { annex_country = { target = PREV } }
+						}
+						else = {
+							GER = { annex_country = { target = PREV } }
+						}
+					}
+				}
+				random_other_country = {
+					limit = { has_cosmetic_tag = SER_reichskommissariat }
+					if = {
+						limit = {
+							country_exists = YUG
+						}
+						YUG = {
+							annex_country = {
+								target = SER
+							}
+						}
+						SER = {
+							drop_cosmetic_tag = yes
+							set_politics = { ruling_party = neutrality elections_allowed = yes }
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						tag = DEN
+						has_idea = GER_DEN_occupied
+					}
+					liberate_dennmark = yes
+					GER = {
+						set_state_controller = 37
+						set_state_controller = 99
+					}
+				}
+			}
+			if = {
+				limit = {
+					original_tag = DEN
+					has_country_flag = DEN_free
+				}
+				DEN = { 
+					transfer_state = 101
+					transfer_state = 337
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						tag = YUG
+					}
+					FROM = {
+						OR = {
+							tag = GER
+							is_in_faction_with = GER
+						}
+					}
+					GER = { has_government = fascism }
+				}
+				GER = { country_event = germany_plus.13 }
+			}
+		}
+	}
+
+	on_war = {
+		effect = {
+			if = {
+				limit = { 
+					original_tag = ROM
+					is_in_faction_with = GER
+					has_war_with = SOV
+				}
+				ROM_transnistria_transfer = yes
+			}
+		}
+	}
+	
+	on_join_faction = {
+		effect = {
+			if = {
+				limit = { 
+					original_tag = ROM
+					is_in_faction_with = GER
+				}
+				ROM_transnistria_transfer = yes
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			
+		}
+	}
+
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					date > 1939.1.1
+				}
+				69 = { add_core_of = GER }
+				74 = { add_core_of = GER }
+				188 = { add_core_of = GER }
+				9 = { add_dynamic_modifier = { modifier = GER_protectorate_of_bohemia_and_moravia scope = GER } }
+				75 = { add_dynamic_modifier = { modifier = GER_protectorate_of_bohemia_and_moravia scope = GER } }
+			}
+		}
+	}
+
+	on_release_as_free = {
+		effect = {
+			if = {
+				limit = {
+					tag = SOV
+					country_exists = RSB
+					SOV = { has_government = RSB }
+				}
+				SOV = { annex_country = { target = RSB transfer_troops = yes } }
+				RSB = {
+					every_unit_leader = {
+						set_nationality = SOV
+					}
+				}
+			}
+		}
+	}
+}

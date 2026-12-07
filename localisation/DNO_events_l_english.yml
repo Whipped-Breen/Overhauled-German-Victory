@@ -31,48 +31,55 @@
  OGV_britain.6.a:0 "Establish Welsh puppet state."
  OGV_britain.6.b:0 "Rather not."
 
- OGV_italy.1.t:0 "Italian Civil War"
- OGV_italy.1.desc:0 "Mussolini was deposed and arrested by King Victor Emmanuel III. However, German forces shortly succeeded in taking control of northern and central Italy. Mussolini has been rescued by was rescued by German paratroopers. The King has formed a rival goverment in the south, supported by the Allies.\nThe Germans have flocked to support the fascist goverment As result, the Italian Co-Belligerent Army was created to fight against the German occupiers. These loyalists may be poorly trained, but no one can question their enthusiasm. \nThe battle-lines have been drawn - which faction should we support?"
- OGV_italy.1.a:0 "Side with the Fascists!"
- OGV_italy.1.b:0 "Side with the Resistance!"
-
  germany_plus.1.t:0 "Subservience to [GER.GetNameDef]"
+
  germany_plus.2.t:0 "Subservience to [GER.GetNameDef]"
+
  germany_plus.3.t:0 "Fate of Italy"
  germany_plus.3.desc:0 "We must now decide the fate of [ITA.GetLeader] and the Italian Peninsula"
  germany_plus.3.a:0 "Establish the Italian Social Republic and Reichsprotektorat Hochitalien!"
  germany_plus.3.b:0 "Establish the Italian Social Republic!"
  germany_plus.3.c:0 "Establish the Italian Social Republic, seize Germanic Italy!"
+
  germany_plus.4.t:0 "Occupation of Denmark"
  germany_plus.4.desc:0 "We will respect Danish sovereignty and territorial integrity, as well as neutrality, and most Danish institutions will continue to function relatively normally. King Christian X will remain in the country as Danish head of state. We will be formally represented by a Reichsbevollmächtigter."
  germany_plus.4.a:0 "Civilian occupation."
+
  germany_plus.5.t:0 "Transfer ownership of Åland"
+
  germany_plus.6.t:0 "Give Portuguese colonies to Mittelafrika"
+
  germany_plus.7.t:0 "Ultimatum from the [GER.GetFactionName]"
  germany_plus.7.desc:0 "With Turkey under the thumb of Germany, [From.GetLeader] has put pressure on our government to join their ranks. The Soviet-German alliance has put us in a position where neutrality is no longer an option, and now an ultimatum has arrived from Berlin demanding we cede our eastern territories to their Soviet allies and join them in the very pact they are using to force our hand.\n\nAlthough we cannot maintain neutrality, there are other options. Seeking support from Britain is one, standing our ground is another. None, however, can secure the future of the republic with certainty."
  germany_plus.7.a:0 "If we work with the Germans, we may find the opportunity to reclaim other land."
  germany_plus.7.b:0 "We can count on British support, and they can count on us."
  germany_plus.7.c:0 "If these despots want to take our home, they have to fight for it."
+
  germany_plus.8.t:0 "Ultimatum from the [GER.GetFactionName]"
  germany_plus.8.desc:0 "With Turkey under the thumb of Germany, [From.GetLeader] has put pressure on our government to join their ranks. The Soviet-German alliance has put us in a position where neutrality is no longer an option, and now an ultimatum has arrived from Berlin demanding we cede our eastern territories to their Soviet allies and join them in the very pact they are using to force our hand.\n\nAlthough we cannot maintain neutrality, there are other options. Seeking support from Britain is one, standing our ground is another. None, however, can secure the future of the republic with certainty."
  germany_plus.8.a:0 "If we work with the Germans, we may find the opportunity to reclaim other land."
  germany_plus.8.b:0 "We can count on British support, and they can count on us."
  germany_plus.8.c:0 "If these despots want to take our home, they have to fight for it."
+
  germany_plus.9.t:0 "Ultimatum from the [GER.GetFactionName]"
  germany_plus.9.desc:0 "With Turkey under the thumb of Germany, [From.GetLeader] has put pressure on our government to join their ranks. The Soviet-German alliance has put us in a position where neutrality is no longer an option, and now an ultimatum has arrived from Berlin demanding we cede our eastern territories to their Soviet allies and join them in the very pact they are using to force our hand.\n\nAlthough we cannot maintain neutrality, there are other options. Seeking support from Britain is one, standing our ground is another. None, however, can secure the future of the republic with certainty."
  germany_plus.9.a:0 "If we work with the Germans, we may find the opportunity to reclaim other land."
  germany_plus.9.b:0 "We can count on British support, and they can count on us."
  germany_plus.9.c:0 "If these despots want to take our home, they have to fight for it."
  germany_plus.10.t:0 "SS-NKVD Cooperation"
+
  germany_plus.11.t:0 "SS-NKVD Cooperation"
  germany_plus.11.desc:0 "NKVD manpower has been sent to support the extra divisions from the USSR."
  germany_plus.11.a:0 "Useful"
+
  germany_plus.12.t:0 "Ultimatum to the Danish government"
  germany_plus.12.desc:0 "We have sent an ultimatum to the Danish government, including the following demands; A ban on people assembling in public, outlawing strikes, the introduction of a curfew, censorship should be conducted with German assistance, special (German military) courts should be introduced, and the death penalty should be introduced in cases of sabotage. In addition, the city of Odense was ordered to pay a fine of 1 million kroner for the death of a German soldier killed in that city and hostages were to be held as security.\n\nThe Danish government refused."
  germany_plus.12.a:0 "Institute martial law."
+
  germany_plus.13.t:0 "Occupation of Yugoslavia"
  germany_plus.13.desc:0 "Yugoslavia will be divided between the surrounding Axis states in accordance with territorial claims and control of key logistics and resources for the Reich."
- germany_plus.13.a:0 "Initiate Occupation!"
+ germany_plus.13.a:0 "Initiate Occupation! Make a [CRO.GetAdjetive] puppet"
+ germany_plus.13.b:0 "Initiate Occupation!"
 
  OGV_news.1.t:0 "Collapse of the Soviet Union"
  OGV_news.1.desc:0 "German officials have just announced the surrendering of European Russia too the Wehrmacht, with Siberia and Central Asia breaking off. However, in the east the Japanese and its puppets have seized countrol over the former USSR's territories in the East due to the Red Army having moved its forces to the nations's western front."

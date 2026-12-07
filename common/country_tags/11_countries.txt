@@ -1,5 +1,4 @@
-WSI = "countries/West Siberia.txt"
-ESI = "countries/East Siberia.txt"
-FAE = "countries/Far Eastern.txt"
-BUR = "countries/Burgundy.txt"
+RSB = "countries/Red Siberia.txt"
+OSB = "countries/Burgundy.txt"
 MAF = "countries/Mittelafrika.txt"
+LBD = "countries/High Italy.txt"

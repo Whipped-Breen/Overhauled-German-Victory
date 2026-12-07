@@ -1,7 +1,0 @@
-DNO_surrender = {
-	icon = generic_propaganda
-
-	visible = {
-
-	}
-}

@@ -1,0 +1,31 @@
+characters={
+	MAF_franz_ritter_von_epp={
+		name="Franz Ritter von Epp"
+		portraits={
+			civilian={
+				large="gfx/leaders/Portrait_Germany_Franz_Ritter_von_Epp.dds"
+			}
+		}
+		field_marshal={
+			traits={ old_guard politically_connected war_hero jungle_rat }
+			skill=3
+			attack_skill=2
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=3784
+		}
+		country_leader={
+			desc="POLITICS_FRANZ_RITTER_VON_EPP_DESC"
+			ideology=nazism
+			expire="1965.1.1.1"
+			id=-1
+		}
+		country_leader={
+			desc="POLITICS_FRANZ_RITTER_VON_EPP_DESC"
+			ideology=despotism
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+}

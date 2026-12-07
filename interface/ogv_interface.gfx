@@ -11,17 +11,27 @@ spriteTypes = {
 	}
 
 	spriteType = {
-		name = "GFX_BUR_goal"
-		texturefile = "gfx/interface/goals/BUR_goal.dds"
+		name = "GFX_OSB_goal"
+		texturefile = "gfx/interface/goals/OSB_goal.dds"
 	}
 
 	spriteType = {
 		name = "GFX_ger_foreign_state"
-		texturefile = "gfx/interface/decisions/decision_ger_claim_yugo_2.dds"
+		texturefile = "gfx/interface/decisions/decision_oppression.dds"
 	}
 
 	spriteType = {
 		name = "GFX_ger_lebensraum_state"
 		texturefile = "gfx/interface/decisions/decision_category_eng_move_to_secure_the_dominions.dds"
-	}	
+	}
+
+	spriteType = {
+		name = "GFX_ger_protectorate_of_bohemia_and_moravia"
+		texturefile = "gfx/flags/medium/CZE_protectorate_of_bohemia_and_moravia.tga"
+	}
+
+	spriteType = {
+		name = "GFX_ger_generalgouvernement"
+		texturefile = "gfx/flags/medium/GER_fascism.tga"
+	}
 }

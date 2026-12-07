@@ -1,0 +1,294 @@
+debug_decisions = {
+    GER_DEBUG_prepare_sov = {
+
+		available = {
+			NOT = { has_global_flag = collapse_of_ussr }
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+			break_up_the_soviet_union = yes
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+    GER_DEBUG_get_reichskommissariats = {
+
+		available = {
+			NOT = { has_completed_focus = GER_form_the_reichskommissariats }
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+			complete_national_focus = GER_form_the_reichskommissariats
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+    GER_DEBUG_balkans_ally = {
+
+		available = {
+			NOT = {
+                has_completed_focus = GER_align_romania
+                has_completed_focus = GER_align_hungary
+                is_in_faction_with = HUN
+                is_in_faction_with = ROM
+            }
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+			complete_national_focus = GER_align_romania
+			complete_national_focus = GER_align_hungary
+            add_to_faction = HUN
+            add_to_faction = ROM
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+    
+    GER_DEBUG_invasion_goals = {
+
+		available = {
+			NOT = {
+                has_completed_focus = GER_ussr_war_goal
+                has_completed_focus = GER_danzig_or_war
+                has_completed_focus = GER_around_maginot
+                has_completed_focus = GER_war_with_france
+                has_completed_focus = GER_operation_tannenbaum
+                has_completed_focus = GER_weserubung
+                has_completed_focus = GER_demand_slovenia
+            }
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+			complete_national_focus = GER_ussr_war_goal
+            complete_national_focus = GER_danzig_or_war
+            complete_national_focus = GER_around_maginot
+            complete_national_focus = GER_war_with_france
+            complete_national_focus = GER_operation_tannenbaum
+            complete_national_focus = GER_weserubung
+            complete_national_focus = GER_demand_slovenia
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+    GER_DEBUG_invade_yugoslavia = {
+
+		available = {
+			NOT = {
+                has_completed_focus = GER_demand_slovenia
+                has_completed_focus = GER_first_ljubljana_award
+                has_completed_focus = GER_fate_of_yugoslavia
+            }
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+			complete_national_focus = GER_demand_slovenia
+            complete_national_focus = GER_first_ljubljana_award
+            complete_national_focus = GER_fate_of_yugoslavia
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+    GER_DEBUG_conquer = {
+
+		available = {
+			
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+            every_country = {
+                limit = {
+                    OR = {
+                        tag = NOR
+                        tag = SWE
+                        tag = DEN
+                        tag = HOL
+                        tag = BEL
+                        tag = LUX
+                        tag = FRA
+                        tag = POL
+                        tag = YUG
+                    }
+                }
+                GER = {
+                    declare_war_on = {
+                        target = PREV
+                        type = annex_everything
+                    }
+                }
+                every_state = {
+                    limit = {
+                        is_owned_and_controlled_by = PREV
+                        is_in_home_area = yes
+                    }
+                    GER = { set_state_controller = PREV }
+                    owner = {
+                        delete_unit = { state = PREV }
+                    }
+                }
+                if = {
+                    limit = { tag = DEN }
+                    country_event = { id = wtt_denmark.1 days = 1 }
+                }
+            }
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+    GER_DEBUG_war_sov = {
+
+		available = {
+			
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+            declare_war_on = { target = SOV type = annex_everything }
+			
+			SOV = {
+				annex_country = { target = LIT }
+				annex_country = { target = LAT }
+				annex_country = { target = EST }
+
+				every_state = {
+					limit = {
+						is_claimed_by = SOV
+						is_owned_by = POL
+					}
+					SOV = { transfer_state = PREV }
+				}
+				every_state = {
+					limit = {
+						is_claimed_by = SOV
+						is_owned_by = ROM
+					}
+					SOV = { transfer_state = PREV }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+    GER_DEBUG_YUG_release_CRO = {
+
+		available = {
+			NOT = { has_completed_focus = YUG_united_autonomous_croatia }
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+           YUG = {
+                complete_national_focus = YUG_united_autonomous_croatia
+            }
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+    GER_DEBUG_YUG_release_CRO_2 = {
+
+		available = {
+			NOT = { has_completed_focus = YUG_devolved_croatia }
+		}
+
+		visible = {
+			original_tag = GER
+            has_government = fascism
+		}
+
+		fire_only_once = no
+		cost = 0
+
+		complete_effect = {
+           YUG = {
+                complete_national_focus = YUG_devolved_croatia
+            }
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

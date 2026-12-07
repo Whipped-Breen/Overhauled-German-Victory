@@ -4,22 +4,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -34,12 +30,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -51,12 +45,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -66,28 +58,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "SWE_reichskommissariat_light_plane_entity"
@@ -95,22 +81,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -125,12 +107,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -142,12 +122,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -157,28 +135,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "DEN_reichskommissariat_light_plane_entity"
@@ -186,22 +158,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -216,12 +184,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -233,12 +199,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -248,28 +212,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "HOL_reichskommissariat_light_plane_entity"
@@ -277,22 +235,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -307,12 +261,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -324,12 +276,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -339,28 +289,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "BEL_reichskommissariat_light_plane_entity"
@@ -368,22 +312,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -398,12 +338,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -415,12 +353,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -430,28 +366,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "BLR_reichskommissariat_light_plane_entity"
@@ -459,22 +389,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -489,12 +415,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -506,12 +430,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -521,28 +443,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "UKR_reichskommissariat_light_plane_entity"
@@ -550,22 +466,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -580,12 +492,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -597,12 +507,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -612,28 +520,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "GEO_reichskommissariat_light_plane_entity"
@@ -641,22 +543,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -671,12 +569,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -688,12 +584,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -703,28 +597,22 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }
-
-
 
 entity = {
 	name = "KAZ_reichskommissariat_light_plane_entity"
@@ -732,22 +620,18 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.144
 }
@@ -762,12 +646,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.208
 }
@@ -779,12 +661,10 @@ entity = {
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.288
 }
@@ -794,296 +674,19 @@ entity = {
 	state = { name = "fire" animation = "idle" 
 		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
 		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.176
-}
-
-
-
-entity = {
-	name = "MEK_reichskommissariat_light_plane_entity"
-	pdxmesh = "GER_plane_light_mesh"
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.144
-}
-entity = {
-	name = "MEK_reichskommissariat_medium_plane_entity"
-	pdxmesh = "GER_plane_medium_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "supply" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "supply_drop_particle" keep_particle = yes }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.208
-}
-entity = {
-	name = "MEK_reichskommissariat_heavy_plane_entity"
-	pdxmesh = "GER_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.288
-}
-entity = { 
-	name = "MEK_reichskommissariat_jet_plane_entity"
-	pdxmesh = "GER_plane_jet_mesh"
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.176
-}
-
-
-
-entity = {
-	name = "AUS_reichskommissariat_light_plane_entity"
-	pdxmesh = "GER_plane_light_mesh"
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.144
-}
-entity = {
-	name = "AUS_reichskommissariat_medium_plane_entity"
-	pdxmesh = "GER_plane_medium_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "supply" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "supply_drop_particle" keep_particle = yes }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.208
-}
-entity = {
-	name = "AUS_reichskommissariat_heavy_plane_entity"
-	pdxmesh = "GER_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.288
-}
-entity = { 
-	name = "AUS_reichskommissariat_jet_plane_entity"
-	pdxmesh = "GER_plane_jet_mesh"
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.176
-}
-
-
-
-entity = {
-	name = "BUR_light_plane_entity"
-	pdxmesh = "GER_plane_light_mesh"
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.144
-}
-entity = {
-	name = "BUR_medium_plane_entity"
-	pdxmesh = "GER_plane_medium_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "supply" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "supply_drop_particle" keep_particle = yes }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_medium_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.208
-}
-entity = {
-	name = "BUR_heavy_plane_entity"
-	pdxmesh = "GER_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.288
-}
-entity = { 
-	name = "BUR_jet_plane_entity"
-	pdxmesh = "GER_plane_jet_mesh"
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_jet_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	scale = 0.176
 }

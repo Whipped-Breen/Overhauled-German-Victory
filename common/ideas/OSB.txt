@@ -1,0 +1,481 @@
+ideas = {
+	country = {
+		OSB_collaborators = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = HUN_secret_rearmament
+			
+			modifier = {
+				army_org_factor = 0.25
+				conscription_factor = 0.05
+			}
+		}
+		OSB_waffen_ss_volunteers = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = german_advisors
+			
+			modifier = {
+				training_time_army_factor = -0.2
+				experience_gain_army_factor = 0.1
+			}
+		}
+		OSB_complete_SS_state = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = german_advisors
+			
+			modifier = {
+				training_time_army_factor = -0.2
+				experience_gain_army_factor = 0.15
+				army_attack_factor = 0.2
+				army_defence_factor = 0.2
+			}
+		}
+		OSB_cast_system_idea = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_purge
+			
+			modifier = {
+				war_support_weekly_factor = 0.5
+				weekly_manpower = 0.05
+				global_building_slots_factor = 0.2
+				foreign_subversive_activites = -0.5
+				army_org_factor = 0.25
+			}
+		}
+		OSB_kriegsmarine = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = FRA_army_of_aggression_focus
+
+			equipment_bonus = {
+				ship_hull_heavy = {
+					build_cost_ic = -0.06 instant = yes
+				}
+				ship_hull_carrier = {
+					build_cost_ic = -0.06 instant = yes
+				}
+				ship_hull_cruiser = {
+					build_cost_ic = -0.06 instant = yes
+				}
+				ship_hull_light = {
+					build_cost_ic = -0.06 instant = yes
+				}	
+				ship_hull_submarine = {
+					build_cost_ic = -0.06 instant = yes
+				}
+			}
+		}
+		OSB_guns_and_equipment = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = ast_volunteer_defence_corps
+			
+			modifier = {
+				army_org_factor = 0.1
+			}
+
+			equipment_bonus = {
+				infantry_weapons = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+				artillery = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+			}
+		}
+		OSB_luftwaffe = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = air_war_plans_division_focus
+			
+			equipment_bonus = {
+				fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				cv_fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				jet_fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				cv_CAS_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				CAS_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				rocket_interceptor_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				tac_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				jet_tac_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				jet_strat_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				heavy_fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				strat_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				guided_missile_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+			}
+
+			modifier = {
+				air_superiority_efficiency = 0.1
+			}
+		}
+		OSB_germanic_imagrants = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = triumphant_will
+			
+			modifier = {
+				monthly_population = 0.2
+				research_speed_factor = 0.1
+			}
+		}
+	}
+
+	political_advisor = {
+
+		OSB_pot = {
+
+			picture = generic_political_advisor_europe_2
+
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { prince_of_terror }
+		}
+
+		OSB_coi = {
+
+			picture = generic_political_advisor_europe_1
+				
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { captain_of_industry }
+		}
+
+		OSB_win = {
+
+			picture = generic_political_advisor_europe_4
+				
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { war_industrialist }
+		}
+
+		OSB_stc = {
+
+			picture = generic_political_advisor_europe_3
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { smooth_talking_charmer }
+		}
+	}
+
+	army_chief = {
+
+		OSB_aco2 = {
+
+			picture = generic_army_europe_4
+			
+			allowed = {
+				original_tag = OSB
+			}		
+			
+			traits = { army_chief_organizational_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		OSB_acd2 = {
+
+			picture = generic_army_europe_1
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { army_chief_defensive_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	air_chief = {
+
+		OSB_acr = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { air_chief_reform_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		OSB_acgs = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { air_chief_ground_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	navy_chief = {
+
+		OSB_nccr = {
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = OSB
+			}
+					
+			traits = { navy_chief_commerce_raiding_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		OSB_ncm = {
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = OSB
+			}
+					
+			traits = { navy_chief_maneuver_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	high_command = {
+
+		OSB_ar = {
+			ledger = army
+			
+			picture = generic_army_europe_5
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { army_regrouping_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		
+		OSB_ai2 = {
+			ledger = army
+
+			picture = generic_army_europe_3
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { army_infantry_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		OSB_aa2 = {
+			ledger = army
+
+			picture = generic_army_europe_2
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { army_armored_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		OSB_acas = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { air_close_air_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		OSB_ncs = {
+			ledger = navy
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			traits = { navy_capital_ship_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}	
+
+	theorist = {
+		OSB_mt = {
+			ledger = army
+			
+			picture = generic_army_europe_6
+
+			allowed = {
+				original_tag = OSB
+			}
+			
+			research_bonus = {
+				land_doctrine = 0.10
+			}
+			
+			traits = { military_theorist }
+		}
+		
+		OSB_nt = {
+			ledger = navy
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			research_bonus = {
+				naval_doctrine = 0.10
+			}
+			
+			traits = { naval_theorist }
+		}	
+
+		OSB_awt = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = OSB
+			}
+			
+			research_bonus = {
+				air_doctrine = 0.10
+			}
+			
+			traits = { air_warfare_theorist }
+		}
+	}
+}

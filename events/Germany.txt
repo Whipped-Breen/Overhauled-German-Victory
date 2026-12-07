@@ -15,29 +15,18 @@ country_event = {
 	
  	immediate = {
  		hidden_effect = {
- 			add_named_threat = { threat = 10 name = germany.4.t }
+ 			add_named_threat = { threat = 12 name = germany.4.t }
  		} 		
  	}
 
 	option = {
 		name = germany.4.a
-		4 = {
-			if = {
-				limit = { is_owned_by = AUS }
-				add_core_of = GER
+		every_state = {
+			limit = {
+				is_owned_by = AUS
+				is_core_of = AUS
 			}
-		}
-		152 = {
-			if = {
-				limit = { is_owned_by = AUS }
-				add_core_of = GER
-			}
-		}
-		153 = {
-			if = {
-				limit = { is_owned_by = AUS }
-				add_core_of = GER
-			}
+			add_core_of = GER
 		}
 		AUS = {
 			every_unit_leader = {
@@ -93,7 +82,7 @@ country_event = {
 		ai_chance = {
 			factor = 75
 			modifier = {
-				factor = 2
+				factor = 4
 				has_opinion = {
 					target = SOV
 					value < -10
@@ -124,7 +113,7 @@ country_event = {
 				factor = 0
 				tag = JAP
 				has_completed_focus = JAP_purge_the_kodoha_faction
-				date < 1938.1.1
+				date > 1938.1.1
 			}
 		}
 		set_country_flag = anti_comintern_member
@@ -204,26 +193,174 @@ country_event = {
 		}
 		add_opinion_modifier = { target = GER modifier = MR_pact }# pact		
 		custom_effect_tooltip = germany.11.a.tt
-		add_state_claim = 96
-		add_state_claim = 11
-		add_state_claim = 12
-		add_state_claim = 13
-		add_state_claim = 190
-		add_state_claim = 191
-		add_state_claim = 146
-		add_state_claim = 147
-		add_state_claim = 722
-		add_state_claim = 189
-		add_state_claim = 78
-		add_state_claim = 89
-		add_state_claim = 91
-		add_state_claim = 93
-		add_state_claim = 94
-		add_state_claim = 95
-		add_state_claim = 96
-		add_state_claim = 97
-		add_state_claim = 80
-		add_state_claim = 784
+		if = {
+			limit = {
+				NOT = { owns_state = 146 }
+			}
+			add_state_claim = 146 #KARELIA (FIN)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 147 }
+			}
+			add_state_claim = 147 #SALLA (FIN)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 722 }
+			}
+			add_state_claim = 722 #PETSAMO (FIN)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 13 }
+			}
+			add_state_claim = 13 #PÄRNU (EST)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 191 }
+			}
+			add_state_claim = 191 #TARTU (EST)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 811 }
+			}
+			add_state_claim = 811 #SAAREMAA (EST)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 813 }
+			}
+			add_state_claim = 813 #VIRUMAA (EST)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 812 }
+			}
+			add_state_claim = 812 #TALLIN (EST)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 12 }
+			}
+			add_state_claim = 12 #VIDZEME (LAT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 190 }
+			}
+			add_state_claim = 190 #KURZEME (LAT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 808 }
+			}
+			add_state_claim = 808 #RIGA (LAT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 809 }
+			}
+			add_state_claim = 809 #ZEMGALE (LAT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 810 }
+			}
+			add_state_claim = 810 #LATGALE (LAT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 11 }
+			}
+			add_state_claim = 11 #KAUNAS (LIT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 784 }
+			}
+			add_state_claim = 784 #WILNO (LIT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 189 }
+			}
+			add_state_claim = 189 #ZEMAITIJA (LIT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 814 }
+			}
+			add_state_claim = 814 #SUDUVA (LIT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 815 }
+			}
+			add_state_claim = 815 #AUKSTAITIJA (LIT)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 89 }
+			}
+			add_state_claim = 89 #STANISLAWOW (POL)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 91 }
+			}
+			add_state_claim = 91 #LWOW (POL)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 93 }
+			}
+			add_state_claim = 93 #WOLYN (POL)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 94 }
+			}
+			add_state_claim = 94 #POLESIE (POL)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 95 }
+			}
+			add_state_claim = 95 #NOWOGRODEK (POL)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 96 }
+			}
+			add_state_claim = 96 #WILEJKA (POL)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 97 }
+			}
+			add_state_claim = 97 #BIALYSTOK (POL)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 78 }
+			}
+			add_state_claim = 78 #BESSARABIA (ROM)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 80 }
+			}
+			add_state_claim = 80 #BUCOVINA (ROM)
+		}
+		if = {
+			limit = {
+				NOT = { owns_state = 766 }
+			}
+			add_state_claim = 766 #SOUTHERN BESSARABIA (ROM)
+		}
 		hidden_effect =  { add_timed_idea = { idea = SOV_molotov_ribbentrop_pact days = 730 } }
 		GER = {
 			country_event = { days = 1 id = germany.12 }
@@ -314,13 +451,17 @@ country_event = {
 	fire_only_once = yes
 
 	trigger = {
-		tag = GER
-		has_global_flag = sov_yes_pact
-		SOV = { 
-			exists = yes
-			NOT = { is_subject_of = GER }
-		}
-		NOT =  { has_war_with = SOV }
+		OR = {	
+			tag = GER	
+			AND = {	
+				tag = LIT	
+				is_ai = no	
+				has_global_flag = LIT_occupies_POL	
+			}	
+		}	
+		has_global_flag = sov_yes_pact	
+		SOU = { exists = yes }	
+		NOT =  { has_war_with = SOU }
 		OR = {
 			AND = {
 				OR = {
@@ -511,127 +652,55 @@ country_event = {
 			}
 		}
 		name = germany.14.a
-		if = {
+		if = { #MR Pact if ally has taken some of Poland
 			limit = {
-				96 = {
+				GER = { is_faction_leader = yes }
+				any_allied_country = {
+					NOT = { is_subject_of = GER }
+					NOT = { tag = SOU }
 					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 96
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
+						controls_state = 96
+						controls_state = 95
+						controls_state = 94
+						controls_state = 93
+						controls_state = 91
+						controls_state = 97
+						controls_state = 89
+						controls_state = 784
 					}
 				}
 			}
-			SOV = { transfer_state = 96 }
-		}
-		if = {
-			limit = {
-				95 = {
+			random_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					NOT = { is_subject_of = GER }
+					NOT = { tag = SOU }
 					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 95
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
+						controls_state = 96
+						controls_state = 95
+						controls_state = 94
+						controls_state = 93
+						controls_state = 91
+						controls_state = 97
+						controls_state = 89
+						controls_state = 784
 					}
 				}
-			}
-			SOV = { transfer_state = 95 }
-		}
-		if = {
-			limit = {
-				94 = {
-					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 94
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
+				if = {
+					limit = {
+						is_subject = yes
 					}
+					OVERLORD = { country_event = germany.1002 }
+				}
+				else = {
+					country_event = { id = germany.1002 hours = 3 }
 				}
 			}
-			SOV = { transfer_state = 94 }
 		}
-		if = {
-			limit = {
-				93 = {
-					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 93
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
-					}
-				}
-			}
-			SOV = { transfer_state = 93 }
+		else = { #MR Pact as normal
+			MR_pact_transfer_state_effect = yes
+			SOU = { country_event = { id = germany.15 hours = 3 } }
 		}
-		if = {
-			limit = {
-				91 = {
-					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 91
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
-					}
-				}
-			}
-			SOV = { transfer_state = 91 }
-		}
-		if = {
-			limit = {
-				97 = {
-					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 97
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
-					}
-				}
-			}
-			SOV = { transfer_state = 97 }
-		}
-		if = {
-			limit = {
-				89 = {
-					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 89
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
-					}
-				}
-			}
-			SOV = { transfer_state = 89 }
-		}
-		if = {
-			limit = {
-				784 = {
-					OR = {
-						is_controlled_by = GER
-						any_other_country = {
-							controls_state = 784
-							is_in_faction_with = GER
-							GER = { is_faction_leader = yes }
-						}
-					}
-				}
-			}
-			SOV = { transfer_state = 784 }
-		}
-		SOV = { country_event = germany.15 }
 	}
 	option = {
 		name = germany.14.b
@@ -651,26 +720,668 @@ country_event = {
 				}
 			}
 		}
-		SOV = { country_event = germany.16 }
+		SOU = { country_event = germany.16 }
 		clr_global_flag = sov_yes_pact
 		diplomatic_relation = {
 			country = SOV
 			relation = non_aggression_pact
 			active = no
-		}		
-		SOV = {
-			add_state_claim = 96
-			add_state_claim = 95
-			add_state_claim = 94
-			add_state_claim = 93
-			add_state_claim = 91
-			add_state_claim = 97
-			add_state_claim = 89
-			add_state_claim = 784
+		}
+		SOU = {
+			if = {
+				limit = {
+					NOT = { owns_state = 146 }
+				}
+				add_state_claim = 146 #KARELIA (FIN)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 147 }
+				}
+				add_state_claim = 147 #SALLA (FIN)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 722 }
+				}
+				add_state_claim = 722 #PETSAMO (FIN)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 13 }
+				}
+				add_state_claim = 13 #PÄRNU (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 191 }
+				}
+				add_state_claim = 191 #TARTU (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 811 }
+				}
+				add_state_claim = 811 #SAAREMAA (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 813 }
+				}
+				add_state_claim = 813 #VIRUMAA (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 812 }
+				}
+				add_state_claim = 812 #TALLIN (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 12 }
+				}
+				add_state_claim = 12 #VIDZEME (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 190 }
+				}
+				add_state_claim = 190 #KURZEME (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 808 }
+				}
+				add_state_claim = 808 #RIGA (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 809 }
+				}
+				add_state_claim = 809 #ZEMGALE (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 810 }
+				}
+				add_state_claim = 810 #LATGALE (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 11 }
+				}
+				add_state_claim = 11 #KAUNAS (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 784 }
+				}
+				add_state_claim = 784 #WILNO (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 189 }
+				}
+				add_state_claim = 189 #ZEMAITIJA (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 814 }
+				}
+				add_state_claim = 814 #SUDUVA (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 815 }
+				}
+				add_state_claim = 815 #AUKSTAITIJA (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 89 }
+				}
+				add_state_claim = 89 #STANISLAWOW (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 91 }
+				}
+				add_state_claim = 91 #LWOW (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 93 }
+				}
+				add_state_claim = 93 #WOLYN (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 94 }
+				}
+				add_state_claim = 94 #POLESIE (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 95 }
+				}
+				add_state_claim = 95 #NOWOGRODEK (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 96 }
+				}
+				add_state_claim = 96 #WILEJKA (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 97 }
+				}
+				add_state_claim = 97 #BIALYSTOK (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 78 }
+				}
+				add_state_claim = 78 #BESSARABIA (ROM)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 80 }
+				}
+				add_state_claim = 80 #BUCOVINA (ROM)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 766 }
+				}
+				add_state_claim = 766 #SOUTHERN BESSARABIA (ROM)
+			}
 			effect_tooltip = {
 				create_wargoal = {
 					type = annex_everything
 					target = GER
+				}
+			}
+		}
+	}
+}
+
+#Event for allies signing MR pact
+country_event = {
+	id = germany.1002
+	title = germany.1002.t
+	desc = germany.1002.desc
+	picture = GFX_report_event_molotov_signing_pact
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = responded_to_MR_allied_pact
+			every_other_country = {
+				limit = {
+					is_subject_of = ROOT
+				}
+				set_country_flag = responded_to_MR_allied_pact
+			}
+		}
+	}
+
+	option = { #Agree to honor the pact
+		name = germany.14.a
+		ai_chance = {
+			base = 100 #ai should always say yes if Germany said yes
+		}
+		effect_tooltip = {
+			MR_pact_transfer_state_effect = yes
+		}
+		hidden_effect = { #Keep going around all of Germany's allies who own parts of Poland until they have all made a decision
+			if = {
+				limit = {
+					any_allied_country = {
+						NOT = { is_subject_of = ROOT }
+						NOT = { has_country_flag = responded_to_MR_allied_pact }
+						OR = {
+							controls_state = 96
+							controls_state = 95
+							controls_state = 94
+							controls_state = 93
+							controls_state = 91
+							controls_state = 97
+							controls_state = 89
+							controls_state = 784
+						}
+					}
+				}
+				random_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						NOT = { is_subject_of = ROOT }
+						NOT = { has_country_flag = responded_to_MR_allied_pact }
+						OR = {
+							controls_state = 96
+							controls_state = 95
+							controls_state = 94
+							controls_state = 93
+							controls_state = 91
+							controls_state = 97
+							controls_state = 89
+							controls_state = 784
+						}
+					}
+					if = {
+						limit = {
+							is_subject = yes
+						}
+						OVERLORD = { country_event = germany.1002 }
+					}
+					else = {
+						country_event = germany.1002
+					}
+				}
+			}
+			else = { #No more allies left to ask, actually do the MR pact
+				MR_pact_transfer_faction_state_effect = yes
+				SOU = { country_event = germany.15 }
+			}
+		}
+	}
+	option = {
+		name = germany.1002.b
+		ai_chance = {
+			base = 0 #AI should never refuse
+		}
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				is_in_faction_with = ROOT
+			}
+			country_event = germany.1003
+		}
+		SOU = { country_event = germany.16 }
+		clr_global_flag = sov_yes_pact
+		GER = {
+			diplomatic_relation = {
+				country = SOV
+				relation = non_aggression_pact
+				active = no
+			}
+		}
+		SOU = {
+			if = {
+				limit = {
+					NOT = { owns_state = 146 }
+				}
+				add_state_claim = 146 #KARELIA (FIN)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 147 }
+				}
+				add_state_claim = 147 #SALLA (FIN)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 722 }
+				}
+				add_state_claim = 722 #PETSAMO (FIN)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 13 }
+				}
+				add_state_claim = 13 #PÄRNU (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 191 }
+				}
+				add_state_claim = 191 #TARTU (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 811 }
+				}
+				add_state_claim = 811 #SAAREMAA (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 813 }
+				}
+				add_state_claim = 813 #VIRUMAA (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 812 }
+				}
+				add_state_claim = 812 #TALLIN (EST)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 12 }
+				}
+				add_state_claim = 12 #VIDZEME (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 190 }
+				}
+				add_state_claim = 190 #KURZEME (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 808 }
+				}
+				add_state_claim = 808 #RIGA (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 809 }
+				}
+				add_state_claim = 809 #ZEMGALE (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 810 }
+				}
+				add_state_claim = 810 #LATGALE (LAT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 11 }
+				}
+				add_state_claim = 11 #KAUNAS (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 784 }
+				}
+				add_state_claim = 784 #WILNO (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 189 }
+				}
+				add_state_claim = 189 #ZEMAITIJA (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 814 }
+				}
+				add_state_claim = 814 #SUDUVA (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 815 }
+				}
+				add_state_claim = 815 #AUKSTAITIJA (LIT)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 89 }
+				}
+				add_state_claim = 89 #STANISLAWOW (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 91 }
+				}
+				add_state_claim = 91 #LWOW (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 93 }
+				}
+				add_state_claim = 93 #WOLYN (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 94 }
+				}
+				add_state_claim = 94 #POLESIE (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 95 }
+				}
+				add_state_claim = 95 #NOWOGRODEK (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 96 }
+				}
+				add_state_claim = 96 #WILEJKA (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 97 }
+				}
+				add_state_claim = 97 #BIALYSTOK (POL)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 78 }
+				}
+				add_state_claim = 78 #BESSARABIA (ROM)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 80 }
+				}
+				add_state_claim = 80 #BUCOVINA (ROM)
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 766 }
+				}
+				add_state_claim = 766 #SOUTHERN BESSARABIA (ROM)
+			}
+			effect_tooltip = {
+				create_wargoal = {
+					type = annex_everything
+					target = GER
+				}
+			}
+		}
+	}
+}
+
+#Event telling Germany their ally broke the pact
+country_event = {
+	id = germany.1003
+	title = germany.1003.t
+	desc = germany.1003.desc
+	picture = GFX_report_event_molotov_signing_pact
+
+	is_triggered_only = yes
+
+	option = {
+		name = germany.1003.a
+		ai_chance = {
+			base = 1
+		}
+		effect_tooltip = {
+			GER = {
+				diplomatic_relation = {
+					country = SOV
+					relation = non_aggression_pact
+					active = no
+				}
+			}
+			SOU = {
+				if = {
+					limit = {
+						NOT = { owns_state = 146 }
+					}
+					add_state_claim = 146 #KARELIA (FIN)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 147 }
+					}
+					add_state_claim = 147 #SALLA (FIN)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 722 }
+					}
+					add_state_claim = 722 #PETSAMO (FIN)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 13 }
+					}
+					add_state_claim = 13 #PÄRNU (EST)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 191 }
+					}
+					add_state_claim = 191 #TARTU (EST)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 811 }
+					}
+					add_state_claim = 811 #SAAREMAA (EST)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 813 }
+					}
+					add_state_claim = 813 #VIRUMAA (EST)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 812 }
+					}
+					add_state_claim = 812 #TALLIN (EST)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 12 }
+					}
+					add_state_claim = 12 #VIDZEME (LAT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 190 }
+					}
+					add_state_claim = 190 #KURZEME (LAT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 808 }
+					}
+					add_state_claim = 808 #RIGA (LAT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 809 }
+					}
+					add_state_claim = 809 #ZEMGALE (LAT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 810 }
+					}
+					add_state_claim = 810 #LATGALE (LAT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 11 }
+					}
+					add_state_claim = 11 #KAUNAS (LIT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 784 }
+					}
+					add_state_claim = 784 #WILNO (LIT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 189 }
+					}
+					add_state_claim = 189 #ZEMAITIJA (LIT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 814 }
+					}
+					add_state_claim = 814 #SUDUVA (LIT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 815 }
+					}
+					add_state_claim = 815 #AUKSTAITIJA (LIT)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 89 }
+					}
+					add_state_claim = 89 #STANISLAWOW (POL)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 91 }
+					}
+					add_state_claim = 91 #LWOW (POL)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 93 }
+					}
+					add_state_claim = 93 #WOLYN (POL)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 94 }
+					}
+					add_state_claim = 94 #POLESIE (POL)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 95 }
+					}
+					add_state_claim = 95 #NOWOGRODEK (POL)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 96 }
+					}
+					add_state_claim = 96 #WILEJKA (POL)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 97 }
+					}
+					add_state_claim = 97 #BIALYSTOK (POL)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 78 }
+					}
+					add_state_claim = 78 #BESSARABIA (ROM)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 80 }
+					}
+					add_state_claim = 80 #BUCOVINA (ROM)
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 766 }
+					}
+					add_state_claim = 766 #SOUTHERN BESSARABIA (ROM)
+				}
+				effect_tooltip = {
+					create_wargoal = {
+						type = annex_everything
+						target = GER
+					}
 				}
 			}
 		}
@@ -715,7 +1426,7 @@ country_event = {
 		name = germany.16.a
 		create_wargoal = {
 			type = annex_everything
-			target = GER
+			target = FROM
 		}
 	}
 }
@@ -819,8 +1530,8 @@ country_event = {
 	option = {
 		name = germany.22.a
 		GER = { 
-			transfer_state = 188
 			add_state_core = 188
+			transfer_state = 188
 		}
 		hidden_effect = {
 			country_event = { days = 1 id = news.19 }
@@ -1055,6 +1766,7 @@ country_event = {
 				factor = 0
 				is_historical_focus_on = yes
 				NOT = { HUN = { has_completed_focus = HUN_protect_austria } }
+				NOT = { ITA = { has_completed_focus = ITA_guarantee_austrian_independence } }
 			}
 			modifier = {
 				GER = { has_army_size = { size > 39 } }
@@ -1066,10 +1778,19 @@ country_event = {
 			}
 			modifier = {
 				add = 100
-				HUN = { 
-					OR = { 
-						has_completed_focus = HUN_protect_austria 
-						is_in_faction_with = AUS
+				HUN = {	
+					OR = {	
+						has_completed_focus = HUN_protect_austria	
+						is_in_faction_with = AUS	
+					}	
+				}	
+			}	
+			modifier = {	
+				add = 100	
+				ITA = {	
+					OR = {	
+						has_completed_focus = ITA_guarantee_austrian_independence	
+						is_in_faction_with = AUS	
 					}
 				}
 			}
@@ -1098,6 +1819,16 @@ country_event = {
 			if = { limit = { is_in_faction_with = AUS }
 				remove_from_faction = AUS
 			}
+		}
+		if = {	
+			limit = {	
+				ITA = {	
+					has_completed_focus = ITA_guarantee_austrian_independence	
+				}	
+			}	
+			ITA = { #Italy gets an event to ask the UK and France to guarantee Austria too	
+				country_event = { id = BBA_italy_interaction_events.24 hours = 1 }	
+			}	
 		}
 	}
 }
@@ -1219,10 +1950,10 @@ country_event = {
    					relation = guarantee
    					active = no
   				}
-  				add_ai_strategy = {
-					type = ignore
-					id = "CZE"
-					value = 100
+  				add_ai_strategy = {	
+					type = protect	
+					id = "CZE"	
+					value = -100	
 				}
 			}
 		}
@@ -1237,10 +1968,10 @@ country_event = {
    					relation = guarantee
    					active = no
   				}
-  				add_ai_strategy = {
-					type = ignore
-					id = "CZE"
-					value = 100
+  				add_ai_strategy = {	
+					type = protect	
+					id = "CZE"	
+					value = -100	
 				}
 			}
 		}
@@ -1450,10 +2181,10 @@ country_event = {
    					relation = guarantee
    					active = no
   				}
-  				add_ai_strategy = {
-					type = ignore
-					id = "CZE"
-					value = 100
+  				add_ai_strategy = {	
+					type = protect	
+					id = "CZE"	
+					value = -100	
 				}
 			}
 		}
@@ -1467,10 +2198,10 @@ country_event = {
    					relation = guarantee
    					active = no
   				}
-  				add_ai_strategy = {
-					type = ignore
-					id = "YUG"
-					value = 100
+  				add_ai_strategy = {	
+					type = protect	
+					id = "YUG"	
+					value = -100	
 				}
 			}
 			YUG = {
@@ -1720,10 +2451,10 @@ country_event = {
    					relation = guarantee
    					active = no
   				}
-  				add_ai_strategy = {
-					type = ignore
-					id = "CZE"
-					value = 100
+  				add_ai_strategy = {	
+					type = protect	
+					id = "CZE"	
+					value = -100	
 				}
 			}
 		}
@@ -1737,10 +2468,10 @@ country_event = {
    					relation = guarantee
    					active = no
   				}
-  				add_ai_strategy = {
-					type = ignore
-					id = "YUG"
-					value = 100
+  				add_ai_strategy = {	
+					type = protect	
+					id = "YUG"	
+					value = -100	
 				}
 			}
 			YUG = {
@@ -3329,23 +4060,14 @@ country_event = {
 	title = germany.73.t
 	desc = germany.73.d
 	picture = GFX_report_event_german_reichstag_bombed
-	
+
 	is_triggered_only = yes
-	
+
 	option = { # Side with the Rebels
 		name = germany.73.a
 		trigger = { is_ai = no }
 		set_country_flag = german_rebels
 		kill_country_leader = yes
-		create_country_leader = {
-			name = "Heinrich Himmler"
-			desc = "POLITICS_HEINRICH_HIMMLER_DESC"
-			picture = "Portrait_Germany_Heinrich_Himmler.dds"
-			expire = "1965.1.1"
-			ideology = nazism
-			traits = {
-			}
-		}
 		if = {
 			limit =  {
 				OR = {
@@ -3372,6 +4094,16 @@ country_event = {
 				size = 0.7
 			}
 		}
+		GER_heinrich_himmler = {
+			add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = nazism
+					expire = "1965.1.1.1"
+					traits = {}
+				}
+			}
+		}
 		hidden_effect = {
 			news_event = { hours = 6 id = news.31 }
 		}
@@ -3380,13 +4112,14 @@ country_event = {
 		name = germany.73.b
 		# Himmler becomes the new Fascist leader of Germany
 		kill_country_leader = yes
-		create_country_leader = {
-			name = "Heinrich Himmler"
-			desc = "POLITICS_HEINRICH_HIMMLER_DESC"
-			picture = "Portrait_Germany_Heinrich_Himmler.dds"
-			expire = "1965.1.1"
-			ideology = nazism
-			traits = {
+		GER_heinrich_himmler = {
+			add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = nazism
+					expire = "1965.1.1.1"
+					traits = {}
+				}
 			}
 		}
 		if = {
@@ -3421,13 +4154,14 @@ country_event = {
 		name = germany.73.c
 		# Göring becomes the new Fascist leader of Germany
 		kill_country_leader = yes
-		create_country_leader = {
-			name = "Hermann Göring"
-			desc = "POLITICS_HERMANN_GORING_DESC"
-			picture = "Portrait_Germany_Hermann_Goring.dds"
-			expire = "1965.1.1"
-			ideology = nazism
-			traits = {
+		GER_hermann_goring = {
+			add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = nazism
+					expire = "1965.1.1.1"
+					traits = {}
+				}
 			}
 		}
 		if = {
@@ -3525,16 +4259,74 @@ country_event = {
 	option = {
 		name = germany.76.a	#bah
 		# REVISIT Balance research bonus
-		add_tech_bonus = {
-			name = GER_soviet_treaty
-			ahead_reduction = 2
-			technology = basic_medium_tank
+		if = {
+			limit = {
+				NOT = {
+					has_dlc = "No Step Back"
+				}
+			}
+			add_tech_bonus = {
+				name = med_armor_bonus
+				ahead_reduction = 1
+				category = cat_medium_armor
+			}
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
 		}
-		add_tech_bonus = {
-			name = GER_soviet_treaty
-			bonus = 1.0
-			uses = 2
-			category = armor
+		else = { #NO STEP BACK EFFECTS
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			if = {
+				limit = {
+					has_tech = basic_medium_tank_chassis
+				}
+				create_equipment_variant = {
+					name = "Panzer III Ausf. A"
+					type = medium_tank_chassis_1
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_high_velocity_cannon
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_gasoline_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 6
+						tank_nsb_armor_upgrade = 3
+					}
+					icon = "GFX_GER_basic_medium_tank_medium"
+				}
+				create_equipment_variant = {
+					name = "Panzer IV Ausf. A"
+					type = medium_tank_chassis_1
+					parent_version = 1
+					modules = {
+						main_armament_slot = tank_close_support_gun
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_gasoline_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 6
+						tank_nsb_armor_upgrade = 2
+					}
+					icon = "GFX_GER_basic_medium_tank_medium"
+				}
+			}
 		}
 		SOV = {
 			add_opinion_modifier = { target = GER modifier = sov_ger_treaty }
@@ -4050,96 +4842,114 @@ country_event = {
 }
 
 # Danzig or War (Poland)
-country_event = {
-	id = germany.86
-	title = germany.86.t
-	desc = germany.86.d
-	picture = GFX_report_event_german_troops
-
-	is_triggered_only = yes
-
-	trigger = {
-		NOT = { has_war_with = GER }
-	}
-	
-	option = {
-		name = germany.86.a
-		ai_chance = {
-			factor = 20
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-			}
-		}
-		GER = { country_event = { id = germany.87 days = 1 } }
-		effect_tooltip = {
-			GER = {
-				transfer_state = 85
-				add_state_core = 85
-				remove_state_claim = 86
-				remove_state_claim = 762
-			}
-		}
-		country_event = { id = poland.1 days = 7 }
-		hidden_effect = {
-			news_event = { id = news.203 hours = 6 }
-		}
-	}
-	
-	option = {
-		name = germany.86.b
-		ai_chance = {
-			factor = 80
-			modifier = {
-				factor = 3
-				strength_ratio = {
-					tag = GER
-					ratio > 0.7
-				}
-			}
-			modifier = {
-				factor = 10
-				any_other_country = {
-					is_major = yes
-					is_in_faction_with = POL
-				}
-			}
-		}
-		GER = { country_event = { id = germany.88 days = 1 } 
-			if = {
-				limit = {
-					is_in_faction_with = POL
-					is_faction_leader = yes
-				}
-				remove_from_faction = POL
-			}
-			if = {
-				limit = { 
-					is_in_faction_with = POL
-					is_faction_leader = no
-				}
-				random_other_country = {
-					limit = { 
-						is_in_faction_with = GER
-						is_faction_leader = yes
-					}
-					remove_from_faction = GER
-				}
-			}			
-		}		
-		hidden_effect = {
-			news_event = { hours = 1 id = news.204 }
-		}
-		effect_tooltip = {
-			GER = {
-				declare_war_on = {
-					target = POL
-					type = take_state
-					generator = { 85 }
-				}
-			}
-		}
-	}
+	# Danzig or War (Poland)	
+country_event = {	
+	id = germany.86	
+	title = germany.86.t	
+	desc = germany.86.d	
+	picture = GFX_report_event_german_troops	
+	is_triggered_only = yes	
+	trigger = {	
+		NOT = { has_war_with = GER }	
+	}	
+	option = {	
+		name = germany.86.a	
+		ai_chance = {	
+			factor = 20	
+			modifier = {	
+				factor = 0	
+				is_historical_focus_on = yes	
+			}	
+		}	
+		GER = { country_event = { id = germany.87 days = 1 } }	
+		effect_tooltip = {	
+			GER = {	
+				transfer_state = 85	
+				add_state_core = 85	
+				transfer_state = 807	
+				add_state_core = 807	
+				remove_state_claim = 86	
+				remove_state_claim = 762	
+			}	
+		}	
+		country_event = { id = poland.1 days = 7 }	
+		hidden_effect = {	
+			news_event = { id = news.203 hours = 6 }	
+		}	
+	}	
+	option = {	
+		name = germany.86.b	
+		ai_chance = {	
+			factor = 80	
+			modifier = {	
+				factor = 3	
+				strength_ratio = {	
+					tag = GER	
+					ratio > 0.7	
+				}	
+			}	
+			modifier = {	
+				factor = 10	
+				any_other_country = {	
+					is_major = yes	
+					is_in_faction_with = POL	
+				}	
+			}	
+		}	
+		GER = {	
+			country_event = { id = germany.88 days = 1 }	
+			if = {	
+				limit = {	
+					is_in_faction_with = POL	
+					is_faction_leader = yes	
+				}	
+				remove_from_faction = POL	
+			}	
+			if = {	
+				limit = {	
+					is_in_faction_with = POL	
+					is_faction_leader = no	
+				}	
+				random_other_country = {	
+					limit = {	
+						is_in_faction_with = GER	
+						is_faction_leader = yes	
+					}	
+					remove_from_faction = GER	
+				}	
+			}	
+		}	
+		if = {	
+			limit = {	
+				has_guaranteed = LIT	
+				is_guaranteed_by = LIT	
+			}	
+			diplomatic_relation = {	
+				country = LIT	
+				relation = guarantee	
+				active = no	
+			}	
+			LIT = {	
+				diplomatic_relation = {	
+					country = POL	
+					relation = guarantee	
+					active = no	
+				}	
+			}	
+		}	
+		hidden_effect = {	
+			news_event = { hours = 1 id = news.204 }	
+		}	
+		effect_tooltip = {	
+			GER = {	
+				declare_war_on = {	
+					target = POL	
+					type = take_state	
+					generator = { 85 }	
+				}	
+			}	
+		}	
+	}	
 }
 
 # Poland Cedes Danzig (Danzig or War)
@@ -4447,7 +5257,10 @@ country_event = {
 	
 	option = {
 		name = germany.94.a
-		GER = { transfer_state = 102 }
+		GER = {	
+			transfer_state = 102	
+			transfer_state = 853	
+		}
 		set_country_flag = slovenia_acquired
 		hidden_effect = {
 			news_event = { id = news.163 hours = 6 }
@@ -4466,22 +5279,34 @@ country_event = {
 	
 	option = {
 		name = germany.95.a
-		if = {
-			limit = {
-				YUG = { owns_state = 102 }
-			}
-			create_wargoal = {
-				type = take_state_focus
-				target = YUG
-				generator = { 102 }
-			}
-		}
-		else = {
-			create_wargoal = {
-				type = take_state_focus
-				target = SLV
-				generator = { 102 }
-			}
+		if = {	
+			limit = {	
+				YUG = { owns_state = 102 }	
+			}	
+			if = {	
+				limit = {	
+					YUG = { owns_state = 853 }	
+				}	
+				create_wargoal = {	
+					type = take_state_focus	
+					target = YUG	
+					generator = { 102 853 }	
+				}	
+			}	
+			else = {	
+				create_wargoal = {	
+					type = take_state_focus	
+					target = YUG	
+					generator = { 102 }	
+				}	
+			}	
+		}	
+		else = {	
+			create_wargoal = {	
+				type = take_state_focus	
+				target = SLV	
+				generator = { 102 853 }	
+			}	
 		}
 		hidden_effect = {
 			news_event = { id = news.166 hours = 6 }
@@ -4503,7 +5328,7 @@ country_event = {
 		create_wargoal = {
 			type = take_state_focus
 			target = YUG
-			generator = { 102 }
+			generator = { 102 853 }
 		}		
 		hidden_effect = {
 			news_event = { id = news.167 hours = 6 }		
@@ -4525,7 +5350,7 @@ country_event = {
 		create_wargoal = {
 			type = take_state_focus
 			target = YUG
-			generator = { 102 }
+			generator = { 102 853 }
 		}
 		hidden_effect = {
 			news_event = { id = news.165 hours = 6 }
@@ -5306,7 +6131,7 @@ country_event = {
 		#A democratic faction leader whose faction holds at least one German core state while SOV holds another can get this.
 		has_war_with = GER
 		GER = {
-			surrender_progress > 0.5
+			surrender_progress > 0.4
 		}
 		is_faction_leader = yes
 		any_state = {
@@ -5352,7 +6177,7 @@ country_event = {
 	}
 
 	mean_time_to_happen = {
-		days = 15
+		days = 8
 	}
 
 	immediate = {
@@ -5431,6 +6256,17 @@ country_event = {
 	option = {
 		name = germany.119.a
 		WGR = {
+			42 = { set_state_flag = yalta_wgr }	
+			50 = { set_state_flag = yalta_wgr }	
+			51 = { set_state_flag = yalta_wgr }	
+			52 = { set_state_flag = yalta_wgr }	
+			53 = { set_state_flag = yalta_wgr }	
+			54 = { set_state_flag = yalta_wgr }	
+			55 = { set_state_flag = yalta_wgr }	
+			56 = { set_state_flag = yalta_wgr }	
+			57 = { set_state_flag = yalta_wgr }	
+			58 = { set_state_flag = yalta_wgr }	
+			59 = { set_state_flag = yalta_wgr }
 			add_state_core = 42
 			add_state_core = 50
 			add_state_core = 51
@@ -5444,6 +6280,13 @@ country_event = {
 			add_state_core = 59
 		}
 		DDR = {
+			60 = { set_state_flag = yalta_ddr }	
+			61 = { set_state_flag = yalta_ddr }	
+			62 = { set_state_flag = yalta_ddr }	
+			64 = { set_state_flag = yalta_ddr }	
+			65 = { set_state_flag = yalta_ddr }	
+			66 = { set_state_flag = yalta_ddr }	
+			67 = { set_state_flag = yalta_ddr }
 			add_state_core = 60
 			add_state_core = 61
 			add_state_core = 62
@@ -5453,6 +6296,11 @@ country_event = {
 			add_state_core = 67
 		}
 		POL = {
+			66 = { set_state_flag = yalta_pol }	
+			67 = { set_state_flag = yalta_pol }	
+			68 = { set_state_flag = yalta_pol }	
+			63 = { set_state_flag = yalta_pol }	
+			5 = { set_state_flag = yalta_pol }
 			add_state_core = 66
 			add_state_core = 67
 			add_state_core = 68
@@ -5901,6 +6749,19 @@ country_event = {
 				factor = 0
 				FRA = { has_completed_focus = FRA_strengthen_the_little_entente }
 			}
+			modifier = {	
+				factor = 0	
+				POL = {	
+					OR = {	
+						has_completed_focus = POL_protect_czechozlovakia	
+						has_completed_focus = POL_coerce_czechoslovakia	
+					}	
+				}	
+				OR = {	
+					is_guaranteed_by = POL	
+					is_in_faction_with = POL	
+				}	
+			}
 			modifier = {
 				factor = 0
 				any_other_country = {
@@ -6187,11 +7048,13 @@ country_event = {
 		}
 		set_province_name = { id = 3529 name = "Hindenburg"}
 		set_province_name = { id = 3151 name = "Ludendorff"}
-		401 = { set_state_name = "Rosenberg" }
+		829 = { set_state_name = "Wolga Deutschland" }
 		set_global_flag = GER_cities_renamed
 		hidden_effect = {
 			217 = { set_state_name = "Hindenburg" }
 			195 = { set_state_name = "Ludendorff" }
+			set_province_name = { id = 11523 name = "Kosakenstadt"}
+			set_province_name = { id = 9432 name = "Rosenberg"}
 		}
 	}
 
@@ -6276,6 +7139,101 @@ country_event = {
 	}
 }
 
+country_event = { #Hand over sudetenland even if we're not czech
+	id = germany.1041
+	title = germany.1041.t
+	desc = germany.1041.desc
+	picture = GFX_report_event_german_reichstag_gathering
+
+	is_triggered_only = yes
+
+	option = { #SURE
+		name = germany.1041.a
+		ai_chance = {
+			base = 50
+		}
+		effect_tooltip = {
+			GER = {
+				transfer_state = 69
+				transfer_state = 74
+			}
+		}
+		hidden_effect = {
+			GER = {
+				country_event = { id = germany.1042 }
+			}
+		}
+	}
+
+	option = { #NO THX
+		name = germany.1041.b
+
+		effect_tooltip = {
+			GER = {
+				create_wargoal = {
+					type = take_state_focus
+					target = PREV
+					expire = 0
+					generator = { 69 }
+				}
+			}
+		}
+		hidden_effect = {
+			GER = {
+				country_event = { id = germany.1043 }
+			}
+		}
+		ai_chance = {
+			base = 5 #No need for long and complicated factors here - it's an edge case
+			modifier = {
+				factor = 10
+				is_historical_focus_on = no
+			}
+		}
+
+	}
+}
+
+country_event = { #Handed Over
+	id = germany.1042
+	title = germany.1042.t
+	desc = germany.1042.desc
+	picture = GFX_report_event_german_reichstag_gathering
+
+	is_triggered_only = yes
+
+	option = { #SURE
+		name = germany.1042.a
+		69 = {
+			controller = {
+				GER = {
+					transfer_state = 69
+					transfer_state = 74
+				}
+			}
+		}
+	}
+}
+
+country_event = { #Handed Over.. NOT
+	id = germany.1043
+	title = germany.1043.t
+	desc = germany.1043.desc
+	picture = GFX_report_event_german_reichstag_gathering
+
+	is_triggered_only = yes
+
+	option = { #NOPE
+		name = germany.1043.a
+		create_wargoal = {
+			type = take_state_focus
+			target = FROM
+			expire = 0
+			generator = { 69 }
+		}
+	}
+}
+
 add_namespace = germany_plus
 
 country_event = {
@@ -6292,6 +7250,16 @@ country_event = {
 			base = 1
 		}
 		GER = { set_autonomy = { target = ROOT autonomy_state = autonomy_satellite } }
+		PER = {
+			add_country_leader_role = {
+				character = PER_reza_shah_pahlavi
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = gen_nazism
+				}
+			}
+			retire_country_leader = yes
+		}
 	}
 	option = { 
 		name = germany_plus.1.b
@@ -6322,6 +7290,10 @@ country_event = {
 		GER = {
 			country_event = { id = germany_plus.3 hours = 6 }
 		}
+		set_country_flag = ITA_rsi_cw_flag #SET AS RSI ALIAS
+		effect_tooltip = {
+			germany_takes_over_italy = yes
+		}
 	}
 	option = { 
 		name = germany_plus.2.b
@@ -6349,95 +7321,47 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		set_temp_variable = { country_to_conquer = AUS }
-		create_dynamic_country = {
-			original_tag = country_to_conquer
-			set_temp_variable = { new_reichskommissariat = this }
-			
-			hidden_effect = {		
-				set_cosmetic_tag = AUS_reichskommissariat
-				create_country_leader = {
-					name = "Karl Wolff"
-					desc = "POLITICS_KARL_WOLFF_DESC"
-					picture = "gfx/leaders/Portrait_Germany_Karl_Wolff.dds"
-					expire = "1965.1.1"
-					ideology = nazism
-					traits = {
-					}
-				}
-				every_state = {
-					limit = {
-						is_core_of = AUS
-					}
-					remove_core_of = new_reichskommissariat
-				}
-				add_political_power = 450
-				add_state_core = 39
-				add_state_core = 160
-				add_state_core = 159
-				add_state_core = 158
-				add_state_core = 161
-				add_state_core = 736
-				add_state_core = 102
-				add_state_core = 735
-				
-				load_focus_tree = reichskommissariat_focus 
-
-				transfer_state = 159
-				transfer_state = 39
-				transfer_state = 160
-				transfer_state = 158
-				transfer_state = 161
-				transfer_state = 736
-				GER = { puppet = PREV }
-
-				if = {
-					limit = {
-						735 = { is_controlled_by_ROOT_or_ally = yes }
-					}
-					transfer_state = 735
-				}
-				if = {
-					limit = {
-						102 = { is_controlled_by_ROOT_or_ally = yes }
-					}
-					transfer_state = 102
-				}
-			}
-			custom_effect_tooltip = GER_new_reichskommissariat_AUS_tt
-		}
+		germany_takes_over_italy = yes
+		add_state_core = 39
+		transfer_state = 39
 		hidden_effect = {
-			every_country = {
-				limit = {
-					is_subject_of = ITA
-				}
-				GER = { puppet = PREV }
-			}
+			ITA = { remove_state_core = 39 }
 		}
-		random_other_country = {
-			limit = {
-				original_tag = ITA
-				has_government = fascism
+		LBD = {
+			set_temp_variable = { new_reichskommissariat = this }
+
+			set_cosmetic_tag = LBD_reichskommissariat
+			create_country_leader = {
+				name = "Karl Wolff"
+				desc = "POLITICS_KARL_WOLFF_DESC"
+				picture = "gfx/leaders/Portrait_Germany_Karl_Wolff.dds"
+				expire = "1965.1.1"
+				ideology = nazism
+				traits = {}
 			}
-			GER = {
-				set_autonomy = { target = PREV autonomy_state = autonomy_satellite }
-			}
-			set_cosmetic_tag = ITA_italian_social_republic
-			hidden_effect = {
-				if = {
-					limit = {
-						has_idea = victor_emmanuel
-					}
-					remove_ideas = victor_emmanuel
-				}
-			}
-			add_state_core = 1
-			add_state_core = 116
-			if = {
+			add_state_core = 850
+			add_state_core = 160
+			add_state_core = 736
+			add_state_core = 852
+			add_state_core = 853
+			add_state_core = 159
+			add_state_core = 161
+			add_state_core = 158
+			add_state_core = 735
+			add_state_core = 846
+
+			every_state = {
 				limit = {
-					GER = { owns_state = 1 }
+					is_core_of = LBD
+					is_controlled_by_ROOT_or_ally = yes
 				}
-				ITA = { transfer_state = 1 }
+				GER = { transfer_state = PREV }
+			}
+			reichskommissariat_setup = yes
+
+			if = {
+				limit = { country_exists = VIC }
+				VIC = { remove_state_core = 735 }
 			}
 		}
 	}
@@ -6446,89 +7370,40 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		random_other_country = {
-			limit = {
-				original_tag = ITA
-				has_government = fascism
-			}
-			hidden_effect = {
-				every_country = {
-					limit = {
-						is_subject_of = ITA
-					}
-					GER = { puppet = PREV }
-				}
-			}
-			GER = {
-				set_autonomy = { target = PREV autonomy_state = autonomy_satellite }
-			}
-			set_cosmetic_tag = ITA_italian_social_republic
-			hidden_effect = {
-				if = {
-					limit = {
-						has_idea = victor_emmanuel
-					}
-					remove_ideas = victor_emmanuel
-				}
-			}
-			add_state_core = 1
-			add_state_core = 116
-		}
+		germany_takes_over_italy = yes
 		add_state_core = 39
 		transfer_state = 39
+		add_state_core = 850
+		transfer_state = 850
 		transfer_state = 736
+		transfer_state = 852
 		hidden_effect = {
-			CRO = { remove_state_core = 736 }
+			ITA = { 
+				remove_state_core = 39
+				remove_state_core = 850
+			}
 		}
 	}
-	option = { 
-		name = germany_plus.3.c
-		ai_chance = {
-			base = 0
-		}
-		random_other_country = {
-			limit = {
-				original_tag = ITA
-				has_government = fascism
-			}
-			hidden_effect = {
-				every_country = {
-					limit = {
-						is_subject_of = ITA
-					}
-					GER = { set_autonomy = { target = PREV autonomy_state = autonomy_reichskommissariat } }
-				}
-			}
-			GER = {
-				set_autonomy = { target = PREV autonomy_state = autonomy_satellite }
-			}
-			set_cosmetic_tag = ITA_italian_social_republic
-			hidden_effect = {
-				if = {
-					limit = {
-						has_idea = victor_emmanuel
-					}
-					remove_ideas = victor_emmanuel
-				}
-			}
-			add_state_core = 1
-			add_state_core = 116
-		}
-		add_state_core = 39
-		transfer_state = 39
-		160 = {
-			add_core_of = GER
-		}
-		159 = {
-			add_core_of = GER
-		}
-		736 = {
-			add_core_of = GER
-		}	
-		transfer_state = 160
-		transfer_state = 159
-		transfer_state = 736
-	}
+#	option = {
+#		name = germany_plus.3.c
+#		ai_chance = {
+#			base = 0
+#		}
+#		every_state = {
+#			limit = {
+#				OR = {
+#					state = 39
+#					state = 160
+#					state = 159
+#				}
+#			}
+#			GER = {
+#				add_state_core = PREV
+#				transfer_state = PREV
+#			}
+#		}
+#		transfer_state = 736
+#	}
 }
 country_event = {
 	id = germany_plus.4
@@ -6555,31 +7430,19 @@ country_event = {
 				leave_faction = yes
 				add_ideas = GER_DEN_occupied
 				set_global_flag = DEN_occupied_by_GER
-
 				add_ai_strategy = {
 					type = support
 					id = GER
 					value = 200
 				}
-
-				add_ai_strategy = {
-					type = befriend
-					id = GER
-					value = 200
-				}
-
-				add_ai_strategy = {
-					type = support
-					id = ENG
-					value = -200
-				}
-
 				add_ai_strategy = {
 					type = befriend
 					id = ENG
 					value = -200
 				}
 			}
+			USA = { transfer_state = 101 }
+			ENG = { transfer_state = 337 }
 		}
 		DEN = {
 			white_peace = {	tag = GER }
@@ -6606,9 +7469,7 @@ country_event = {
 	immediate = {
 		every_country = {
 			limit = {
-				original_tag = SWE
-				has_government = fascism
-				exists = yes
+				owns_state = 141
 			}
 			add_state_core = 145
 		}
@@ -6621,9 +7482,7 @@ country_event = {
 		}
 		every_country = {
 			limit = {
-				original_tag = SWE
-				has_government = fascism
-				exists = yes
+				owns_state = 141
 			}
 			transfer_state = 145
 		}		
@@ -6642,6 +7501,16 @@ country_event = {
 	picture = GFX_report_event_germany_politician_handshake
 
 	is_triggered_only = yes
+
+	immediate = {
+		every_state = {
+			limit = {
+				is_claimed_by = MAF
+				is_owned_by = POR
+			}
+			add_core_of = MAF
+		}
+	}
 	
 	option = { 
 		name = germany_plus.6.a
@@ -6653,9 +7522,13 @@ country_event = {
 			}
 		}
 		MAF = {
-			transfer_state = 540
-			transfer_state = 796
-			transfer_state = 544
+			every_state = {
+				limit = {
+					is_claimed_by = MAF
+					is_owned_by = POR
+				}
+				MAF = { transfer_state = PREV }
+			}
 		}
 	}
 	option = { 
@@ -6672,7 +7545,7 @@ country_event = {
 				type = take_state_focus
 				target = POR
 				expire = 0
-				generator = { 540 796 544 }
+				generator = { 540 796 544 705 }
 			}
 		}
 	}
@@ -7014,10 +7887,6 @@ country_event = {
 		ai_chance = {
 			factor = 1
 		}
-		GER = {
-			set_state_controller = 37
-			set_state_controller = 99
-		}
 		DEN = {
 			drop_cosmetic_tag = yes
 			set_politics = { ruling_party = democratic elections_allowed = yes }
@@ -7035,39 +7904,22 @@ country_event = {
 				USA = { set_state_controller = 101 }
 				ENG = { set_state_controller = 337 }
 			}
-
-			add_ai_strategy = {
-				type = support
-				id = GER
-				value = -200
-			}
-
 			add_ai_strategy = {
 				type = befriend
 				id = GER
 				value = -200
 			}
-
 			add_ai_strategy = {
 				type = support
-				id = ENG
-				value = 200
-			}
-
-			add_ai_strategy = {
-				type = befriend
 				id = ENG
 				value = 200
 			}
 		}
-		hidden_effect = {
-			if = {
-				limit = {
-					ENG = { has_war_with = GER }
-				}
-				DEN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
-				ENG = { add_to_faction = DEN }
-			}
+		DEN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
+		ENG = { add_to_faction = DEN }
+		GER = {
+			set_state_controller = 37
+			set_state_controller = 99
 		}
 	}
 }
@@ -7078,35 +7930,116 @@ country_event = {
 	picture = GFX_report_event_generic_military_parade
 
 	is_triggered_only = yes
+
+	immediate  = {
+		set_global_flag = axis_occupation_yugoslavia
+	}
 	
 	option = {
 		name = germany_plus.13.a
 		ai_chance = {
 			factor = 1
 		}
-		set_global_flag = axis_occupation_yugoslavia
 		if = {
 			limit = {
 				CRO = {
-					exists = no
+					exists = yes
+					owns_state = 103
 				}
 			}
-			hidden_effect = {
+			CRO = {
+				start_civil_war = {
+					ideology = fascism
+					size = 1
+
+					hidden_effect = { set_capital = { state = 109 } }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				CRO = { exists = yes }
+				any_country = {
+					exist = yes
+					original_tag = CRO
+					has_cosmetic_tag = dalmatia
+				}
+			}
+			puppet = CRO
+		}
+		else = {
+			CRO = {
 				transfer_state = 109
 				transfer_state = 103
+				GER = { puppet = CRO }
 			}
-			release_autonomy = {
-				target = CRO
-				autonomy_state = autonomy_reichsprotectorate
+		}
+		random_other_country = {
+			limit = {
+				original_tag = CRO
+				is_subject_of = GER
 			}
+			set_state_controller = 104
+			set_state_controller = 804
 			hidden_effect = {
-				CRO = {
-					set_state_controller = 104
-					set_state_controller = 804
-					add_state_claim = 104
-					add_state_claim = 804
+				add_state_claim = 104
+				add_state_claim = 804
+			}
+		}
+		set_state_controller = 102
+		set_state_controller = 107
+		set_state_controller = 108
+		set_state_controller = 764
+		ITA = {
+			if = {
+				limit = {
+					has_war_with = YUG
+					NOT = {
+						owns_state = 105
+						owns_state = 802
+					}
+				}
+				set_state_controller = 105
+				hidden_effect = { add_state_claim = 105 }
+				if = {
+					limit = { ALB = { is_subject_of = ITA } }
+					ALB = { set_state_controller = 802 }
+				}
+				else = {
+					set_state_controller = 802
+					hidden_effect = { add_state_claim = 802 }
 				}
 			}
+		}
+		HUN = {
+			if = {
+				limit = {
+					has_war_with = YUG
+				}
+				set_state_controller = 45
+			}
+		#	else = {
+		#		transfer_state = 45
+		#	}
+		}
+		BUL = {
+			if = {
+				limit = {
+					has_war_with = YUG
+				}
+				set_state_controller = 803
+				set_state_controller = 106
+			}
+		#	else = {
+		#		transfer_state = 803
+		#		transfer_state = 106
+		#	}
+		}
+	}
+	option = {
+		name = germany_plus.13.b
+		ai_chance = {
+			factor = 1
 		}
 		set_state_controller = 102
 		set_state_controller = 107
@@ -7132,12 +8065,13 @@ country_event = {
 		HUN = {
 			if = {
 				limit = {
-					NOT = {
-						owns_state = 45
-					}
+					has_war_with = YUG
 				}
-				transfer_state = 45
+				set_state_controller = 45
 			}
+		#	else = {
+		#		transfer_state = 45
+		#	}
 		}
 		BUL = {
 			if = {
@@ -7147,10 +8081,10 @@ country_event = {
 				set_state_controller = 803
 				set_state_controller = 106
 			}
-			else = {
-				transfer_state = 803
-				transfer_state = 106
-			}
+		#	else = {
+		#		transfer_state = 803
+		#		transfer_state = 106
+		#	}
 		}
 	}
 }

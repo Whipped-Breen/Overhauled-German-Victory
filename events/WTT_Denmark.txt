@@ -22,6 +22,7 @@ country_event = {
 		}
 		hidden_effect = {
 			news_event = { id = news.331 days = 1 }
+			GER = { country_event = { id = germany_plus.4 } }
 		}
 	}
 }

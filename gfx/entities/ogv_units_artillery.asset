@@ -76,17 +76,17 @@ entity = {
 
 entity = { 
 	clone = "reichskommissariat_artillery_entity"
-	name = "MEK_reichskommissariat_artillery_entity"
+	name = "VGE_reichskommissariat_artillery_entity"
 }
 #####################################################################
 
 entity = { 
 	clone = "reichskommissariat_artillery_entity"
-	name = "AUS_reichskommissariat_artillery_entity"
+	name = "LBD_reichskommissariat_artillery_entity"
 }
 #####################################################################
 
 entity = { 
 	clone = "reichskommissariat_artillery_entity"
-	name = "BUR_reichskommissariat_artillery_entity"
+	name = "OSB_reichskommissariat_artillery_entity"
 }

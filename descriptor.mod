@@ -1,4 +1,4 @@
-version="1.10.8"
+version="1.12.2"
 tags={
 	"Gameplay"
 	"Events"
@@ -6,5 +6,5 @@ tags={
 	"Map"
 }
 name="Overhauled German Victory"
-supported_version="1.10.8"
+supported_version="1.12.2"
 remote_file_id="2164168358"

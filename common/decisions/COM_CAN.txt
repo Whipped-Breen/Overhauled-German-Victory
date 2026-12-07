@@ -1,30 +1,33 @@
-political_actions = {
-
-	integrate_canada = {
+operations = {
+	
+	emergency_action = {
 		
-		icon = eng_install_government
+		icon = eng_trade_unions_demand
+		
+		available = {
+			
+		}
+
+		fire_only_once = yes
+		
+		ai_will_do = {
+			factor = 200
+		}
 
 		allowed = {
 			original_tag = ENG
 		}
 		
-		available = {
-			is_in_faction_with = CAN
-		}
-		
 		visible = {
-			has_country_flag = OGV_britain_5_a_flag
-		}
-
-		ai_will_do = {
-			factor = 1
+			has_war_with = GER
+			surrender_progress > 0.1
+			NOT = { has_full_control_of_state = 126 }
+			NOT = { has_completed_focus = ENG_imperial_federation }
+			NOT = { has_global_flag = british_reich }
 		}
 		
-		days_remove = 30
-
-		remove_effect = {
-			annex_country = { target = CAN transfer_troops = yes }
-			set_capital = 276
+		complete_effect = {
+			country_event = OGV_britain.1
 		}
 	}
 }

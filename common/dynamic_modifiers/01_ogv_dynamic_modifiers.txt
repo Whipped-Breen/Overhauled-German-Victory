@@ -58,3 +58,27 @@ GER_foreign_state = {
 	state_resources_factor = -0.1
 	state_production_speed_buildings_factor = -0.1
 }
+
+GER_protectorate_of_bohemia_and_moravia = {
+	enable = { always = yes }
+
+	icon = GFX_ger_protectorate_of_bohemia_and_moravia
+	
+	compliance_growth = 0.75
+	resistance_growth = -0.25
+	resistance_target = -0.25
+	resistance_decay = 0.25
+	state_resources_factor = 0.65
+	local_factories = 0.5
+	local_building_slots_factor = 0.5
+}
+GER_generalgouvernement = {
+	enable = { always = yes }
+
+	icon = GFX_ger_generalgouvernement
+	
+	compliance_growth = 0.25
+	state_resources_factor = 0.65
+	local_factories = 0.5
+	local_building_slots_factor = 0.5
+}

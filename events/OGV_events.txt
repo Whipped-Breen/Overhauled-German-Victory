@@ -11,10 +11,10 @@ country_event = {
 	trigger = {
 		tag = SOV
 		has_war = yes
-		surrender_progress > 0.69
-		NOT = {
-			controls_state = 219
-		}
+		surrender_progress > 0.65
+		NOT = { controls_state = 195 }
+		NOT = { controls_state = 219 }
+		NOT = { controls_state = 217 }
 	}
 
 	mean_time_to_happen = {
@@ -23,205 +23,7 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			set_global_flag = collapse_of_ussr
-			news_event = { days = 1 id = OGV_news.1 }
-
-			FAE = {
-				add_state_core = 644
-				add_state_core = 574
-				add_state_core = 561
-				add_state_core = 574
-				add_state_core = 563
-				add_state_core = 564
-				add_state_core = 566
-				add_state_core = 408
-				add_state_core = 409
-				add_state_core = 560
-				add_state_core = 562
-				add_state_core = 637
-				add_state_core = 657
-			}
-			ESI = {
-				add_state_core = 516
-				add_state_core = 577
-				add_state_core = 576
-				add_state_core = 575
-				add_state_core = 567
-				add_state_core = 568
-				add_state_core = 569
-				add_state_core = 578
-				add_state_core = 570
-				add_state_core = 40
-				add_state_core = 654
-				add_state_core = 565
-				add_state_core = 588
-				add_state_core = 655
-			}
-			WSI = { 
-				add_state_core = 579
-				add_state_core = 580
-				add_state_core = 653
-				add_state_core = 403
-				add_state_core = 572
-				add_state_core = 583
-				add_state_core = 590
-				add_state_core = 571
-			}
-			SOV = {
-				add_ideas = GER_SOV_surrender
-
-				329 = { remove_core_of = PREV }
-				655 = { remove_core_of = PREV }
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = KAZ.core_states
-								var:v = { NOT = { state = 407 state = 406 state = 402 state = 587 } NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					KAZ = {
-						remove_state_core = 407
-						remove_state_core = 406
-					}
-					release = KAZ
-					KAZ = {
-						add_state_core = 407
-						add_state_core = 406
-					}
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = KYR.core_states
-								var:v = { NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					release = KYR
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = TAJ.core_states
-								var:v = { NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					release = TAJ
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = TMS.core_states
-								var:v = { NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					release = TMS
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = UZB.core_states
-								var:v = { NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					release = UZB
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = ESI.core_states
-								var:v = { NOT = { is_core_of = KAZ } NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					release = ESI
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = WSI.core_states
-								var:v = { NOT = { is_core_of = KAZ } NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					release = WSI
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_of = {
-								array = FAE.core_states
-								var:v = { NOT = { is_owned_and_controlled_by = SOV } }
-							}
-						}
-					}
-					release = FAE
-				}
-			}
-			MAN = {
-				add_state_core = 408
-				add_state_core = 409
-				add_state_core = 657
-				add_state_core = 560
-				if = {
-					limit = {
-						exists = yes
-						has_capitulated = no
-					}
-					408 = { set_state_name = "Haishenwai" }
-					set_province_name = { id = 957 name = "Haishenwai"}
-					transfer_state = 408
-					transfer_state = 409
-					transfer_state = 657
-					transfer_state = 560
-				}
-				if = {
-					limit = {
-						owns_state = 611
-						owns_state = 612
-					}
-					add_state_core = 330
-					add_state_core = 329
-					transfer_state = 330
-					transfer_state = 329
-				}
-			}
-			MEN = {
-				add_state_core = 330
-				add_state_core = 329
-				if = {
-					limit = {
-						exists = yes
-						has_capitulated = no
-						is_subject = yes 
-					}
-					transfer_state = 330
-					transfer_state = 329
-				}
-				set_capital = 330
-			}
-			JAP = {
-				transfer_state = 655
-				transfer_state = 637
-			}
-			if = {
-				limit = {
-					country_exists = FIN
-					SOV = { owns_state = 146 }
-				}
-				FIN = { transfer_state = 146 }
-			}
+			break_up_the_soviet_union = yes
 		}
 	}
 	
@@ -238,21 +40,7 @@ country_event = {
 	desc = OGV_britain.1.desc
 	picture = GFX_report_event_generic_sign_treaty2
 
-	fire_only_once = yes
-
-	trigger = {
-		tag = ENG
-		ENG = {
-			has_war_with = GER
-			surrender_progress > 0.42
-		}
-		NOT = { 
-			ENG = { has_completed_focus = ENG_imperial_federation }
-			has_global_flag = british_reich
-		}
-	}
-
-	mean_time_to_happen = { days = 2 }
+	is_triggered_only = yes
 
 	option = {
 		name = OGV_britain.1.a
@@ -269,16 +57,19 @@ country_event = {
 				add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join }
 			}
 		}
-		hidden_effect = {
-			set_autonomy = { target = CAN autonomy_state = autonomy_free }
+		hidden_effect = { set_autonomy = { target = CAN autonomy_state = autonomy_free } }
+		if = {
+			limit = {
+				ENG = { is_faction_leader = yes }
+			}
 			CAN = { set_faction_leader = yes }
-			GER = { country_event = OGV_britain.2 }
 		}
+		news_event = { hours = 6 id = OGV_news.2 }
 	}
 	option = {
 		name = OGV_britain.1.b
 		ai_chance = {
-			base = 1
+			base = 0
 		}
 		if = {
 			limit = {
@@ -290,13 +81,16 @@ country_event = {
 				add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join }
 			}
 		}
+		hidden_effect = { set_autonomy = { target = CAN autonomy_state = autonomy_free } }
+		if = {
+			limit = {
+				ENG = { is_faction_leader = yes }
+			}
+			CAN = { set_faction_leader = yes }
+		}
+		news_event = { hours = 6 id = OGV_news.2 }
 		set_country_flag = ENG_collaborator_flag
 		custom_effect_tooltip = collaborator_tooltip
-		hidden_effect = {
-			set_autonomy = { target = CAN autonomy_state = autonomy_free }
-			CAN = { set_faction_leader = yes }
-			GER = { country_event = OGV_britain.2 }
-		}
 	}
 }
 
@@ -307,11 +101,15 @@ country_event = {
 	desc = OGV_britain.2.desc
 	picture = GFX_report_event_eng_mosley_march_on_downing_street
 
-	is_triggered_only = yes
+	fire_only_once = yes
 
-	immediate = {
-		set_global_flag = OGV_britain_2_flag
+	trigger = {
+		tag = GER
+		controls_state = 126
+		controls_state = 132
 	}
+
+	mean_time_to_happen = { days = 1 }
 
 	option = { 
 		name = OGV_britain.2.a
@@ -323,12 +121,7 @@ country_event = {
 			create_dynamic_country = {
 				original_tag = ENG
 				save_event_target_as = british_reich
-				
-				set_politics = {
-					ruling_party = fascism
-					elections_allowed = no
-				}			
-				
+						
 				create_country_leader = {
 					name = "Edward VIII"
 					desc = "POLITICS_EDWARD_EDWARD_DESC"
@@ -339,25 +132,20 @@ country_event = {
 						autocratic_imperialist
 					}
 				}
-				remove_ideas = { ENG_george_vi }
-				set_capital = 126
-				add_political_power = 1000
-
+				set_capital = { state = 126 }
 				transfer_state = 126
-				transfer_state = 125
-				transfer_state = 129
-				transfer_state = 128
-				transfer_state = 338
-				transfer_state = 122
-				transfer_state = 123
-				transfer_state = 132
-				transfer_state = 130
-				transfer_state = 131
-				transfer_state = 121
-				transfer_state = 133
-				transfer_state = 136
-				transfer_state = 120
-				transfer_state = 127
+				remove_state_core = 119
+				every_state = {
+					limit = {
+						is_core_of = ENG
+						NOT = { state = 127 }
+						NOT = { state = 119 }
+						NOT = { is_owned_by = SCO }
+						NOT = { is_owned_by = WLS }
+						NOT = { is_core_of = CAN }
+					}
+					event_target:british_reich = { transfer_state = PREV }
+				}
 				# Colonial possessions
 				transfer_state = 701
 				transfer_state = 700
@@ -370,38 +158,25 @@ country_event = {
 				transfer_state = 299
 				transfer_state = 720
 				transfer_state = 709
-				transfer_state = 659
-
-				remove_state_core = 119
-
-				unlock_national_focus = limited_rearmament_focus
-				unlock_national_focus = air_defense_focus
-				unlock_national_focus = shadow_scheme_focus
-				complete_national_focus = radar_focus
-				complete_national_focus = uk_empire_focus
-				complete_national_focus = uk_service_focus
-				complete_national_focus = uk_colonial_focus
-				complete_national_focus = ENG_enact_the_mosley_manifesto
+				transfer_state = 659	
 
 				set_cosmetic_tag = ENG_british_reich
 				add_ideas = war_economy
 				add_ideas = extensive_conscription
 				add_ideas = limited_exports
-				load_focus_tree = { tree = british_focus keep_completed = yes }
+				load_focus_tree = british_focus
 
-				GER = {
-					set_autonomy = { 
-						target = PREV 
-						autonomy_state = autonomy_satellite
-						freedom_level = 0.1
-					}
-					set_state_controller = 127
-				}
-				set_popularities = {
-					fascism = 55
-					democratic = 44
-					communism = 1
-				}
+				complete_national_focus = limited_rearmament_focus
+				complete_national_focus = air_defense_focus
+				complete_national_focus = radar_focus
+				complete_national_focus = shadow_scheme_focus
+				complete_national_focus = uk_empire_focus
+				complete_national_focus = uk_service_focus
+				complete_national_focus = uk_colonial_focus
+				complete_national_focus = uk_mediterranean_focus
+				complete_national_focus = uk_asia_focus
+				complete_national_focus = uk_commonwealth_focus
+
 				if = {
 					limit = {
 						ITA = { has_war_with = ENG }
@@ -411,46 +186,57 @@ country_event = {
 						set_state_controller = 183
 					}
 				}
+				GER = {
+					set_autonomy = { target = event_target:british_reich autonomy_state = autonomy_satellite }
+					set_state_controller = 127
+				}
 				ENG = {
 					transfer_units_fraction = {
 						target = event_target:british_reich
-						size = 1
+						size = 0
 						stockpile_ratio = 0.7
 						army_ratio = 0.5
 						navy_ratio = 0.85
 						air_ratio = 1.0
 					}
-					retire_ideology_leader = fascism
+					ENG_john_beckett = { set_nationality = event_target:british_reich }
+				}
+				set_popularities = {
+					fascism = 30
+					democratic = 45
+					neutrality = 25
+				}
+				ENG = {
 					every_unit_leader = {
+						limit = {
+							OR = {
+								NOT = { has_id = 995 has_id = 994 has_id = 993 has_id = 998 has_id = 983 has_id = 984 has_id = 987 has_id = 988 has_trait = old_guard has_trait = old_guard_navy }
+							}
+						}
 						set_nationality = event_target:british_reich
 					}
 				}
 				every_unit_leader = {
 					limit = {
-						NOT = {
-							OR = {
-								has_id = 997
-								has_id = 996
-								has_id = 995
-								has_id = 994
-								has_id = 993
-								has_id = 998
-								has_id = 983
-								has_id = 984
-								has_id = 987
-								has_id = 988
-								has_trait = old_guard
-								has_trait = old_guard_navy
-							}
+						OR = {
+							has_trait = exiled_leader
+							has_trait = politically_connected
+							has_unit_leader_flag = flag_former_british_general
+							has_id = 997
+							has_id = 996
 						}
 					}
 					set_nationality = ENG
 				}
-				every_unit_leader = {
-					limit = {
-						has_trait = exiled_leader
-					}
-					set_nationality = ENG
+				create_field_marshal = {
+					name = "Edward VIII"
+					picture = "Portrait_Britain_Edward_VIII.dds"
+					traits = { old_guard politically_connected media_personality harsh_leader infantry_leader }
+					skill = 3
+					attack_skill = 3
+					defense_skill = 3
+					planning_skill = 3
+					logistics_skill = 2
 				}
 				if = {
 					limit = {
@@ -458,15 +244,21 @@ country_event = {
 					}
 					change_tag_from = ENG
 				}
-				ENG = {
-					country_event = OGV_britain.5
-				}
+				set_temp_variable = { var = manpower_var value = manpower }
+				multiply_temp_variable = { var = manpower_var value = -0.2 }
+				set_temp_variable = { var = manpower_var1 value = manpower_var }
+				multiply_temp_variable = { var = manpower_var1 value = -1 }
+				ENG = { add_manpower = manpower_var }
+				add_manpower = manpower_var1
 			}
-			news_event = { days = 3 id = OGV_news.3 }
+			news_event = { days = 1 id = OGV_news.3 }
 		}
 		create_wargoal = {
 			type = annex_everything
 			target = IRE
+		}
+		hidden_effect = { 
+			ENG = { country_event = { id = OGV_britain.5 days = 7 } } 
 		}
 		set_global_flag = british_reich
 	}
@@ -479,10 +271,8 @@ country_event = {
 			type = annex_everything
 			target = IRE
 		}
-		hidden_effect = {
-			ENG = {
-				country_event = OGV_britain.5
-			}
+		hidden_effect = { 
+			ENG = { country_event = { id = OGV_britain.5 days = 7 } } 
 		}
 	}
 }
@@ -497,7 +287,7 @@ country_event = {
 
 	trigger = {
 		tag = GER
-		controls_state = 119
+		controls_state = 113
 		IRE = { has_capitulated = yes }
 		NOT = { has_global_flag = irish_reich }
 	}
@@ -510,40 +300,27 @@ country_event = {
 			base = 1
 		}
 		IRE = {
-			hidden_effect = {
-				retire_ideology_leader = fascism
-				create_country_leader = {
-					name = "Eoin O'Duffy"
-					desc = "POLITICS_EOIN_ODUFFY_DESC"
-					picture = "gfx/leaders/Portrait_Eoin_O_Duffy.dds"
-					expire = "1965.1.1"
-					ideology = fascism_ideology
-					traits = {
-				
-					}
-				}
+			hidden_effect = {				
 				set_state_controller = 113
 				set_state_controller = 134
 				set_state_controller = 135
+				set_portraits = { character = IRE_eoin_oduffy civilian = { large ="gfx/leaders/Portrait_Eoin_O_Duffy.dds" } }
 			}
 			start_civil_war = {
 				ideology = fascism
 				size = 1
 
-				GER = {
-					set_autonomy = { target = PREV autonomy_state = autonomy_reichsprotectorate }
-				}
+				GER = { set_autonomy = { target = PREV autonomy_state = autonomy_reichsprotectorate } }
 
-				transfer_state = 113
-				transfer_state = 119
-				set_capital = 113
-
-				hidden_effect = {		
+				hidden_effect = {
+					set_state_controller = 119
+					set_state_controller = 113
+					set_state_controller = 134
+					set_state_controller = 135
 					add_ideas = war_economy
 					add_ideas = limited_conscription
-					add_ideas = limited_exports
-					add_political_power = 450	
 					set_cosmetic_tag = IRE_irish_reich
+					set_capital = { state = 113 }
 				}
 			}
 		}
@@ -567,45 +344,28 @@ country_event = {
 
 	trigger = {
 		tag = GER
-		has_global_flag = OGV_britain_2_flag
 		any_state = {
 			is_core_of = SCO
 			is_owned_or_subject_trigger = yes
 		}
+		NOT = { ENG { controls_state = 126 } }
 	}
+	mean_time_to_happen = { days = 2 }
 
 	option = { 
 		name = OGV_britain.4.a
 		ai_chance = {
-			base = 1
+			base = 0
 		}
-		if = {
+		random_country = {
 			limit = {
-				has_global_flag = british_reich
+				controls_state = 121
+				controls_state = 136
+				controls_state = 120
+				controls_state = 133
 			}
-			random_other_country = {
-				limit = {
-					original_tag = ENG
-					has_government = fascism
-				}
-				release = SCO
-			}
-			GER = {
-				set_autonomy = {
-					target = SCO
-					autonomy_state = autonomy_satellite
-					freedom_level = 0.1
-				}
-			}
-		}
-		else = {
-			GER = {
-				release_autonomy = {
-					target = SCO
-					autonomy_state = autonomy_satellite
-					release_non_owned_controlled = yes
-				}
-			}
+			release_on_controlled = SCO
+			GER = { set_autonomy = { target = SCO autonomy_state = autonomy_reichsprotectorate freedom_level = 0.1 } }
 		}
 		hidden_effect = {
 			SCO = {
@@ -631,7 +391,7 @@ country_event = {
 	option = { 
 		name = OGV_britain.4.b
 		ai_chance = {
-			base = 0
+			base = 1
 		}
 	}
 }
@@ -649,137 +409,11 @@ country_event = {
 		ai_chance = {
 			base = 1
 		}
-		ENG = {
-			set_country_flag = OGV_britain_5_a_flag
-			every_state = {
-				limit = {
-					is_core_of = CAN
-				}
-				add_core_of = ROOT
-			}
-			every_other_country = {
-				limit = {
-					original_tag = ENG
-					has_government = fascism
-				}
-				set_temp_variable = {
-					var = manpower_var
-					value = manpower
-				}
-				set_temp_variable = {
-					var = manpower_var_M
-					value = manpower_var
-				}
-				multiply_temp_variable = {
-					var = manpower_var
-					value = 0.2
-				}
-				multiply_temp_variable = {
-					var = manpower_var_M
-					value = -0.2
-				}
-				add_manpower = manpower_var_M
-			}
-			add_manpower = manpower_var
-
-			add_ideas = ENG_imperial_conscription_idea
-			unlock_decision_tooltip = { decision = integrate_canada show_effect_tooltip = yes }
-			set_faction_leader = yes
-			add_state_core = 696	
-		}
 		CAN = {
-			every_unit_leader = {
-				set_unit_leader_flag = flag_former_canadian_general
-				set_nationality = ENG
-			}
-		}
-		hidden_effect = {
-			news_event = { days = 1 id = OGV_news.2 }
-		}
-	}
-	option = {
-		name = OGV_britain.5.b
-		ai_chance = {
-			base = 0
-		}
-		CAN = {
-			every_other_country = {
-				limit = {
-					original_tag = ENG
-					has_government = fascism
-				}
-				set_temp_variable = {
-					var = manpower_var
-					value = manpower
-				}
-				set_temp_variable = {
-					var = manpower_var_M
-					value = manpower_var
-				}
-				multiply_temp_variable = {
-					var = manpower_var
-					value = 0.2
-				}
-				multiply_temp_variable = {
-					var = manpower_var_M
-					value = -0.2
-				}
-				add_manpower = manpower_var_M
-			}
-			add_manpower = manpower_var
-
-			if = {
-				limit = {
-					has_idea = CAN_great_depression_1
-				}
-				remove_ideas = CAN_great_depression_1
-			} 
-			if = {
-				limit = {
-					has_idea = CAN_great_depression_2
-				}
-				remove_ideas = CAN_great_depression_2
-			}
-
-			every_unit_leader = {
-				set_unit_leader_flag = flag_former_canadian_general
-				set_nationality = ENG
-			}
-
-			set_variable = { collaboration_formed_by = ENG }
-
-			transfer_units_fraction = {
-				target = ENG
-				size = 1
-				stockpile_ratio = 0.95
-				army_ratio = 1
-				navy_ratio = 1
-				air_ratio = 1
-			}
-		}
-		ENG = {
-			add_state_core = 332
-			add_state_core = 331
 			add_state_core = 696
-			set_faction_leader = yes
-			set_autonomy = { target = CAN autonomy_state = autonomy_collaboration_government freedom_level = 0.3 }
-		}
-		hidden_effect = {
-			news_event = { days = 1 id = OGV_news.2 }
-		}
-	}
-	option = { 
-		name = OGV_britain.5.c
-		ai_chance = {
-			base = 0
-		}
-		ENG = {
-			every_unit_leader = {
-				set_unit_leader_flag = flag_former_british_general
-				set_nationality = CAN
-			}
-		}
-		CAN = {
+			transfer_state = 696
+			transfer_state = 332
+			transfer_state = 331
 			create_country_leader = {
 				name = "Winston Churchill"
 				desc = "POLITICS_WINSTON_CHURCHILL_DESC"
@@ -790,112 +424,44 @@ country_event = {
 					british_bulldog
 				}
 			}
+			add_ideas = ENG_george_vi
 			remove_ideas = CAN_conscription_crisis
-			every_other_country = {
-				limit = {
-					original_tag = ENG
-					has_government = fascism
-				}
-				set_temp_variable = {
-					var = manpower_var
-					value = manpower
-				}
-				set_temp_variable = {
-					var = manpower_var_M
-					value = manpower_var
-				}
-				multiply_temp_variable = {
-					var = manpower_var
-					value = 0.2
-				}
-				multiply_temp_variable = {
-					var = manpower_var_M
-					value = -0.2
-				}
-				add_manpower = manpower_var_M
-			}
-			add_manpower = manpower_var
-
-			add_ideas = ENG_imperial_conscription_idea
-
-			if = {
-				limit = {
-					has_idea = CAN_great_depression_1
-				}
-				remove_ideas = CAN_great_depression_1
-			} 
-			if = {
-				limit = {
-					has_idea = CAN_great_depression_2
-				}
-				remove_ideas = CAN_great_depression_2
-			}
-
-			hidden_effect = {
-				set_autonomy = { target = SAF autonomy_state = autonomy_dominion }
-				set_autonomy = { target = AST autonomy_state = autonomy_dominion }
-				set_autonomy = { target = NZL autonomy_state = autonomy_dominion }
-				set_autonomy = { target = RAJ autonomy_state = autonomy_colony }
-				set_autonomy = { target = MAL autonomy_state = autonomy_integrated_puppet }
-				ENG = { set_popularities = { democratic = 100 } }
-				SAF = { set_popularities = { democratic = 100 } }
-				AST = { set_popularities = { democratic = 100 } }
-				NZL = { set_popularities = { democratic = 100 } }
-				RAJ = {
-					set_politics = {
-						ruling_party = neutrality
-						elections_allowed = no
-					}
-					set_popularities = {
-						neutrality = 100
-					}
-				}
-				ENG = {
-					country_event = { id = OGV_britain.500 hours = 1 } 
-				}
-			}
-			add_state_core = 696			
-			load_focus_tree = { tree = british_focus keep_completed = yes }
-			hidden_effect = {
-				complete_national_focus = limited_rearmament_focus
-				complete_national_focus = air_defense_focus
-				complete_national_focus = radar_focus
-				complete_national_focus = shadow_scheme_focus
-				complete_national_focus = uk_empire_focus
-				complete_national_focus = uk_service_focus
-				complete_national_focus = uk_colonial_focus
-				complete_national_focus = general_rearmament_focus
-			}
-			change_tag_from = ENG
-			custom_effect_tooltip = annex_brittan_tooltip
+			remove_ideas = CAN_conscription_crisis_mended
 		}
-		hidden_effect = {
-			news_event = { days = 1 id = OGV_news.2 }
+		ENG = {
+			add_ideas = ENG_imperial_conscription_idea
+			add_legitimacy = 50
 		}
 	}
-}
-
-country_event = {
-	id = OGV_britain.500
-	title = OGV_britain.500.t
-	desc = OGV_britain.500.desc
-	picture = GFX_report_event_ast_navy
-
-	is_triggered_only = yes
-
-	option = { 
-		name = OGV_britain.500.a
+	option = {
+		name = OGV_britain.5.b
 		ai_chance = {
 			base = 1
 		}
+		ENG = {
+			add_ideas = ENG_imperial_conscription_idea
+			add_legitimacy = 50
+		}
 		CAN = {
-			every_state = {
-				limit = {
-					is_core_of = ENG
+			add_state_core = 696
+			transfer_state = 696
+			transfer_state = 332
+			transfer_state = 331
+			create_country_leader = {
+				name = "Winston Churchill"
+				desc = "POLITICS_WINSTON_CHURCHILL_DESC"
+				picture = "gfx/leaders/ENG/Portrait_Britain_Winston_Churchill.dds"
+				expire = "1965.1.1"
+				ideology = conservatism
+				traits = {
+					british_bulldog
 				}
-				add_core_of = CAN
 			}
-			annex_country = { target = ENG transfer_troops = yes }
+			add_ideas = ENG_george_vi
+			remove_ideas = CAN_conscription_crisis
+			remove_ideas = CAN_conscription_crisis_mended
+
+			change_tag_from = ENG
 		}
 	}
 }
@@ -910,45 +476,25 @@ country_event = {
 
 	trigger = {
 		tag = GER
-		has_global_flag = OGV_britain_2_flag
 		any_state = {
 			is_core_of = WLS
 			is_owned_or_subject_trigger = yes
 		}
+		NOT = { ENG { controls_state = 126 } }
 	}
+	mean_time_to_happen = { days = 2 }
 
 	option = { 
 		name = OGV_britain.6.a
 		ai_chance = {
-			base = 1
+			base = 0
 		}
-		if = {
+		random_country = {
 			limit = {
-				has_global_flag = british_reich
+				controls_state = 122
 			}
-			random_other_country = {
-				limit = {
-					original_tag = ENG
-					has_government = fascism
-				}
-				release = WLS
-			}
-			GER = {
-				set_autonomy = {
-					target = WLS
-					autonomy_state = autonomy_satellite
-					freedom_level = 0.1
-				}
-			}
-		}
-		else = {
-			GER = {
-				release_autonomy = {
-					target = WLS
-					autonomy_state = autonomy_satellite
-					release_non_owned_controlled = yes
-				}
-			}
+			release_on_controlled = WLS
+			GER = { set_autonomy = { target = WLS autonomy_state = autonomy_reichsprotectorate freedom_level = 0.1 } }
 		}
 		hidden_effect = {
 			WLS = {
@@ -974,7 +520,7 @@ country_event = {
 	option = { 
 		name = OGV_britain.6.b
 		ai_chance = {
-			base = 0
+			base = 1
 		}
 	}
 }
@@ -989,6 +535,7 @@ country_event = {
 
 	trigger = {
 		original_tag = FRA
+		is_in_faction_with = GER
 		has_government = fascism
 		controls_state = 16
 		26 = { is_capital = yes }
@@ -1008,160 +555,7 @@ country_event = {
 		}
 		drop_cosmetic_tag = yes
 		set_cosmetic_tag = FRA_french_state
-		set_capital = 16
-	}
-}
-
-add_namespace = OGV_italy
-
-country_event = {
-	id = OGV_italy.1
-	title = OGV_italy.1.t
-	desc = OGV_italy.1.desc
-	picture = GFX_report_event_spain_civil_war_soldiers
-
-	is_triggered_only = yes
-
-	option = {
-		name = OGV_italy.1.a
-		ai_chance = {
-			base = 1
-		}
-		ITA = {
-			custom_effect_tooltip = collaborator_tooltip
-			set_state_controller = 115
-			set_capital = 115
-			start_civil_war = {
-				ruling_party = neutrality
-				ideology = fascism
-				size = 0.6
-				states = { 158 159 39 160 736 161 162 157 2 117 114 }
-			}
-			hidden_effect = {
-				random_country = {
-					limit = {
-						original_tag = ITA
-						has_government = fascism
-					}
-					remove_ideas = victor_emmanuel
-					add_ideas = { 
-						vittoria_mutilata 
-						war_economy
-						extensive_conscription
-						export_focus
-					}
-					set_capital = 2
-					load_focus_tree = { tree = italian_focus keep_completed = yes }
-					every_unit_leader = {
-						limit = {
-							AND = {
-								has_trait = defensive_doctrine 
-								has_trait = old_guard 
-								has_trait = politically_connected 
-								has_trait = inflexible_strategist 
-							}
-						}
-						set_nationality = ITA
-					}
-					add_political_power = 1500
-					change_tag_from = ITA
-				}
-
-				every_owned_state = {
-					limit = {
-						is_on_continent = europe
-						NOT = { is_core_of = ITA }
-					}
-					GER = { transfer_state = PREV }
-				}
-				every_controlled_state= {
-					limit = {
-						is_on_continent = europe
-						NOT = { is_core_of = ITA }
-					}
-					GER = { set_state_controller = PREV }
-				}
-				if = {
-					limit = {
-						CRO = { is_in_faction_with = GER }
-					}
-					CRO = {
-						transfer_state = 163
-					}
-				}
-
-				set_capital = 2
-				remove_ideas = vittoria_mutilata
-				add_popularity = { ideology = neutrality popularity = 0.9 }
-			}
-		}
-		GER = { country_event = { id = germany_plus.3 hours = 6 } }
-	}
-	option = {
-		name = OGV_italy.1.b
-		ai_chance = {
-			base = 0
-		}
-		ITA = {
-			set_state_controller = 115
-			set_capital = 115
-			start_civil_war = {
-				ruling_party = neutrality
-				ideology = fascism
-				size = 0.7
-				states = { 158 159 39 160 736 161 162 157 2 117 114 }
-			}
-			hidden_effect = {
-				random_country = {
-					limit = {
-						original_tag = ITA
-						has_government = fascism
-					}
-					remove_ideas = victor_emmanuel
-					add_ideas = { 
-						vittoria_mutilata 
-						war_economy
-						extensive_conscription
-						export_focus
-					}
-					set_capital = 2
-					load_focus_tree = { tree = italian_focus keep_completed = yes }
-					every_unit_leader = {
-						limit = {
-							AND = {
-								has_trait = defensive_doctrine 
-								has_trait = old_guard 
-								has_trait = politically_connected 
-								has_trait = inflexible_strategist 
-							}
-						}
-						set_nationality = ITA
-					}
-					add_political_power = 1500
-				}
-
-				every_owned_state = {
-					limit = {
-						is_on_continent = europe
-						NOT = { is_core_of = ITA }
-					}
-					GER = { transfer_state = PREV }
-				}
-				if = {
-					limit = {
-						CRO = { is_in_faction_with = GER }
-					}
-					CRO = {
-						transfer_state = 163
-					}
-				}
-
-				set_capital = 2
-				remove_ideas = vittoria_mutilata
-				add_popularity = { ideology = neutrality popularity = 0.9 }
-			}
-		}
-		GER = { country_event = { id = germany_plus.3 hours = 6 } }
+		set_capital = { state = 16 }
 	}
 }
 
@@ -1180,18 +574,21 @@ news_event = {
 	option = {
 		name = OGV_news.1.a
 		trigger = {
-			NOT = { original_tag = GER }
-			NOT = { original_tag = JAP }
-			NOT = { original_tag = MAN }
-			NOT = { original_tag = MEN }
-			NOT = { original_tag = KAZ }
-			NOT = { original_tag = KYR }
-			NOT = { original_tag = TAJ }
-			NOT = { original_tag = TMS }
-			NOT = { original_tag = UZB }
-			NOT = { original_tag = FAE }
-			NOT = { original_tag = ESI }
-			NOT = { original_tag = WSI }
+			NOT = {
+				OR = {
+					original_tag = GER
+					is_in_faction_with = GER
+				}
+			}
+			NOT = {
+				OR = {
+					original_tag = JAP
+					is_in_faction_with = JAP
+				}
+			}
+			NOT = {
+				capital_scope = { is_core_of = SOV }
+			}
 		}
 	}
 	option = {
@@ -1215,16 +612,8 @@ news_event = {
 	option = {
 		name = OGV_news.1.desc
 		trigger = { 
-			OR = {
-				original_tag = KAZ 
-				original_tag = KYR
-				original_tag = TAJ
-				original_tag = TMS
-				original_tag = UZB
-				original_tag = FAE
-				original_tag = ESI
-				original_tag = WSI
-			}
+			capital_scope = { is_core_of = SOV }
+			is_in_faction = no
 		}
 	}
 }

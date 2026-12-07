@@ -1,0 +1,374 @@
+siberian_nationalist_independence = {
+	set_temp_variable = { siberian_nationalist_country = this }
+	division_template = {
+		name = "Resistance Fighters"
+		priority = 1
+		template_counter = 3
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+		}
+	}
+	every_core_state = {
+		limit = {
+			is_owned_and_controlled_by = SOV
+			NOT = { state = 406 }
+			NOT = { state = 407 }
+			NOT = { state = 657 }
+			NOT = { state = 409 }
+			NOT = { state = 408 }
+		}
+		var:siberian_nationalist_country = { transfer_state = PREV }
+		if = {
+			limit = {
+				NOT = { is_owned_and_controlled_by = RSB }
+			}
+			SOV = {
+				delete_unit = { 
+					state = PREV 
+					disband = no 
+				}
+			}
+			create_unit = { division = "name = \"Resistance Fighters\" division_template = \"Resistance Fighters\" start_experience_factor = 0.05 start_equipment_factor = 0.95" owner = var:siberian_nationalist_country count = 1 }
+		}
+	}
+	random_owned_state = {
+		limit = {
+			is_capital = yes
+		}
+		create_unit = { 
+			division = "name = \"Resistance Fighters\" division_template = \"Resistance Fighters\" start_experience_factor = 0.05 start_equipment_factor = 0.95" owner = var:siberian_nationalist_country count = 2
+		}
+	}
+}
+reichskommissariat_setup = {
+	hidden_effect = {
+		load_focus_tree = reichskommissariat_focus 
+		inherit_technology = GER
+		set_country_flag = reichskommissariat
+		if = {
+			limit = { GER = { has_idea = war_economy } }
+			add_ideas = war_economy
+		}
+		if = {
+			limit = { original_tag = SOV }
+			set_research_slots = 3
+		}
+		else = { set_research_slots = 2 }
+	}
+	GER = {
+		release_autonomy = {
+			target = new_reichskommissariat 
+			autonomy_state = autonomy_reichskommissariat 
+		}
+	}
+	hidden_effect = {
+		every_state = {
+			limit = {
+				is_core_of = new_reichskommissariat
+				OR = {
+					is_fully_controlled_by = GER
+					is_fully_controlled_by = any_country = { is_subject_of = GER }
+				}
+			}
+			var:new_reichskommissariat = { set_state_controller = PREV }
+		}
+	}
+}
+liberate_dennmark = {
+	DEN = {
+		drop_cosmetic_tag = yes
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		remove_ideas = GER_DEN_occupied
+		set_country_flag = DEN_free
+
+		add_popularity = { ideology = democratic popularity = 1 }
+		add_popularity = { ideology = neutrality popularity = -1 }
+		add_popularity = { ideology = fascism popularity = -1 }
+		transfer_state = 101
+		transfer_state = 337
+
+		add_ai_strategy = {
+			type = support
+			id = GER
+			value = -200
+		}
+		add_ai_strategy = {
+			type = befriend
+			id = GER
+			value = -200
+		}
+		add_ai_strategy = {
+			type = support
+			id = ENG
+			value = 200
+		}
+		add_ai_strategy = {
+			type = befriend
+			id = ENG
+			value = 200
+		}
+	}
+	if = {
+		limit = {
+			ENG = { has_war_with = GER }
+		}
+		DEN = { 
+			add_to_war = { 
+				targeted_alliance = ENG 
+				enemy = GER 
+				hostility_reason = asked_to_join 
+			}
+			delete_unit = { state = 37 }
+			delete_unit = { state = 99 }
+		}
+		ENG = { 
+			add_to_faction = DEN
+			set_state_controller = 337
+		}
+		USA = { set_state_controller = 101 }
+	}
+}
+change_state_controller = {
+	if = {
+		limit = {
+			CONTROLLER = {
+				NOT = { tag = ROOT }
+			}
+		}
+		ROOT = {
+			set_state_controller = PREV
+		}
+	}
+}
+ROM_transnistria_transfer = {
+	834 = { add_core_of = ROM }
+	198 = { add_claim_by = ROM }
+	192 = { add_claim_by = ROM }
+	every_state = {
+		limit = {
+			OR = {
+				state = 198
+				state = 834
+				state = 192
+			}
+			OR = {
+				is_owned_by = GER
+				is_owned_by = RKU
+			}
+		}
+		ROM = { transfer_state = PREV }
+	}
+	every_state = {
+		limit = {
+			OR = {
+				state = 198
+				state = 834
+				state = 192
+			}
+			OR = {
+				is_controlled_by = GER
+				is_controlled_by = RKU
+			}
+			NOT = { is_owned_by = GER }
+			NOT = { is_owned_by = RKU }
+		}
+		ROM = { set_state_controller = PREV }
+	}
+}
+germany_takes_over_italy = {
+	every_country = {
+		limit = {
+			is_subject_of = RSI
+			capital_scope = {
+				is_on_continent = europe
+			}
+		}
+		set_country_flag = GER_ita_subject
+	}
+	set_autonomy = { 
+		target = RSI 
+		autonomy_state = autonomy_satellite 
+		end_wars = no 
+	}
+	RSI = {
+		set_cosmetic_tag = ITA_rsi
+		ITA_remove_king_vittorio_emanuele_as_idea = yes
+
+		every_owned_state = {
+			limit = {
+				is_on_continent = europe
+				NOT = { is_core_of = ITA }
+				NOT = { state = 163 }
+			}
+			GER = { transfer_state = PREV }
+		}
+		every_controlled_state= {
+			limit = {
+				is_on_continent = europe
+				NOT = { is_core_of = ITA }
+			}
+			GER = { set_state_controller = PREV }
+		}
+		every_country = {
+			limit = {
+				has_country_flag = GER_ita_subject
+			}
+			GER = { puppet = PREV }
+			clr_country_flag = GER_ita_subject
+		}
+		set_autonomy = {
+		    target = AOI
+		    autonomy_state = autonomy_puppet
+		    end_wars = no
+		    end_civil_wars = no
+		}
+	}
+}
+break_up_the_soviet_union = {
+	set_global_flag = collapse_of_ussr
+	news_event = { days = 1 id = OGV_news.1 }
+			
+	SOV = {
+		SOV_georgy_zhukov = { set_nationality = RSB }
+		RSB = {
+			add_state_core = 653
+			add_state_core = 403
+			add_state_core = 572
+			add_state_core = 571
+			add_state_core = 578
+			add_state_core = 570
+			add_state_core = 569
+			add_state_core = 568
+			add_state_core = 575
+			add_state_core = 567
+			add_state_core = 565
+			add_state_core = 576
+			add_state_core = 566
+			inherit_technology = SOV
+			SOV_georgy_zhukov = {
+				add_country_leader_role = {
+					character = SOV_georgy_zhukov
+					country_leader = {
+						expire = "1965.1.1"
+						ideology = anti_revisionism
+					}
+					promote_leader = yes
+				}
+				promote_leader = yes
+			}
+		}
+		RSB = { siberian_nationalist_independence = yes }
+		KAZ = { siberian_nationalist_independence = yes }
+		KHI = { siberian_nationalist_independence = yes }
+		TAJ = { siberian_nationalist_independence = yes }
+		KYR = { siberian_nationalist_independence = yes }
+		TMS = { siberian_nationalist_independence = yes }
+		KKP = { siberian_nationalist_independence = yes }
+		BUK = { siberian_nationalist_independence = yes }
+		UZB = { siberian_nationalist_independence = yes }
+		ALT = { siberian_nationalist_independence = yes }
+		OVO = { siberian_nationalist_independence = yes }
+		YAM = { siberian_nationalist_independence = yes }
+		TAY = { siberian_nationalist_independence = yes }
+		YAK = { siberian_nationalist_independence = yes }
+		BYA = { siberian_nationalist_independence = yes }
+		FER = { siberian_nationalist_independence = yes }
+		NEN = { siberian_nationalist_independence = yes set_politics = { ruling_party = neutrality elections_allowed = no } }
+		KOM = { siberian_nationalist_independence = yes set_politics = { ruling_party = neutrality elections_allowed = no } add_popularity = { ideology = neutrality popularity = 0.57 } puppet = NEN }
+		transfer_units_fraction= {
+			target = RSB
+			target_organization = 1
+			source_organization = 0.9
+			size = 0.6
+			stockpile_ratio = 0.4
+			army_ratio = 0.4
+			navy_ratio = 0.0
+			air_ratio = 0.7
+		}
+	}
+	RSB = {
+		every_army_leader = {
+			limit = {
+				has_trait = trait_SOV_cowed_by_stalin_army
+			}
+			remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_army
+		}
+		every_navy_leader = {
+			limit = {
+				has_trait = trait_SOV_cowed_by_stalin_navy
+			}
+			remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
+		}
+	}
+	MAN = {
+		add_state_core = 408
+		add_state_core = 409
+		add_state_core = 657
+		if = {
+			limit = {
+				exists = yes
+				has_capitulated = no
+			}
+			408 = { set_state_name = "Haishenwai" }
+			set_province_name = { id = 957 name = "Haishenwai"}
+			transfer_state = 408
+			transfer_state = 409
+			transfer_state = 657
+		}
+	}
+	if = {
+		limit = {
+			MEN = {
+				exists = yes
+				has_capitulated = no
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					is_core_of = MON
+					is_core_of = TAN
+				}
+			}
+			MEN = {
+				add_state_core = PREV
+				transfer_state = PREV
+			}
+		}
+		MEN = { set_capital = { state = 330 } }
+	}
+	else_if = {
+		limit = {
+			MAN = {
+				owns_state = 611
+				owns_state = 612
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					is_core_of = MON
+					is_core_of = TAN
+				}
+			}
+			MAN = {
+				add_state_core = PREV
+				transfer_state = PREV
+			}
+		}
+	}
+	JAP = {
+		puppet = FER
+	}
+	if = {
+		limit = {
+			country_exists = FIN
+			SOV = { owns_state = 146 }
+		}
+		FIN = { transfer_state = 146 }
+	}
+}
