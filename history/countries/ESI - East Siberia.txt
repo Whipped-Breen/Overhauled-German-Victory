@@ -9,18 +9,6 @@ set_technology = {
 
 	add_political_power = 1198
 	
-	#generic focuses
-	complete_national_focus = army_effort
-	complete_national_focus = equipment_effort
-	complete_national_focus = motorization_effort
-	complete_national_focus = aviation_effort
-	complete_national_focus = construction_effort_2
-	complete_national_focus = production_effort_2
-	complete_national_focus = infrastructure_effort
-	complete_national_focus = industrial_effort
-	complete_national_focus = construction_effort
-	complete_national_focus = production_effort
-	
 	set_technology = {
 		infantry_weapons = 1
 
@@ -48,11 +36,11 @@ set_technology = {
 set_politics = {
 	ruling_party = neutrality
 	last_election = "1936.6.6"
-	election_frequency = 48
+	election_frequency = 68
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 5
-	neutrality = 80
+	democratic = 30
+	neutrality = 55
 	communism = 15
 }

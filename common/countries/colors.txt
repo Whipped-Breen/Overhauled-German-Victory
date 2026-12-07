@@ -12,6 +12,14 @@ WSI = {
 	color = rgb { 52 145 222 }
 	color_ui = rgb { 163 17 31 }
 }
+BUR = {
+	color = HSV { 0.1 0.15 0.4 }
+	color_ui = rgb { 138 155 116 }
+}
+MAF = {
+	color = rgb { 120 120 120 }
+	color_ui = rgb { 122 145 93 }
+}
 GER = {
 	color = HSV { 0.1 0.15 0.4 }
 	color_ui = rgb { 138 155 116 }

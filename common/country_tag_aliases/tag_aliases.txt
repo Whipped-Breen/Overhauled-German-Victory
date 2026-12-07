@@ -70,44 +70,79 @@ VIC = {
 	has_focus_tree = vichy_french_focus
 }
 
-EMP = {
+BUZ = {
+	original_tag = BUL
+	has_country_flag = BUL_zveno_bulgaria_flag
+}
+
+BUF = {
+	original_tag = BUL
+	has_country_flag = BUL_fatherland_front_flag
+}
+
+BMP = {
 	original_tag = ENG
 	has_country_flag = british_reich
 }
 
 RKN = {
 	original_tag = NOR
-	is_puppet_of = GER
+	has_focus_tree = reichskommissariat_focus 
+}
+
+RKS = {
+	original_tag = SWE
+	has_focus_tree = reichskommissariat_focus 
+}
+
+RKD = {
+	original_tag = DEN
+	has_focus_tree = reichskommissariat_focus 
 }
 
 RKH = {
 	original_tag = HOL
-	is_puppet_of = GER
+	has_focus_tree = reichskommissariat_focus 
 }
 
 RKB = {
 	original_tag = BEL
-	is_puppet_of = GER
+	has_focus_tree = reichskommissariat_focus 
 }
 
 RKO = {
 	original_tag = BLR
-	is_puppet_of = GER
+	has_focus_tree = reichskommissariat_focus 
 }
 
 RKU = {
 	original_tag = UKR
-	is_puppet_of = GER
+	has_focus_tree = reichskommissariat_focus 
 }
 
 RKM = {
 	original_tag = SOV
-	is_puppet_of = GER
+	has_focus_tree = reichskommissariat_focus 
 }
 
 RKK = {
 	original_tag = GEO
-	is_puppet_of = GER
+	has_focus_tree = reichskommissariat_focus 
+}
+
+RKT = {
+	original_tag = KAZ
+	has_focus_tree = reichskommissariat_focus 
+}
+
+RKV = {
+	original_tag = MEK
+	has_focus_tree = reichskommissariat_focus 
+}
+
+RKI = {
+	original_tag = AUS
+	has_focus_tree = reichskommissariat_focus 
 }
 
 # operative operation target

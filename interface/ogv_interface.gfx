@@ -1,0 +1,27 @@
+spriteTypes = {
+	
+	spriteType = {
+		name = "GFX_news_event_ogv_soviet_collapse"
+		texturefile = "gfx/event_pictures/news_event_ogv_soviet_collapse.dds"
+	}
+
+	spriteType = {
+		name = "GFX_GER_persia_puppet"
+		texturefile = "gfx/interface/goals/GER_persia_puppet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_BUR_goal"
+		texturefile = "gfx/interface/goals/BUR_goal.dds"
+	}
+
+	spriteType = {
+		name = "GFX_ger_foreign_state"
+		texturefile = "gfx/interface/decisions/decision_ger_claim_yugo_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_ger_lebensraum_state"
+		texturefile = "gfx/interface/decisions/decision_category_eng_move_to_secure_the_dominions.dds"
+	}	
+}

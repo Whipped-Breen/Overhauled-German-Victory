@@ -447,10 +447,10 @@ GER_reichskommissariats = {
 		icon = ger_reichskommissariats
 
 		available = {
-			controls_state = 110
-			controls_state = 142
-			controls_state = 143
-			controls_state = 144
+			110 = { is_fully_controlled_by = GER }
+			142 = { is_fully_controlled_by = GER }
+			143 = { is_fully_controlled_by = GER }
+			144 = { is_fully_controlled_by = GER }
 		}
 
 		cost = 0
@@ -464,31 +464,48 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = NOR }
 			create_dynamic_country = {
-				original_tag = NOR
-				set_temp_variable = { new_country_NOR = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {				
 					set_cosmetic_tag = NOR_reichskommissariat
 					create_country_leader = {
 						name = "Josef Terboven"
 						desc = "POLITICS_JOSEF_TERBOVEN_DESC"
-						picture = "gfx/leaders/Europe/Portrait_Europe_Generic_5.dds"
+						picture = "gfx/leaders/Portrait_Germany_Josef_Terboven.dds"
 						expire = "1965.1.1"
 						ideology = nazism
 						traits = {
 						}
 					}
-					set_capital = 110
-					add_political_power = 100
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 110
+					GER = {
+						release = var:new_reichskommissariat
+						puppet = var:new_reichskommissariat
+						set_autonomy = { target = var:new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
 				}
-				transfer_state = 110
-				transfer_state = 142
-				transfer_state = 143
-				transfer_state = 144
-				GER = {
-					set_autonomy = { target = new_country_NOR autonomy_state = autonomy_integrated_puppet }
-				}
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
 			}
 		}
 	}
@@ -497,13 +514,12 @@ GER_reichskommissariats = {
 		icon = ger_reichskommissariats
 
 		available = {
-			controls_state = 138
-			controls_state = 139
-			controls_state = 140
-			controls_state = 141
-			controls_state = 124
-			controls_state = 38
-			controls_state = 666
+			138 = { is_fully_controlled_by = GER }
+			139 = { is_fully_controlled_by = GER }
+			140 = { is_fully_controlled_by = GER }
+			141 = { is_fully_controlled_by = GER }
+			38 = { is_fully_controlled_by = GER }
+			666 = { is_fully_controlled_by = GER }
 		}
 
 		cost = 0
@@ -517,46 +533,125 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = SWE }
 			create_dynamic_country = {
-				original_tag = SWE
-				set_temp_variable = { new_country_SWE = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {				
 					set_cosmetic_tag = SWE_reichskommissariat
 					create_country_leader = {
 						name = "Wilhelm Rediess"
 						desc = "POLITICS_WILHELM_REDIESS_DESC"
-						picture = "gfx/leaders/GER/Portrait_Germany_Generic_land_5.dds"
+						picture = "gfx/leaders/Portrait_Germany_Wilhelm_Rediess.dds"
 						expire = "1965.1.1"
 						ideology = nazism
 						traits = {
 						}
 					}
-					set_capital = 141
-					add_political_power = 100
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 141
+					GER = {
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
 				}
-				transfer_state = 138
-				transfer_state = 139
-				transfer_state = 140
-				transfer_state = 141
-				transfer_state = 124
-				transfer_state = 38
-				transfer_state = 666
-				GER = {
-					set_autonomy = { target = new_country_SWE autonomy_state = autonomy_integrated_puppet }
-				}
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
 			}
 		}
 	}
+	GER_reichskommissariat_danemark = {
 
+		icon = ger_reichskommissariats
+
+		available = {
+			37 = { is_fully_controlled_by = GER }
+			99 = { is_fully_controlled_by = GER }
+			has_global_flag = DEN_occupied_by_GER
+		}
+
+		cost = 0
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			has_government = fascism
+		}
+
+		complete_effect = {
+			set_temp_variable = { country_to_conquer = DEN }
+			create_dynamic_country = {
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
+				
+				hidden_effect = {	
+					set_cosmetic_tag = DEN_reichskommissariat
+					create_country_leader = {
+						name = "Werner Best"
+						desc = "POLITICS_WERNER_BEST_DESC"
+						picture = "gfx/leaders/Portrait_Germany_Werner_Best.dds"
+						expire = "1965.1.1"
+						ideology = nazism
+						traits = {
+						}
+					}
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 37
+					GER = {
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
+				}
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
+			}
+		}
+	}	
 	GER_reichskommissariat_niederlande = {
 
 		icon = ger_reichskommissariats
 
 		available = {
-			controls_state = 7
-			controls_state = 35
-			controls_state = 36
+			7 = { is_fully_controlled_by = GER }
+			35 = { is_fully_controlled_by = GER }
+			36 = { is_fully_controlled_by = GER }
 		}
 
 		cost = 0
@@ -571,30 +666,44 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = HOL }
 			create_dynamic_country = {
-				original_tag = HOL
-				set_temp_variable = { new_country_HOL = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {		
 					set_cosmetic_tag = HOL_reichskommissariat
 					create_country_leader = {
 						name = "Arthur Seyss-Inquart"
 						desc = "POLITICS_ARTHUR_SEYSS_INQUART_DESC"
-						picture = "gfx/leaders/Europe/Portrait_Europe_Generic_5.dds"
+						picture = "gfx/leaders/Portrait_Germany_Arthur_Seyss-Inquart.dds"
 						expire = "1965.1.1"
 						ideology = nazism
 						traits = {
 						}
 					}
-					set_capital = 7
-					add_political_power = 100
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 7
+					GER = {
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+					}
 				}
-				transfer_state = 7
-				transfer_state = 35
-				transfer_state = 36
-				GER = {
-					set_autonomy = { target = new_country_HOL autonomy_state = autonomy_integrated_puppet }
-				}
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
 			}
 		}
 	}
@@ -604,9 +713,9 @@ GER_reichskommissariats = {
 		icon = ger_reichskommissariats
 
 		available = {
-			controls_state = 6
-			controls_state = 29
-			controls_state = 34
+			6 = { is_fully_controlled_by = GER }
+			29 = { is_fully_controlled_by = GER }
+			34 = { is_fully_controlled_by = GER }
 		}
 
 		cost = 0
@@ -621,31 +730,51 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = BEL }
 			create_dynamic_country = {
-				original_tag = BEL
-				set_temp_variable = { new_country_BEL = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {
 					set_cosmetic_tag = BEL_reichskommissariat
 					create_country_leader = {
 						name = "Josef Grohe"
 						desc = "POLITICS_JOSEF_GROHE_DESC"
-						picture = "gfx/leaders/GER/Portrait_Germany_Generic_3.dds"
+						picture = "gfx/leaders/Portrait_Germany_Josef_Grohe.dds"
 						expire = "1965.1.1"
 						ideology = nazism
 						traits = {
 						}
 					}
-					set_capital = 6
-					add_state_core = 34
-					add_political_power = 100
+					add_state_core = 29
+					
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 6
+					transfer_state = 29
+					GER = {
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
 				}
-				transfer_state = 6
-				transfer_state = 29
-				transfer_state = 34
-				GER = {
-					set_autonomy = { target = new_country_BEL autonomy_state = autonomy_integrated_puppet }
-				}
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
 			}
 		}
 	}
@@ -654,19 +783,18 @@ GER_reichskommissariats = {
 		icon = ger_reichskommissariats
 
 		available = {
-			controls_state = 206
-			controls_state = 204
-			controls_state = 194
-			controls_state = 11
-			controls_state = 189
-			controls_state = 12
-			controls_state = 190
-			controls_state = 13
-			controls_state = 191
-			controls_state = 784
-			controls_state = 96
-			controls_state = 95
-			controls_state = 94
+			13 = { is_fully_controlled_by = GER }
+			191 = { is_fully_controlled_by = GER }
+			190 = { is_fully_controlled_by = GER }
+			12 = { is_fully_controlled_by = GER }
+			189 = { is_fully_controlled_by = GER }
+			11 = { is_fully_controlled_by = GER }
+			784 = { is_fully_controlled_by = GER }
+			96 = { is_fully_controlled_by = GER }
+			95 = { is_fully_controlled_by = GER }
+			206 = { is_fully_controlled_by = GER }
+			204 = { is_fully_controlled_by = GER }
+			94 = { is_fully_controlled_by = GER }
 		}
 		
 		visible = {
@@ -681,22 +809,22 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = BLR }
 			create_dynamic_country = {
-				original_tag = BLR
-				set_temp_variable = { new_country_BLR = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {
 					set_cosmetic_tag = BLR_reichskommissariat
 					create_country_leader = {
 						name = "Hinrich Lohse"
 						desc = "POLITICS_HINRICH_LOHSE_DESC"
-						picture = "gfx/leaders/GER/Portrait_Germany_Generic_3.dds"
+						picture = "gfx/leaders/Portrait_Germany_Hinrich_Lohse.dds"
 						expire = "1965.1.1"
 						ideology = nazism
 						traits = {
 						}
 					}
-					set_capital = 206
 					add_state_core = 11
 					add_state_core = 97
 					add_state_core = 189
@@ -705,28 +833,46 @@ GER_reichskommissariats = {
 					add_state_core = 13
 					add_state_core = 191
 					add_state_core = 784
+					add_state_core = 210
+					add_state_core = 209
 					remove_state_core = 97
+					remove_state_core = 194
+
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 12
+					GER = {
+						every_state = {
+							limit = {
+								owner = { OR = { tag = ROOT tag = RKM } }
+								is_core_of = new_reichskommissariat
+							}
+							GER = {
+								transfer_state = PREV
+							}
+						}
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
 				}
-			}
-			release_autonomy = {
-				target = new_country_BLR
-				autonomy_state = autonomy_integrated_puppet
-				release_non_owned_controlled = yes
-			}
-			var:new_country_BLR = {
-				transfer_state = 206
-				transfer_state = 204
-				transfer_state = 194
-				transfer_state = 11
-				transfer_state = 189
-				transfer_state = 12
-				transfer_state = 190
-				transfer_state = 13
-				transfer_state = 191
-				transfer_state = 784
-				transfer_state = 96
-				transfer_state = 95
-				transfer_state = 94
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
 			}
 		}
 	}
@@ -736,20 +882,14 @@ GER_reichskommissariats = {
 		icon = ger_reichskommissariats
 
 		available = {
-			has_completed_focus = GER_form_the_reichskommissariats
-			has_government = fascism
-			controls_state = 201
-			controls_state = 199
-			controls_state = 198
-			controls_state = 202
-			controls_state = 203
-			controls_state = 192
-			controls_state = 197
-			controls_state = 196
-			controls_state = 93
-			controls_state = 259
-			controls_state = 226
-			controls_state = 200
+			93 = { is_fully_controlled_by = GER }
+			201 = { is_fully_controlled_by = GER }
+			199 = { is_fully_controlled_by = GER }
+			202 = { is_fully_controlled_by = GER }
+			198 = { is_fully_controlled_by = GER }
+			203 = { is_fully_controlled_by = GER }
+			192 = { is_fully_controlled_by = GER }
+			197 = { is_fully_controlled_by = GER }
 		}
 
 		cost = 0
@@ -764,23 +904,22 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = UKR }
 			create_dynamic_country = {
-				original_tag = UKR
-				set_temp_variable = { new_country_UKR = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {
 					set_cosmetic_tag = UKR_reichskommissariat
 					create_country_leader = {
 						name = "Erich Koch"
 						desc = "POLITICS_HINRICH_LOHSE_DESC"
-						picture = "gfx/leaders/Europe/portrait_europe_generic_6.dds"
+						picture = "gfx/leaders/Portrait_Germany_Erich_Koch.dds"
 						expire = "1965.1.1"
 						ideology = nazism
 						traits = {
 						}
 					}
-					set_capital = 202
-					add_political_power = 100
 					add_state_core = 137
 					add_state_core = 245
 					add_state_core = 240
@@ -788,25 +927,84 @@ GER_reichskommissariats = {
 					add_state_core = 265
 					add_state_core = 217
 					add_state_core = 220
+					add_state_core = 194
+					add_state_core = 218
 					remove_state_core = 91
 					remove_state_core = 89
+
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					set_capital = 202
+					transfer_state = 93
+					GER = {
+						every_state = {
+							limit = {
+								owner = { OR = { tag = ROOT tag = RKM } }
+								is_core_of = new_reichskommissariat
+							}
+							GER = {
+								transfer_state = PREV
+							}
+						}
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
 				}
-			}
-			release_autonomy = {
-				target = new_country_UKR
-				autonomy_state = autonomy_integrated_puppet
-				release_non_owned_controlled = yes
-			}
-			var:new_country_UKR = {
-				transfer_state = 201
-				transfer_state = 199
-				transfer_state = 198
-				transfer_state = 202
-				transfer_state = 203
-				transfer_state = 192
-				transfer_state = 197
-				transfer_state = 196
-				transfer_state = 93
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
+				if = {
+					limit = {
+						ROM = {
+							is_in_faction_with = GER
+							has_war_with = SOV
+						}
+						192 = { NOT = { is_owned_by = RKU } }
+						198 = { NOT = { is_owned_by = RKU } }
+					}
+					ROM = {
+						add_state_claim = 192
+						add_state_claim = 198
+						set_state_controller = 192
+						set_state_controller = 198
+					}
+					RKU = {
+						remove_state_core = 192
+						remove_state_core = 198
+					}
+				}
+				else_if = {
+					limit = {
+						ROM = {
+							is_in_faction_with = GER
+						}
+						192 = { is_owned_by = RKU }
+						198 = { is_owned_by = RKU }
+					}
+					ROM = {
+						transfer_state = 192
+						transfer_state = 198
+					}
+					RKU = {
+						remove_state_core = 192
+						remove_state_core = 198
+					}
+				}
 			}
 		}
 	}
@@ -815,35 +1013,19 @@ GER_reichskommissariats = {
 		icon = ger_reichskommissariats
 
 		available = {
-			controls_state = 257
-			controls_state = 258
-			controls_state = 254
-			controls_state = 253
-			controls_state = 248
-			controls_state = 264
-			controls_state = 247
-			controls_state = 219
-			controls_state = 222
-			controls_state = 223
-			controls_state = 205
-			controls_state = 224
-			controls_state = 243
-			controls_state = 242
-			controls_state = 244
-			controls_state = 195
-			controls_state = 246
-			controls_state = 210
-			controls_state = 263
-			controls_state = 209
-			controls_state = 208
-			any_country = {
-				original_tag = BLR
-				is_subject_of = GER
-			}
-			any_country = {
-				original_tag = UKR
-				is_subject_of = GER
-			}
+			195 = { is_fully_controlled_by = GER }
+			244 = { is_fully_controlled_by = GER }
+			263 = { is_fully_controlled_by = GER }
+			246 = { is_fully_controlled_by = GER }
+			219 = { is_fully_controlled_by = GER }
+			222 = { is_fully_controlled_by = GER }
+			223 = { is_fully_controlled_by = GER }
+			258 = { is_fully_controlled_by = GER }
+			224 = { is_fully_controlled_by = GER }
+			205 = { is_fully_controlled_by = GER }
+			242 = { is_fully_controlled_by = GER }
+			243 = { is_fully_controlled_by = GER }
+			208 = { is_fully_controlled_by = GER }
 		}
 		
 		visible = {
@@ -858,77 +1040,22 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = SOV }
 			create_dynamic_country = {
-				original_tag = SOV
-				set_temp_variable = { new_country_SOV = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {
 					set_cosmetic_tag = SOV_reichskommissariat
 					create_country_leader = {
 						name = "Siegfried Kasche"
 						desc = "POLITICS_SIEGFRIED_KASCHE_DESC"
-						picture = "gfx/leaders/GER/Portrait_Germany_Generic_land_4.dds"
+						picture = "gfx/leaders/Portrait_Siegfried_Kasche.dds"
 						expire = "1965.1.1"
 						ideology = nazism
 						traits = {
 						}
 					}
-					load_focus_tree = reichskommissariat_focus
-					set_capital = 219
-					add_political_power = 100
-					remove_state_core = 137
-					remove_state_core = 245
-					remove_state_core = 240
-					remove_state_core = 260
-					remove_state_core = 265
-					remove_state_core = 217
-					remove_state_core = 220
-					remove_state_core = 644
-					remove_state_core = 574
-					remove_state_core = 561
-					remove_state_core = 574
-					remove_state_core = 563
-					remove_state_core = 564
-					remove_state_core = 566
-					remove_state_core = 408
-					remove_state_core = 409
-					remove_state_core = 560
-					remove_state_core = 562
-					remove_state_core = 637
-					remove_state_core = 516
-					remove_state_core = 577
-					remove_state_core = 576
-					remove_state_core = 575
-					remove_state_core = 567
-					remove_state_core = 329
-					remove_state_core = 568
-					remove_state_core = 569
-					remove_state_core = 578
-					remove_state_core = 570
-					remove_state_core = 40
-					remove_state_core = 654
-					remove_state_core = 565
-					remove_state_core = 579
-					remove_state_core = 580
-					remove_state_core = 653
-					remove_state_core = 403
-					remove_state_core = 572
-					remove_state_core = 583
-					remove_state_core = 590
-					remove_state_core = 571
-					remove_state_core = 234
-					remove_state_core = 233
-					remove_state_core = 238
-					remove_state_core = 237
-					remove_state_core = 235
-					remove_state_core = 232
-					remove_state_core = 231
-					remove_state_core = 230
-					remove_state_core = 229
-					remove_state_core = 236
-					remove_state_core = 218
-					remove_state_core = 406
-					
 					every_state = {
 						limit = {
 							OR = {
@@ -939,37 +1066,89 @@ GER_reichskommissariats = {
 								is_core_of = TAJ
 								is_core_of = TMS
 								is_core_of = UZB
+								state = 137
+								#Kaukasus
+								state = 234
+								state = 233
+								state = 238
+								state = 237
+								state = 235
+								state = 232
+								state = 231
+								state = 230
+								state = 229
+								state = 236
+								state = 231
+								#Far East
+								state = 644
+								state = 574
+								state = 561
+								state = 574
+								state = 563
+								state = 564
+								state = 566
+								state = 408
+								state = 409
+								state = 560
+								state = 562
+								state = 637
+								state = 657
+								#East Siberia
+								state = 516
+								state = 577
+								state = 576
+								state = 575
+								state = 567
+								state = 568
+								state = 569
+								state = 578
+								state = 570
+								state = 40
+								state = 654
+								state = 565
+								state = 588
+								state = 655
+								#West Siberia
+								state = 579
+								state = 580
+								state = 653
+								state = 403
+								state = 572
+								state = 583
+								state = 590
+								state = 571
 							}
-							NOT = { state = 407 }
-							is_core_of = new_country_SOV
+							is_core_of = new_reichskommissariat
 						}
-						remove_core_of = new_country_SOV
+						remove_core_of = new_reichskommissariat
+					}
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 3
+
+					set_capital = 219
+					transfer_state = 243
+					GER = {
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
 					}
 				}
-				transfer_state = 257
-				transfer_state = 258
-				transfer_state = 254
-				transfer_state = 253
-				transfer_state = 248
-				transfer_state = 264
-				transfer_state = 247
-				transfer_state = 219
-				transfer_state = 222
-				transfer_state = 223
-				transfer_state = 205
-				transfer_state = 224
-				transfer_state = 243
-				transfer_state = 242
-				transfer_state = 244
-				transfer_state = 195
-				transfer_state = 246
-				transfer_state = 210
-				transfer_state = 263
-				transfer_state = 209
-				transfer_state = 208
-				GER = {
-					set_autonomy = { target = new_country_SOV autonomy_state = autonomy_integrated_puppet }
-				}
+				custom_effect_tooltip = GER_new_reichskommissariat_tt
 			}
 		}
 	}
@@ -979,23 +1158,11 @@ GER_reichskommissariats = {
 
 		available = {
 			has_completed_focus = GER_form_the_reichskommissariats
-			has_government = fascism
-			controls_state = 234
-			controls_state = 233
-			controls_state = 238
-			controls_state = 237
-			controls_state = 235
-			controls_state = 232
-			controls_state = 231
-			controls_state = 230
-			controls_state = 229
-			controls_state = 236
-			controls_state = 218
-			controls_state = 406
-			any_country = {
-				original_tag = SOV
-				is_subject_of = GER
-			}
+			238 = { is_fully_controlled_by = GER }
+			234 = { is_fully_controlled_by = GER }
+			235 = { is_fully_controlled_by = GER }
+			233 = { is_fully_controlled_by = GER }
+			231 = { is_fully_controlled_by = GER }
 		}
 
 		cost = 0
@@ -1010,9 +1177,10 @@ GER_reichskommissariats = {
 		}
 
 		complete_effect = {
+			set_temp_variable = { country_to_conquer = GEO }
 			create_dynamic_country = {
-				original_tag = GEO
-				set_temp_variable = { new_country_GEO = this }
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
 				
 				hidden_effect = {
 					set_cosmetic_tag = GEO_reichskommissariat
@@ -1025,7 +1193,6 @@ GER_reichskommissariats = {
 						traits = {
 						}
 					}
-					set_capital = 231
 					add_state_core = 234
 					add_state_core = 233
 					add_state_core = 238
@@ -1036,44 +1203,305 @@ GER_reichskommissariats = {
 					add_state_core = 230
 					add_state_core = 229
 					add_state_core = 236
-					add_state_core = 218
-					add_state_core = 406
+					
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 231
+					GER = {
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
 				}
-			}
-			release_autonomy = {
-				target = new_country_GEO
-				autonomy_state = autonomy_reichskommissariat
-				release_non_owned_controlled = yes
-			}
-			var:new_country_GEO = {
-				transfer_state = 234
-				transfer_state = 233
-				transfer_state = 238
-				transfer_state = 237
-				transfer_state = 235
-				transfer_state = 232
-				transfer_state = 231
-				transfer_state = 230
-				transfer_state = 229
-				transfer_state = 236
-				transfer_state = 218
-				transfer_state = 406
+				custom_effect_tooltip = GER_new_reichskommissariat_GEO_tt
 			}
 		}
 	}
-	GER_reichskommissariat_burgund = {
+	GER_reichskommissariat_turkestan = {
 
 		icon = ger_reichskommissariats
 
 		available = {
-			controls_state = 17
-			controls_state = 785
-			controls_state = 18
-			controls_state = 27
-			has_idea = triumphant_will
+			has_completed_focus = GER_form_the_reichskommissariats
+			407 = { is_fully_controlled_by = GER }
+			406 = { is_fully_controlled_by = GER }
+			582 = { is_owned_or_subject_trigger = yes }
+			651 = { is_owned_or_subject_trigger = yes }
+			249 = { is_owned_or_subject_trigger = yes }
 		}
 
 		cost = 0
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			has_government = fascism
+			NOT = {
+				KAZ = {
+					controls_state = 407
+					controls_state = 406
+				}
+			}
+		}
+
+		complete_effect = {
+			set_temp_variable = { country_to_conquer = KAZ }
+			create_dynamic_country = {
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
+				
+				hidden_effect = {
+					set_cosmetic_tag = KAZ_reichskommissariat
+					create_country_leader = {
+						name = "Fedor von Bock"
+						desc = "POLITICS_FEDOR_VON_BOCK_DESC"
+						picture = "gfx/leaders/GER/Portrait_Germany_Fedor_von_Bock.dds"
+						expire = "1965.1.1"
+						ideology = nazism
+						traits = {
+						}
+					}
+					add_state_core = 651
+					add_state_core = 249
+					add_state_core = 582
+					add_state_core = 652
+					
+					load_focus_tree = reichskommissariat_focus 
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 249
+					GER = {
+						every_state = {
+							limit = {
+								owner = { OR = { tag = ROOT tag = RKM } }
+								is_core_of = new_reichskommissariat
+							}
+							GER = {
+								transfer_state = PREV
+							}
+						}
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
+				}
+				custom_effect_tooltip = GER_new_reichskommissariat_KAZ_tt
+			}
+		}
+	}
+	GER_reichskommissariat_don_wolga = {
+
+		icon = ger_reichskommissariats
+
+		fire_only_once = yes
+
+		available = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			218 = { is_owned_or_subject_trigger = yes }
+			401 = { is_owned_or_subject_trigger = yes }
+			245 = { is_owned_or_subject_trigger = yes }
+			217 = { is_owned_or_subject_trigger = yes }
+			265 = { is_owned_or_subject_trigger = yes }
+			239 = { is_owned_or_subject_trigger = yes }
+			218 = { is_capital = no }
+		}
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		visible = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			has_government = fascism
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				transfer_state = 218
+				transfer_state = 401
+				transfer_state = 245
+				transfer_state = 217
+				transfer_state = 265
+				transfer_state = 239
+			}
+			set_temp_variable = { country_to_conquer = MEK }
+			create_dynamic_country = {
+				original_tag = country_to_conquer
+				set_temp_variable = { new_reichskommissariat = this }
+				
+				hidden_effect = {
+					set_cosmetic_tag = MEK_reichskommissariat
+					create_country_leader = {
+						name = "Dietrich Klagges"
+						desc = "POLITICS_DIETRICH_KLAGGES_DESC"
+						picture = "gfx/leaders/Portrait_Germany_Dietrich_Klagges.dds"
+						expire = "1965.1.1"
+						ideology = nazism
+						traits = {
+						}
+					}
+					load_focus_tree = reichskommissariat_focus 
+					add_state_core = 218
+					add_state_core = 401
+					add_state_core = 245
+					add_state_core = 217
+					add_state_core = 265
+					add_state_core = 239
+
+					add_ideas = war_economy
+					inherit_technology = GER
+					set_research_slots = 2
+
+					transfer_state = 218
+					GER = {
+						every_state = {
+							limit = {
+								owner = { OR = { tag = ROOT is_subject_of = GER } }
+								is_core_of = new_reichskommissariat
+							}
+							GER = {
+								transfer_state = PREV
+							}
+						}
+						release = new_reichskommissariat
+						puppet = new_reichskommissariat
+						set_autonomy = { target = new_reichskommissariat autonomy_state = autonomy_reichskommissariat }
+					}
+					every_state = {
+						limit = {
+							is_fully_controlled_by = GER
+							is_core_of = event_target:new_reichskommissariat
+						}
+						var:new_reichskommissariat = {
+							set_state_controller = PREV
+						}
+						if = {
+							limit = { is_owned_by = GER }
+							transfer_state = PREV
+						}
+					}
+				}
+				custom_effect_tooltip = GER_new_reichskommissariat_MEK_tt
+			}
+		}
+	}
+	GER_reichskommissariat_skandinavien = {
+
+		icon = ger_reichskommissariats
+
+		available = {
+			any_country = { original_tag = NOR is_subject_of = ROOT }
+			any_country = { original_tag = SWE is_subject_of = ROOT }
+			any_country = { original_tag = DEN is_subject_of = ROOT }
+		}
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			has_government = fascism
+			OR = {
+				any_country = { original_tag = NOR is_subject_of = ROOT }
+				any_country = { original_tag = SWE is_subject_of = ROOT }
+				any_country = { original_tag = DEN is_subject_of = ROOT }
+			}
+		}
+
+		complete_effect = {
+			random_other_country = {
+				limit = {
+					original_tag = NOR is_subject_of = ROOT
+				}
+				save_event_target_as = Reichskommissariat_Norwegen
+				set_cosmetic_tag = SCA_reichskommissariat
+				set_capital = 140
+			}
+			random_other_country = {
+				limit = {
+					original_tag = DEN is_subject_of = ROOT
+				}
+				every_state = {
+					limit = {
+						is_core_of = PREV
+					}
+					add_core_of = event_target:Reichskommissariat_Norwegen
+				}
+				event_target:Reichskommissariat_Norwegen = {
+					annex_country = { target = PREV  transfer_troops = yes }
+				}
+			}
+			random_other_country = {
+				limit = {
+					original_tag = SWE is_subject_of = ROOT
+				}
+				every_state = {
+					limit = {
+						is_core_of = PREV
+					}
+					add_core_of = event_target:Reichskommissariat_Norwegen
+				}
+				event_target:Reichskommissariat_Norwegen = {
+					annex_country = { target = PREV  transfer_troops = yes }
+				}
+			}
+		}
+	}
+	GER_government_of_national_salvation = {
+
+		icon = ger_reichskommissariats
+
+		fire_only_once = yes
+
+		available = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			has_global_flag = axis_occupation_yugoslavia
+			764 = { is_fully_controlled_by = GER }
+			107 = { is_fully_controlled_by = GER }
+			108 = { is_fully_controlled_by = GER }
+		}
+
+		cost = 0
+
 		ai_will_do = {
 			factor = 1
 		}
@@ -1082,16 +1510,133 @@ GER_reichskommissariats = {
 			has_completed_focus = GER_form_the_reichskommissariats
 			has_government = fascism
 		}
+
+		complete_effect = {		
+			hidden_effect = {
+				SER = {
+					add_ideas = war_economy
+					inherit_technology = YUG
+					set_cosmetic_tag = SER_reichskommissariat
+					remove_ideas = anti_german_military
+					set_politics = { ruling_party = ROOT elections_allowed = no }
+					create_country_leader = {
+						name = "Milan Nedić"
+						desc = "POLITICS_MILAN_NEDIC_DESC"
+						picture = "gfx/leaders/Portrait_Serbia_Milan_Nedic.dds"
+						expire = "1965.1.1"
+						ideology = fascism_ideology
+						traits = {
+						}
+					}
+				}
+			}
+			release_autonomy = {
+				target = SER
+				autonomy_state = autonomy_reichskommissariat
+				release_non_owned_controlled = yes
+			}
+		}
+	}
+	GER_reichsprotectorate_brittany = {
+
+		icon = ger_reichskommissariats
+
+		available = {
+			14 = {
+				CONTROLLER = {
+					OR = {
+						tag = GER
+						AND = {
+							original_tag = FRA
+							is_in_faction_with = GER
+						}
+					}
+				}
+			}
+			date > 1942.6.1
+		}
+
+		cost = 25
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		visible = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			has_government = fascism
+			NOT = { country_exists = BRI }
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				BRI = {
+					inherit_technology = FRA
+					set_politics = { ruling_party = ROOT elections_allowed = no }
+					add_political_power = 450
+					add_ideas = war_economy
+				}
+			}
+			every_other_country = {
+				limit = {
+					original_tag = FRA
+					has_government = fascism
+					OR = {
+						is_subject_of = GER
+						has_focus_tree = vichy_french_focus
+					}
+				}
+				transfer_state = 14
+				release = BRI
+			}
+			puppet = BRI
+		}
+	}
+	GER_satellite_burgund = {
+
+		icon = ger_reichskommissariats
+
+		available = {
+			27 = { CONTROLLER = { OR = { tag = GER is_subject_of = GER has_focus_tree = vichy_french_focus } } }
+			17 = { CONTROLLER = { OR = { tag = GER is_subject_of = GER has_focus_tree = vichy_french_focus } } }
+			785 = { CONTROLLER = { OR = { tag = GER is_subject_of = GER has_focus_tree = vichy_french_focus } } }
+			18 = { CONTROLLER = { OR = { tag = GER is_subject_of = GER has_focus_tree = vichy_french_focus } } }
+			3 = { CONTROLLER = { tag = GER } }
+
+			has_idea = triumphant_will
+		}
+
+		cost = 150
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_completed_focus = GER_form_the_reichskommissariats
+			has_government = fascism
+			NOT = {
+				country_exists = BUR
+			}
+		}
 		
-		days_remove = 240
+		days_remove = 1
 
 		remove_effect = {
-			create_dynamic_country = {
-				original_tag = GER
-				set_temp_variable = { new_country_BUR = this }
-				
-				hidden_effect = {				
-					set_cosmetic_tag = BUR_reichskommissariat
+			BUR = {
+				hidden_effect = {
+					add_state_core = 17
+					add_state_core = 785
+					add_state_core = 18				
+					add_state_core = 27
+					add_state_core = 3
+					# Extras
+					add_state_core = 20
+					add_state_core = 16
+					add_state_core = 735
+
+					set_politics = { ruling_party = fascism elections_allowed = no }
+
 					create_country_leader = {
 						name = "Heinrich Himmler"
 						desc = "POLITICS_HEINRICH_HIMMLER_DESC"
@@ -1101,19 +1646,29 @@ GER_reichskommissariats = {
 						traits = {
 						}
 					}
-					set_capital = 27
-					add_political_power = 100
-					add_state_core = 17
-					add_state_core = 785
-					add_state_core = 18
-					add_state_core = 27
+					add_political_power = 450
+					load_focus_tree = reichskommissariat_focus 
 				}
+				inherit_technology = GER
+
+				transfer_state = 27
 				transfer_state = 17
 				transfer_state = 785
 				transfer_state = 18
-				transfer_state = 27
+				transfer_state = 3
+
+				set_capital = 27
+
 				GER = {
-					set_autonomy = { target = new_country_BUR autonomy_state = autonomy_satellite }
+					set_autonomy = { target = BUR autonomy_state = autonomy_satellite }
+					if = {
+						limit = {
+							FRA = {
+								is_in_faction_with = ROOT
+							}
+						}
+						set_autonomy = { target = FRA autonomy_state = autonomy_satellite }
+					}
 				}
 			}
 		}
@@ -1122,42 +1677,127 @@ GER_reichskommissariats = {
 
 political_actions = {
 	
-	integrate_switzerland = {
+	GER_transfer_aland = {
 	
-		icon = ger_reichskommissariats
-		
+		icon = infiltrate_state
+	
 		allowed = {
 			original_tag = GER
 		}
-		
-		visible = {
-			has_completed_focus = GER_operation_tannenbaum
-		}
-		
+
 		available = {
-			151 = {
-				is_fully_controlled_by = GER
+			any_country = {
+				is_subject_of = GER
+				owns_state = 141
 			}
-			3 = {
-				is_fully_controlled_by = GER
-			}
+			145 = { is_owned_and_controlled_by = FIN }
+			NOT = { has_war_with = FIN }
 		}
-		
+
+		cost = 25
+
+		fire_only_once = yes
+
 		ai_will_do = {
 			factor = 1
 		}
-		
-		fire_only_once = yes
-		days_remove = 180
-		cost = 50
-		
-		modifier = {
-			political_power_gain = -0.1
+
+		visible = {
+			any_country = {
+				is_subject_of = GER
+				owns_state = 141
+			}
 		}
-		
-		remove_effect = {
-			add_state_core = 151
-			add_state_core = 3
+
+		complete_effect = {
+			FIN = { country_event = { id = germany_plus.5 days = 1 } }
+		}
+	}
+
+	GER_persia_puppet = {
+	
+		icon = generic_military
+	
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			PER = {
+				exists = yes
+			}
+		}
+
+		visible = {
+			has_government = fascism
+			has_completed_focus = GER_persia_puppet
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		cost = 25
+
+		complete_effect = {
+			PER = { country_event = { id = germany_plus.1 days = 1 } }
+			hidden_effect = {
+				PER = {
+					create_country_leader = {
+						name = "Reza Shah Pahlavi"
+						desc = "POLITICS_REZA_SHAH_PAHLAVI_DESC"
+						picture = "Portrait_Iran_Reza_Shah_Pahlavi.dds"
+						expire = "1965.1.1"
+						ideology = gen_nazism
+						traits = {
+						
+						}
+					}
+				}
+			}
+		}
+	}
+
+	GER_transfer_portuguese_colonies = {
+	
+		icon = hol_draw_up_staff_plans
+	
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			MAF = {
+				controls_state = 295
+				controls_state = 770
+				controls_state = 546
+				controls_state = 275
+			}
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_completed_focus = GER_mittelafrika
+		}
+
+		complete_effect = {
+			every_state = {
+				limit = {
+					state = 540
+					state = 796
+					state = 544
+				}
+				CONTROLLER = { country_event = { id = germany_plus.6 days = 1 } }
+			}
 		}
 	}
 	
@@ -1366,6 +2006,197 @@ foreign_politics = {
 		}
 
 	}
+	
+	GER_german_axis_hun = {
+		
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			strength_ratio = { tag = HUN ratio > 3 }
+			NOT = { has_war_with = HUN }
+		}
+
+		visible = {
+			has_government = fascism
+			has_completed_focus = GER_german_controll_of_axis
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		complete_effect = {
+			HUN = { country_event = { id = germany_plus.1 hours = 6 } }
+		}
+	}
+
+	GER_german_axis_rom = {
+		
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			strength_ratio = { tag = ROM ratio > 3 }
+			NOT = { has_war_with = ROM }
+		}
+
+		visible = {
+			has_government = fascism
+			has_completed_focus = GER_german_controll_of_axis
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		complete_effect = {
+			ROM = { country_event = { id = germany_plus.1 hours = 6 } }
+		}
+	}
+
+	GER_german_axis_fin = {
+		
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			strength_ratio = { tag = FIN ratio > 3 }
+			NOT = { has_war_with = FIN }
+		}
+
+		visible = {
+			has_government = fascism
+			has_completed_focus = GER_german_controll_of_axis
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		complete_effect = {
+			FIN = { country_event = { id = germany_plus.1 hours = 6 } }
+		}
+	}
+
+	GER_german_axis_bul = {
+		
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			strength_ratio = { tag = BUL ratio > 3 }
+			NOT = { has_war_with = BUL }
+		}
+
+		visible = {
+			has_government = fascism
+			has_completed_focus = GER_german_controll_of_axis
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		complete_effect = {
+			BUL = { country_event = { id = germany_plus.1 hours = 6 } }
+		}
+	}
+
+	GER_german_axis_spr = {
+		
+		icon = generic_prepare_civil_war
+		
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			if = {
+				limit = {
+					NOT = { has_dlc = "La Resistance" }
+				}
+				SPR = { has_civil_war = no }
+				any_other_country = {
+					original_tag = SPR
+					has_government = fascism
+					NOT = { has_war_with = GER }
+				}
+			}
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				SPA = {
+					exists = yes
+					has_civil_war = no
+					NOT = { has_war_with = GER }
+					NOT = { has_completed_focus = SPA_join_the_allies }
+				}
+			}
+		}
+
+		visible = {
+			has_government = fascism
+			has_completed_focus = GER_german_controll_of_axis
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				SPA = {
+					country_event = { id = germany_plus.1 hours = 6 }
+				}
+			}
+			else = {
+				random_other_country = {
+					limit = {
+						original_tag = SPR
+						has_government = fascism
+					}
+					country_event = { id = germany_plus.1 hours = 6 }
+				}
+			}
+		}
+	}
 }
 
 #Category only allowed for GER
@@ -1476,7 +2307,7 @@ special_projects = {
 	GER_begin_heavy_water_production = {
 		allowed = { 
 			original_tag = GER 
-			has_dlc = "La Resistance"
+		#	has_dlc = "La Resistance"
 		}
 		available = {
 			110 = {
@@ -1989,6 +2820,147 @@ GER_austro_hungarian_empire = {
 				HUN = { country_event = { id = wtt_germany.68 hours = 1 } }
 				AUS = { country_event = { id = wtt_germany.68 hours = 3 } }
 			}
+		}
+	}
+}
+
+form_greater_german_reich_category = {
+	form_greater_german_reich = {
+
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = GER
+			has_dlc = "Waking the Tiger"
+		}
+
+		available = {
+			is_subject = no
+			195 = { is_owned_or_subject_trigger = yes }
+			217 = { is_owned_or_subject_trigger = yes }
+			16 = { is_owned_or_subject_trigger = yes }
+			all_owned_state = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		visible = {
+			AND = {
+				original_tag = GER
+				has_government = fascism
+			}
+			NOT = { has_global_flag = form_greater_german_reich_flag }
+		}
+
+		complete_effect = {
+			set_cosmetic_tag = GER_greater_german_reich
+			set_province_name = { id = 6521 name = "Germania" }
+
+			hidden_effect = {
+				set_province_name = { id = 279 name = "Bromberg" }
+				set_province_name = { id = 3295 name = "Thorn" }
+				set_province_name = { id = 3152 name = "Reval" }
+				set_province_name = { id = 6296 name = "Kauen" }
+				set_province_name = { id = 310 name = "Dünaburg" }
+				set_province_name = { id = 9221 name = "Dorpat" }
+				set_province_name = { id = 3320 name = "Wilna" }
+				set_province_name = { id = 525 name = "Kiew" }
+				set_province_name = { id = 6380 name = "Moskau" }
+
+				86 = { 
+					set_state_name = "Posen"
+					set_province_name = { id = 6558 name = "Posen" }
+					add_core_of = GER
+				}
+
+				762 = { 
+					set_state_name = "Kattowitz"
+					hidden_effect = { set_province_name = { id = 6464 name = "Kattowitz" } }
+					add_core_of = GER
+				}
+
+				98 = { 
+					set_state_name = "Zichenau"
+					set_province_name = { id = 3230 name = "Schröttersburg" }
+					add_dynamic_modifier = { modifier = GER_foreign_state scope = GER }
+					add_core_of = GER
+				}
+
+				87 = { 
+					set_state_name = "Litzmannstadt"
+					hidden_effect = { set_province_name = { id = 9508 name = "Litzmannstadt" } }
+					add_dynamic_modifier = { modifier = GER_foreign_state scope = GER }
+					add_core_of = GER
+				}
+
+				72 = { 
+					set_state_name = "Teschen"
+					add_dynamic_modifier = { modifier = GER_foreign_state scope = GER }
+					add_core_of = GER
+				}
+	
+				97 = { 
+					set_state_name = "Bezirk Bialystok"
+					hidden_effect = { 
+						set_province_name = { id = 11301 name = "Bialystok" }
+						set_province_name = { id = 3254 name = "Sudauen" }
+					}
+					add_dynamic_modifier = { modifier = GER_foreign_state scope = GER }
+					add_core_of = GER
+				}
+
+				set_state_owner = 85
+				set_state_owner = 86
+				set_state_owner = 98
+				set_state_owner = 762
+				set_state_owner = 87
+				set_state_owner = 97
+				set_state_owner = 72
+			}
+			
+			set_global_flag = form_greater_german_reich_flag
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	GER_integrate_switzerland = {
+	
+		icon = ger_reichskommissariats
+		
+		allowed = {
+			original_tag = GER
+		}
+		
+		visible = {
+			has_completed_focus = GER_operation_tannenbaum
+		}
+		
+		available = {
+			151 = {
+				is_fully_controlled_by = GER
+			}
+		}
+
+		highlight_states = {
+			state = 151
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		fire_only_once = yes
+		days_remove = 60
+		cost = 25
+		
+		modifier = {
+			political_power_gain = -0.1
+		}
+		
+		remove_effect = {
+			add_state_core = 151
 		}
 	}
 }

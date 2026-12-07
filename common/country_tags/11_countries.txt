@@ -1,3 +1,5 @@
 WSI = "countries/West Siberia.txt"
 ESI = "countries/East Siberia.txt"
 FAE = "countries/Far Eastern.txt"
+BUR = "countries/Burgundy.txt"
+MAF = "countries/Mittelafrika.txt"

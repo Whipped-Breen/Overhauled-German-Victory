@@ -1,5 +1,4 @@
 ideas = {
-
 	country = {
 		reichskommissariat_slave_labor = {
 		
@@ -9,12 +8,12 @@ ideas = {
 		
 			removal_cost = -1
 
-			picture = GFX_idea_saf_history_of_segregation
+			picture = saf_history_of_segregation
 			
 			modifier = {
-				conscription = -0.5
-				industrial_capacity_factory = 0.3
-				industrial_capacity_dockyard = 0.3
+				conscription = -0.25
+				industrial_capacity_factory = 0.5
+				industrial_capacity_dockyard = 0.5
 			}
 		}
 		reichskommissariat_export_labor = {
@@ -25,10 +24,12 @@ ideas = {
 		
 			removal_cost = -1
 
-			picture = GFX_idea_saf_ossewabrandwag_fascism
+			picture = saf_ossewabrandwag_fascism
 			
 			modifier = {
-				cic_to_overlord_factor = 0.3
+				cic_to_overlord_factor = 0.2
+				consumer_goods_factor = -0.5
+				min_export = 1
 			}
 		}
 		reichskommissariat_german_command = {
@@ -39,12 +40,1013 @@ ideas = {
 		
 			removal_cost = -1
 
-			picture = GFX_idea_saf_ossewabrandwag_fascism
+			picture = generic_manpower_bonus
 			
 			modifier = {
-				master_ideology_drift = 0.5
-				army_org_factor = -0.1
+				master_ideology_drift = 0.2
+				autonomy_gain_trade_factor = -0.5
+				autonomy_gain_warscore_factor = -0.5
 			}
+		}
+		reichskommissariat_mass_deportation = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = saf_history_of_segregation_2
+			
+			modifier = {
+				monthly_population = -0.4
+			}
+		}
+		reichskommissariat_germanization = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = saf_history_of_segregation_2
+			
+			modifier = {
+				stability_weekly_factor = 0.1
+				party_popularity_stability_factor = 0.5
+				weekly_manpower = 0.2
+			}
+		}
+		reichskommissariat_gastarbeitnehmer = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = chi_forced_conscription
+			
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}		
+		reichskommissariat_collaborate_with_local_fascists = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_deal_with_the_devil2
+			
+			modifier = {
+				political_power_factor = 0.15
+			}
+		}
+		reichskommissariat_local_national_socialism = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = tur_coordinated_balkan_armed_forces
+			
+			modifier = {
+				training_time_factor = -0.15
+				master_ideology_drift = 0.2
+				conscription_factor = 0.1
+			}
+		}
+		reichskommissariat_promote_german_language = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = hol_caved_to_the_germans
+			
+			modifier = {
+				war_support_weekly = 0.08
+				political_power_gain = 0.1
+				experience_gain_army_factor = 0.2
+			}
+		}
+		reichskommissariat_german_war_factories = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = hol_caved_to_the_germans
+			
+			modifier = {
+				industry_repair_factor = 0.1
+				mobilization_speed = -0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+		reichskommissariat_local_wehrmacht = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_reserve_divisions
+			
+			equipment_bonus = {
+				infantry_weapons = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				infantry_weapons = {
+					build_cost_ic = -0.08
+					instant = yes
+				}
+			}
+		}
+		reichskommissariat_german_industry = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.2
+			}
+		}
+		reichskommissariat_local_production = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_license_production
+
+			modifier = {
+				ai_license_acceptance = 100
+				license_production_speed = 1
+			}
+		}
+		reichskommissariat_local_research = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_license_production
+
+			modifier = {
+				ai_license_acceptance = 100
+				license_production_speed = 1
+				license_tech_difference_speed = 1
+			}
+		}
+		reichskommissariat_plane_manufacturing = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = FRA_motorized_focus
+			
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.1 
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				CAS_equipment = {
+					build_cost_ic = -0.1 
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				tactical_bomber = {
+					build_cost_ic = -0.1 
+					instant = yes
+				}
+			}
+		}
+
+		BUR_collaborators = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = HUN_secret_rearmament
+			
+			modifier = {
+				army_org_factor = 0.25
+				conscription_factor = 0.05
+			}
+		}
+		BUR_waffen_ss_volunteers = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = german_advisors
+			
+			modifier = {
+				training_time_army_factor = -0.2
+				experience_gain_army_factor = 0.1
+			}
+		}
+		BUR_complete_SS_state = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = german_advisors
+			
+			modifier = {
+				training_time_army_factor = -0.2
+				experience_gain_army_factor = 0.15
+				army_attack_factor = 0.2
+				army_defence_factor = 0.2
+			}
+		}
+		BUR_kriegsmarine = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = FRA_army_of_aggression_focus
+
+			equipment_bonus = {
+				ship_hull_heavy = {
+					build_cost_ic = -0.06 instant = yes
+				}
+				ship_hull_carrier = {
+					build_cost_ic = -0.06 instant = yes
+				}
+				ship_hull_cruiser = {
+					build_cost_ic = -0.06 instant = yes
+				}
+				ship_hull_light = {
+					build_cost_ic = -0.06 instant = yes
+				}	
+				ship_hull_submarine = {
+					build_cost_ic = -0.06 instant = yes
+				}
+			}
+		}
+		BUR_guns_and_equipment = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = ast_volunteer_defence_corps
+			
+			modifier = {
+				army_org_factor = 0.1
+			}
+
+			equipment_bonus = {
+				infantry_weapons = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+				artillery = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+			}
+		}
+		BUR_luftwaffe = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = air_war_plans_division_focus
+			
+			equipment_bonus = {
+				fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				cv_fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				jet_fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				cv_CAS_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				CAS_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				rocket_interceptor_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				tac_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				jet_tac_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				jet_strat_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				heavy_fighter_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				strat_bomber_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				guided_missile_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+			}
+
+			modifier = {
+				air_superiority_efficiency = 0.1
+			}
+		}
+		BUR_germanic_imagrants = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = triumphant_will
+			
+			modifier = {
+				monthly_population = 0.2
+				research_speed_factor = 0.1
+			}
+		}
+
+		MAF_reichskolonialbund = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = eng_service_overseas
+
+			rule = { units_deployed_to_overlord = no }
+
+			modifier = {
+				conscription_factor = -0.5
+				local_resources_factor = 0.4
+				local_supplies = 0.1
+				industrial_capacity_factory = 0.2
+				consumer_goods_factor = -0.5
+			}
+		}
+
+		GER_mittelafrika_construction = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.1
+			}
+		}
+
+		GER_DEN_occupied = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+			
+			rule = {
+				can_join_factions = no 
+				can_create_factions = no
+				can_not_declare_war = yes
+			}
+			
+			modifier = {
+				training_time_army_factor = -1
+			}
+		}
+		GER_SOV_surrender = {
+		
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			removal_cost = -1
+
+			picture = generic_purge
+			
+			modifier = {
+				forced_surrender_limit = -1.0
+			}
+		}
+	}
+
+	political_advisor = {
+
+		BUR_pot = {
+
+			picture = generic_political_advisor_europe_2
+
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { prince_of_terror }
+		}
+
+		BUR_coi = {
+
+			picture = generic_political_advisor_europe_1
+				
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { captain_of_industry }
+		}
+
+		BUR_win = {
+
+			picture = generic_political_advisor_europe_4
+				
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { war_industrialist }
+		}
+
+		BUR_stc = {
+
+			picture = generic_political_advisor_europe_3
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { smooth_talking_charmer }
+		}
+
+		#####
+
+		MAF_pot = {
+
+			picture = generic_political_advisor_europe_2
+
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { prince_of_terror }
+		}
+
+		MAF_coi = {
+
+			picture = generic_political_advisor_europe_1
+				
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { captain_of_industry }
+		}
+
+		MAF_win = {
+
+			picture = generic_political_advisor_europe_4
+				
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { war_industrialist }
+		}
+
+		MAF_stc = {
+
+			picture = generic_political_advisor_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { smooth_talking_charmer }
+		}
+	}
+
+	army_chief = {
+
+		BUR_aco2 = {
+
+			picture = generic_army_europe_4
+			
+			allowed = {
+				original_tag = BUR
+			}		
+			
+			traits = { army_chief_organizational_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		BUR_acd2 = {
+
+			picture = generic_army_europe_1
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { army_chief_defensive_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_aco2 = {
+
+			picture = generic_army_europe_4
+			
+			allowed = {
+				original_tag = MAF
+			}		
+			
+			traits = { army_chief_organizational_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_acd2 = {
+
+			picture = generic_army_europe_1
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { army_chief_defensive_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	air_chief = {
+
+		BUR_acr = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { air_chief_reform_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		BUR_acgs = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { air_chief_ground_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_acr = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { air_chief_reform_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_acgs = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { air_chief_ground_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+	navy_chief = {
+
+		BUR_nccr = {
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = BUR
+			}
+					
+			traits = { navy_chief_commerce_raiding_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		BUR_ncm = {
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = BUR
+			}
+					
+			traits = { navy_chief_maneuver_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_nccr = {
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = MAF
+			}
+					
+			traits = { navy_chief_commerce_raiding_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_ncm = {
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+					
+			traits = { navy_chief_maneuver_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	high_command = {
+
+		BUR_ar = {
+			ledger = army
+			
+			picture = generic_army_europe_5
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { army_regrouping_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		
+		BUR_ai2 = {
+			ledger = army
+
+			picture = generic_army_europe_3
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { army_infantry_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		BUR_aa2 = {
+			ledger = army
+
+			picture = generic_army_europe_2
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { army_armored_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		BUR_acas = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { air_close_air_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		BUR_ncs = {
+			ledger = navy
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			traits = { navy_capital_ship_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_ar = {
+			ledger = army
+			
+			picture = generic_army_europe_5
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { army_regrouping_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		
+		MAF_ai2 = {
+			ledger = army
+
+			picture = generic_army_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { army_infantry_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_aa2 = {
+			ledger = army
+
+			picture = generic_army_europe_2
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { army_armored_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_acas = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { air_close_air_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		MAF_ncs = {
+			ledger = navy
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			traits = { navy_capital_ship_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}	
+
+	theorist = {
+		BUR_mt = {
+			ledger = army
+			
+			picture = generic_army_europe_6
+
+			allowed = {
+				original_tag = BUR
+			}
+			
+			research_bonus = {
+				land_doctrine = 0.10
+			}
+			
+			traits = { military_theorist }
+		}
+		
+		BUR_nt = {
+			ledger = navy
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			research_bonus = {
+				naval_doctrine = 0.10
+			}
+			
+			traits = { naval_theorist }
+		}	
+
+		BUR_awt = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = BUR
+			}
+			
+			research_bonus = {
+				air_doctrine = 0.10
+			}
+			
+			traits = { air_warfare_theorist }
+		}
+
+		MAF_mt = {
+			ledger = army
+			
+			picture = generic_army_europe_6
+
+			allowed = {
+				original_tag = MAF
+			}
+			
+			research_bonus = {
+				land_doctrine = 0.10
+			}
+			
+			traits = { military_theorist }
+		}
+		
+		MAF_nt = {
+			ledger = navy
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			research_bonus = {
+				naval_doctrine = 0.10
+			}
+			
+			traits = { naval_theorist }
+		}	
+
+		MAF_awt = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = MAF
+			}
+			
+			research_bonus = {
+				air_doctrine = 0.10
+			}
+			
+			traits = { air_warfare_theorist }
 		}
 	}
 }

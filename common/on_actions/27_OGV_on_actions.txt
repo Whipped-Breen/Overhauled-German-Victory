@@ -1,0 +1,224 @@
+on_actions = {
+	# country 
+	# ROOT is capitulated country, FROM is winner
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						tag = GER
+						has_completed_focus = GER_form_the_reichskommissariats
+					}
+				}
+				every_country = {
+					limit = {
+						any_owned_state = {
+							OWNER = {
+								has_focus_tree = reichskommissariat_focus
+							}
+						}
+					}
+					set_temp_variable = { country_to_conquer = PREV }
+					every_state = {
+						limit = {
+							OWNER = {
+								has_focus_tree = reichskommissariat_focus
+							}
+						}
+						var:country_to_conquer = {
+							transfer_state = PREV
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						has_cosmetic_tag = SER_reichskommissariat
+						original_tag = SER
+					}
+					if = {
+						limit = {
+							country_exists = YUG
+						}
+						YUG = {
+							annex_country = {
+								target = SER
+							}
+						}
+						SER = {
+							drop_cosmetic_tag = yes
+							set_politics = { ruling_party = neutrality elections_allowed = yes }
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						tag = DEN
+						has_idea = GER_DEN_occupied
+					}
+					DEN = {
+						drop_cosmetic_tag = yes
+						set_politics = { ruling_party = democratic elections_allowed = yes }
+						remove_ideas = GER_DEN_occupied
+						set_country_flag = DEN_free
+
+						add_popularity = { ideology = democratic popularity = 1 }
+						add_popularity = { ideology = neutrality popularity = -1 }
+						add_popularity = { ideology = fascism popularity = -1 }
+						transfer_state = 101
+						transfer_state = 337
+
+						add_ai_strategy = {
+							type = support
+							id = GER
+							value = -200
+						}
+						add_ai_strategy = {
+							type = befriend
+							id = GER
+							value = -200
+						}
+						add_ai_strategy = {
+							type = support
+							id = ENG
+							value = 200
+						}
+						add_ai_strategy = {
+							type = befriend
+							id = ENG
+							value = 200
+						}
+						if = {
+							limit = {
+								ENG = { has_war_with = GER }
+							}
+							DEN = { add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join } }
+							ENG = { add_to_faction = DEN }
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					original_tag = DEN
+					has_country_flag = DEN_free
+				}
+				DEN = { 
+					transfer_state = 101
+					transfer_state = 337
+				}
+			}
+
+			if = {
+				limit = {
+					ROOT = {
+						tag = YUG
+					}
+					FROM = {
+						OR = {
+							tag = GER
+							is_in_faction_with = GER
+						}
+					}
+					GER = { has_government = fascism }
+				}
+				GER = { country_event = germany_plus.13 }
+			}
+		}
+	}
+
+	on_offer_join_faction = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GER
+					FROM = { original_tag = ROM }
+					192 = { is_owned_by = RKU }
+					198 = { is_owned_by = RKU }
+				}
+				ROM = {
+					transfer_state = 192
+					transfer_state = 198
+				}
+				RKU = {
+					remove_state_core = 192
+					remove_state_core = 198
+				}
+			}
+		}
+	}
+
+	on_war = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = ROM
+					has_war_with = SOV
+					is_in_faction_with = GER
+					GER = { has_war_with = SOV }
+					92 = { NOT = { is_owned_by = RKU } }
+					198 = { NOT = { is_owned_by = RKU } }
+				}
+				ROM = {
+					add_state_claim = 192
+					add_state_claim = 198
+					set_state_controller = 192
+					set_state_controller = 198
+				}
+				RKU = {
+					remove_state_core = 192
+					remove_state_core = 198
+				}
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					has_focus_tree = reichskommissariat_focus
+					is_subject_of = GER
+				}
+				every_country = {
+					limit = {
+						has_focus_tree = reichskommissariat_focus
+						is_subject_of = GER
+					}
+					set_temp_variable = { reichskommissariat = this }
+					every_state = {
+						limit = {
+							is_controlled_by = GER
+							is_core_of = reichskommissariat
+						}
+						var:reichskommissariat = {
+							transfer_state = PREV
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					FROM.FROM = { state = 115 }
+					FROM = {
+						original_tag = ITA
+						has_government = fascism
+						is_in_faction_with = GER
+					}
+					ROOT = {
+						OR = {
+							original_tag = ENG
+							is_in_faction_with = ENG
+						}
+					}
+				}
+				ITA = { country_event = OGV_italy.1 }
+			}
+		}
+	}
+}

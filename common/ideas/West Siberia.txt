@@ -1,0 +1,349 @@
+ideas = {
+	# MILITARY
+
+	country = {
+		WSI_refugee = {
+		
+			removal_cost = -1
+
+			picture = prc_the_long_march2
+			
+			modifier = {
+				monthly_population = 0.2
+			}
+		}
+	}
+
+	political_advisor = {
+	
+		WSI_democratic_guy = {
+			
+			picture = generic_political_advisor_europe_1
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { democratic_reformer }
+
+			do_effect = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+			
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		WSI_communist_guy = {
+			
+			picture = generic_political_advisor_europe_3
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { communist_revolutionary }
+
+			do_effect = {
+				NOT = {
+					has_government = communism
+				}
+			}
+			
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		WSI_fascist_guy = {
+			
+			picture = generic_political_advisor_europe_2
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { fascist_demagogue }
+
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			
+			ai_will_do = {
+				factor = 0
+			}
+		}
+
+		WSI_pot = {
+
+			picture = generic_political_advisor_europe_2
+
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { prince_of_terror }
+		}
+
+		WSI_coi = {
+
+			picture = generic_political_advisor_europe_1
+				
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { captain_of_industry }
+		}
+
+		WSI_stc = {
+
+			picture = generic_political_advisor_europe_3
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { smooth_talking_charmer }
+		}
+	}
+
+	army_chief = {
+
+		WSI_aco2 = {
+
+			picture = generic_army_europe_4
+			
+			allowed = {
+				original_tag = WSI
+			}		
+			
+			traits = { army_chief_organizational_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		WSI_acd2 = {
+
+			picture = generic_army_europe_1
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { army_chief_defensive_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	air_chief = {
+
+		WSI_acr = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { air_chief_reform_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		WSI_acgs = {
+
+			picture = generic_air_europe_3
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { air_chief_ground_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+	navy_chief = {
+
+		WSI_nccr = {
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = WSI
+			}
+					
+			traits = { navy_chief_commerce_raiding_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		WSI_ncm = {
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = WSI
+			}
+					
+			traits = { navy_chief_maneuver_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	high_command = {
+
+		WSI_ar = {
+			ledger = army
+			
+			picture = generic_army_europe_5
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { army_regrouping_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+		
+		WSI_ai2 = {
+			ledger = army
+
+			picture = generic_army_europe_3
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { army_infantry_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		WSI_aa2 = {
+			ledger = army
+
+			picture = generic_army_europe_2
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { army_armored_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		WSI_acas = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { air_close_air_support_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		WSI_ncs = {
+			ledger = navy
+
+			picture = generic_navy_europe_2
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			traits = { navy_capital_ship_2 }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}	
+
+	theorist = {
+		WSI_mt = {
+			ledger = army
+			
+			picture = generic_army_europe_6
+
+			allowed = {
+				original_tag = WSI
+			}
+			
+			research_bonus = {
+				land_doctrine = 0.10
+			}
+			
+			traits = { military_theorist }
+		}
+		
+		WSI_nt = {
+			ledger = navy
+
+			picture = generic_navy_europe_3
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			research_bonus = {
+				naval_doctrine = 0.10
+			}
+			
+			traits = { naval_theorist }
+		}	
+
+		WSI_awt = {
+			ledger = air
+
+			picture = generic_air_europe_2
+			
+			allowed = {
+				original_tag = WSI
+			}
+			
+			research_bonus = {
+				air_doctrine = 0.10
+			}
+			
+			traits = { air_warfare_theorist }
+		}
+
+	}
+}
