@@ -1,0 +1,694 @@
+add_namespace = DNO_soviet
+	
+country_event = {
+	id = DNO_soviet.1
+	title = DNO_soviet.1.t
+	desc = DNO_soviet.1.d
+	picture = GFX_report_event_soviet_soldiers
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = SOV
+		has_war_with = GER
+		219 = { is_controlled_by = GER }
+		surrender_progress > 0.7
+		GER = {
+			OR = {
+				is_faction_leader = yes
+				has_government = neutrality
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = collapse_of_ussr
+			news_event = { days = 1 id = DNO_news.1 }
+			SOV = {
+				release = KAZ
+				release = KYR
+				release = TAJ
+				release = TMS
+				release = UZB
+				transfer_state = 407
+				transfer_state = 406
+				329 = { remove_core_of = SOV }
+				655 = { remove_core_of = SOV }
+			}
+			FAE = {
+				644 = { add_core_of = FAE }
+				574 = { add_core_of = FAE }
+				561 = { add_core_of = FAE }
+				574 = { add_core_of = FAE }
+				563 = { add_core_of = FAE }
+				564 = { add_core_of = FAE }
+				566 = { add_core_of = FAE }
+				408 = { add_core_of = FAE }
+				409 = { add_core_of = FAE }
+				560 = { add_core_of = FAE }
+				562 = { add_core_of = FAE }
+				637 = { add_core_of = FAE } 
+			}
+			ESI = {
+				516 = { add_core_of = ESI }
+				577 = { add_core_of = ESI }
+				576 = { add_core_of = ESI }
+				575 = { add_core_of = ESI }
+				567 = { add_core_of = ESI }
+				329 = { add_core_of = ESI }
+				568 = { add_core_of = ESI }
+				569 = { add_core_of = ESI }
+				578 = { add_core_of = ESI }
+				570 = { add_core_of = ESI }
+				40 = { add_core_of = ESI }
+				654 = { add_core_of = ESI }
+				565 = { add_core_of = ESI } 
+			}
+			WSI = { 
+				579 = { add_core_of = WSI }
+				580 = { add_core_of = WSI }
+				653 = { add_core_of = WSI }
+				403 = { add_core_of = WSI }
+				572 = { add_core_of = WSI }
+				583 = { add_core_of = WSI }
+				590 = { add_core_of = WSI }
+				571 = { add_core_of = WSI } 
+			}
+			SOV = { 
+				release = FAE 
+				release = ESI
+				release = WSI 
+			}
+			MAN = {
+				408 = { set_state_name = "Haishenwai" }
+				set_province_name = { id = 957 name = "Haishenwai"}
+				transfer_state = 408
+				transfer_state = 409
+				transfer_state = 657
+				transfer_state = 560
+				408 = { add_core_of = MAN }
+				409 = { add_core_of = MAN }
+				657 = { add_core_of = MAN }
+				560 = { add_core_of = MAN }
+			}
+			MEN = {
+				transfer_state = 330
+				transfer_state = 329
+				621 = { add_core_of = MEN }
+				330 = { add_core_of = MEN }
+				329 = { add_core_of = MEN }
+				set_capital = 330
+			}
+			JAP = {
+				transfer_state = 655
+				transfer_state = 637
+			}
+		}
+	}
+	
+	option = {
+		name = DNO_soviet.1.a
+	}
+}
+country_event = {
+	id = DNO_soviet.2
+	title = DNO_soviet.2.t
+	desc = DNO_soviet.2.desc
+	picture = GFX_report_event_german_reichstag_gathering
+
+	fire_only_once = yes
+
+	trigger = {
+		any_country = {
+			original_tag = SOV
+			has_government = fascism
+			owns_state = 195
+		}
+	}
+
+	option = { #a great idea!
+		name = DNO_soviet.2.a
+		ai_chance = {
+			base = 100
+		}
+		set_province_name = { id = 3151 name = "Ludendorff"}
+		set_global_flag = GER_cities_renamed
+	}
+
+	option = { #rather not
+		name = DNO_soviet.2.b
+		ai_chance = {
+			base = 0
+		}
+		GER = { add_stability = -0.025 }
+	}
+}
+
+country_event = {
+	id = DNO_soviet.3
+	title = DNO_soviet.3.t
+	desc = DNO_soviet.3.desc
+	picture = GFX_report_event_german_reichstag_gathering
+
+	fire_only_once = yes
+
+	trigger = {
+		any_country = {
+			original_tag = UKR
+			has_government = fascism
+			owns_state = 217
+		}
+	}
+
+	option = { #a great idea!
+		name = DNO_soviet.3.a
+		ai_chance = {
+			base = 100
+		}
+		set_province_name = { id = 3529 name = "Hindenburg"}
+		set_global_flag = GER_cities_renamed
+	}
+
+	option = { #rather not
+		name = DNO_soviet.3.b
+		ai_chance = {
+			base = 0
+		}
+		GER = { add_stability = -0.025 }
+	}
+}
+
+add_namespace = DNO_britain
+
+country_event = {
+	id = DNO_britain.1
+	title = DNO_britain.1.t
+	desc = DNO_britain.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+		ENG = { has_war_with = GER }
+		126 = { is_controlled_by = GER }
+		surrender_progress > 0.7
+		NOT = { ENG = { has_completed_focus = ENG_imperial_federation } }
+	}
+
+	option = { 
+		name = DNO_britain.1.a
+		ai_chance = {
+			base = 1
+		}
+		CAN = {
+			every_unit_leader = {
+				set_unit_leader_flag = canadian
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = CAN
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = CAN
+			}
+			add_core_of = ENG
+		}
+		
+	}
+	option = {
+		name = DNO_britain.1.b
+		ai_chance = {
+			base = 0
+		}
+		set_autonomy = { target = CAN autonomy_state = autonomy_free }
+		set_autonomy = { target = AST autonomy_state = autonomy_free }
+		set_autonomy = { target = NZL autonomy_state = autonomy_free }
+		set_autonomy = { target = SAF autonomy_state = autonomy_free }
+		set_autonomy = { target = RAJ autonomy_state = autonomy_free }
+		set_autonomy = { target = MAL autonomy_state = autonomy_free }
+		set_autonomy = { target = INS autonomy_state = autonomy_free }
+		hidden_effect = {
+			CAN = {	white_peace = {	tag = GER } leave_faction = yes }
+			AST = {	white_peace = {	tag = GER } leave_faction = yes }
+			NZL = {	white_peace = {	tag = GER } leave_faction = yes }
+			SAF = {	white_peace = {	tag = GER } leave_faction = yes }
+			RAJ = {	white_peace = {	tag = GER } leave_faction = yes drop_cosmetic_tag = yes }
+			MAL = {	white_peace = {	tag = GER } leave_faction = yes drop_cosmetic_tag = yes }
+			INS = {	white_peace = {	tag = GER } leave_faction = yes drop_cosmetic_tag = yes }
+			every_state = {
+				limit = {
+					OR = {
+						is_owned_and_controlled_by = ENG
+						is_owned_and_controlled_by = HOL
+						is_owned_and_controlled_by = FRA
+					}
+					OR = {
+						is_on_continent = north_america
+						is_on_continent = south_america
+					}
+				}
+				CAN = { transfer_state = PREV }
+			}
+			every_state = {
+				limit = {
+					OR = {
+						is_owned_and_controlled_by = ENG
+						is_owned_and_controlled_by = HOL
+						is_owned_and_controlled_by = FRA
+					}
+					is_on_continent = asia
+				}
+				AST = { transfer_state = PREV }
+			}
+			every_state = {
+				limit = {
+					OR = {
+						is_owned_and_controlled_by = ENG
+						is_owned_and_controlled_by = HOL
+						is_owned_and_controlled_by = FRA
+					}
+					is_on_continent = australia
+				}
+				NZL = { transfer_state = PREV }
+			}
+			RAJ = {
+				transfer_state = 422
+				transfer_state = 281
+				transfer_state = 733
+				transfer_state = 320
+			}
+			GYA = {
+				add_state_core = 309
+				add_state_core = 310
+			}
+			CAN = {
+				create_faction = "ENG_commonwealth_of_nations"
+				add_to_faction = SAF
+				add_to_faction = AST
+				add_to_faction = NZL
+				add_to_faction = RAJ
+				add_to_faction = MAL
+				add_to_faction = INS
+				
+				add_state_core = 696
+				
+				release_autonomy = {
+					target = GYA
+					autonomy_state = autonomy_puppet
+					release_non_owned_controlled = yes
+				}
+			}
+			SAF = {
+				transfer_state = 542
+				transfer_state = 545
+				add_state_core = 542
+				add_state_core = 545
+			}
+			if = {
+				limit = {
+					GER = { has_war_with = DEN }
+				}
+				CAN = { transfer_state = 101 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = DNO_britain.2
+	title = DNO_britain.2.t
+	desc = DNO_britain.2.d
+	picture = GFX_report_event_eng_mosley_march_on_downing_street
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		ENG = { has_full_control_of_state = 276 }
+		any_state = {
+			is_core_of = ENG
+			is_controlled_by = GER
+		}
+	}
+	
+	option = { 
+		name = DNO_britain.2.a
+		ai_chance = {
+			base = 1
+		}
+		custom_effect_tooltip = british_puppet_regime_tooltip
+		hidden_effect = {
+			create_dynamic_country = {
+				original_tag = ENG
+				save_event_target_as = british_reich
+				
+				set_politics = {
+					ruling_party = fascism
+					elections_allowed = no
+				}
+				
+				create_country_leader = {
+					name = "Edward VIII"
+					desc = "POLITICS_EDWARD_EDWARD_DESC"
+					picture = "Portrait_Britain_Edward_VIII.dds"
+					expire = "1965.1.1"
+					ideology = fascism_ideology
+					traits = {
+						autocratic_imperialist
+					}
+				}
+				remove_ideas = { ENG_george_vi }
+				set_capital = 126
+				add_political_power = 1000
+				transfer_state = 126
+				transfer_state = 125
+				transfer_state = 129
+				transfer_state = 128
+				transfer_state = 338
+				transfer_state = 122
+				transfer_state = 123
+				transfer_state = 132
+				transfer_state = 130
+				transfer_state = 131
+				set_state_controller = 121
+				set_state_controller = 133
+				set_state_controller = 136
+				set_state_controller = 120
+				remove_state_core = 119
+				set_cosmetic_tag = ENG_british_reich
+				add_ideas = limited_conscription
+				add_ideas = war_economy
+				load_focus_tree = british_focus
+				ENG = {
+					transfer_units_fraction = {
+						target = event_target:british_reich
+						size = 0.9
+						stockpile_ratio = 0.7
+						army_ratio = 0.7
+						navy_ratio = 0.9
+						air_ratio = 0.5
+					}
+				}
+				GER = {
+					set_autonomy = { target = event_target:british_reich autonomy_state = autonomy_reichsprotectorate }
+					set_state_controller = 127
+				}
+				set_popularities = {
+					democratic = 30
+					fascism = 48
+					neutrality = 22
+					communism = 0
+				}
+			}
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = IRE
+		}
+		if = {
+			limit = {
+				ITA = { has_war_with = ENG }
+				NOT = { SPR = { has_war_with = ENG } }
+			}
+			ITA = {
+				set_state_controller = 118
+				set_state_controller = 116
+				set_state_controller = 183
+			}
+		}
+		if = {
+			limit = {
+				ITA = { has_war_with = ENG }
+				SPR = { has_war_with = ENG }
+			}
+			ITA = {
+				set_state_controller = 116
+				set_state_controller = 183
+			}
+			SPR = {
+				set_state_controller = 118
+			}
+		}
+		set_country_flag = british_reich
+	}
+	option = {
+		name = DNO_britain.2.b
+		ai_chance = {
+			base = 1
+		}
+		custom_effect_tooltip = british_puppet_regime_1tooltip
+		hidden_effect = {
+			create_dynamic_country = {
+				original_tag = ENG
+				save_event_target_as = british_reich
+				
+				set_politics = {
+					ruling_party = fascism
+					elections_allowed = no
+				}
+				
+				create_country_leader = {
+					name = "Edward VIII"
+					desc = "POLITICS_EDWARD_EDWARD_DESC"
+					picture = "Portrait_Britain_Edward_VIII.dds"
+					expire = "1965.1.1"
+					ideology = fascism_ideology
+					traits = {
+						autocratic_imperialist
+					}
+				}
+				remove_ideas = { ENG_george_vi }
+				set_capital = 126
+				add_political_power = 1000
+				transfer_state = 126
+				transfer_state = 125
+				transfer_state = 129
+				transfer_state = 128
+				transfer_state = 338
+				transfer_state = 122
+				transfer_state = 123
+				transfer_state = 132
+				transfer_state = 130
+				transfer_state = 131
+				transfer_state = 121
+				transfer_state = 133
+				transfer_state = 136
+				transfer_state = 120
+				remove_state_core = 119
+				set_cosmetic_tag = ENG_british_reich
+				add_ideas = limited_conscription
+				add_ideas = war_economy
+				load_focus_tree = british_focus
+				ENG = {
+					transfer_units_fraction = {
+						target = event_target:british_reich
+						size = 0.9
+						stockpile_ratio = 0.7
+						army_ratio = 0.7
+						navy_ratio = 0.9
+						air_ratio = 0.5
+					}
+				}
+				GER = {
+					set_autonomy = { target = event_target:british_reich autonomy_state = autonomy_reichsprotectorate }
+					set_state_controller = 127
+				}
+				set_popularities = {
+					democratic = 30
+					fascism = 48
+					neutrality = 22
+					communism = 0
+				}
+			}
+			transfer_state = 121
+			transfer_state = 133
+			transfer_state = 136
+			transfer_state = 120
+			release_autonomy = {
+				target = SCO
+				autonomy_state = autonomy_reichsprotectorate
+			}
+			SCO = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 1500
+					producer = ENG
+				}
+			}
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = IRE
+		}
+		if = {
+			limit = {
+				ITA = { has_war_with = ENG }
+				NOT = { SPR = { has_war_with = ENG } }
+			}
+			ITA = {
+				set_state_controller = 118
+				set_state_controller = 116
+				set_state_controller = 183
+			}
+		}
+		if = {
+			limit = {
+				ITA = { has_war_with = ENG }
+				SPR = { has_war_with = ENG }
+			}
+			ITA = {
+				set_state_controller = 116
+				set_state_controller = 183
+			}
+			SPR = {
+				set_state_controller = 118
+			}
+		}
+		set_country_flag = british_reich
+	}
+	option = { 
+		name = DNO_britain.2.c
+		ai_chance = {
+			base = 0
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = IRE
+		}
+	}
+}
+
+country_event = {
+	id = DNO_britain.3
+	title = DNO_britain.3.t
+	desc = DNO_britain.3.d
+	picture = GFX_report_event_german_troops
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		IRE = { has_capitulated = yes }
+		has_global_flag = british_reich
+	}
+	
+	option = { 
+		name = DNO_britain.3.a
+		ai_chance = {
+			base = 1
+		}
+		IRE = {
+			start_civil_war = { ideology = fascism size = 1 }
+		}
+		random_country = {
+			limit= {
+				original_tag = IRE
+				has_government = fascism
+			}
+			create_country_leader = {
+				name = "Eoin O'Duffy"
+				desc = "POLITICS_EOIN_ODUFFY_DESC"
+				picture = "gfx/leaders/Portrait_Ireland_Duffman.dds"
+				expire = "1965.1.1"
+				ideology = fascism_ideology
+				traits = {
+				
+				}
+			}
+			transfer_state = 113
+			transfer_state = 134
+			transfer_state = 135
+			set_capital = 113
+			add_political_power = 1000
+			set_state_controller = 119
+			set_cosmetic_tag = IRE_irish_reich
+			GER = {
+				set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
+			}
+			hidden_effect = { 
+				add_ideas = limited_conscription
+				add_ideas = war_economy
+			}
+			set_global_flag = irish_reich
+		}
+	}
+	option = { 
+		name = DNO_britain.3.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+add_namespace = DNO_news
+
+news_event = {
+	id = DNO_news.1
+	title = DNO_news.1.t
+	desc = DNO_news.1.desc
+	picture = GFX_news_event_hungarian_soldiers
+	
+	major = yes
+	
+	is_triggered_only = yes
+
+	option = {
+		name = DNO_news.1.a
+		trigger = {
+			NOT = { original_tag = GER }
+			NOT = { original_tag = JAP }
+			NOT = { original_tag = MAN }
+			NOT = { original_tag = MEN }
+			NOT = { original_tag = KAZ }
+			NOT = { original_tag = KYR }
+			NOT = { original_tag = TAJ }
+			NOT = { original_tag = TMS }
+			NOT = { original_tag = UZB }
+			NOT = { original_tag = FAE }
+			NOT = { original_tag = ESI }
+			NOT = { original_tag = WSI }
+		}
+	}
+	option = {
+		name = DNO_news.1.b
+		trigger = { 
+			OR = {
+				original_tag = GER
+				is_in_faction_with = GER
+			}
+		}
+	}
+	option = {
+		name = DNO_news.1.c
+		trigger = { 
+			OR = {
+				original_tag = JAP
+				is_in_faction_with = JAP
+			}
+		}
+	}
+	option = {
+		name = DNO_news.1.d
+		trigger = { 
+			OR = {
+				original_tag = KAZ 
+				original_tag = KYR
+				original_tag = TAJ
+				original_tag = TMS
+				original_tag = UZB
+				original_tag = FAE
+				original_tag = ESI
+				original_tag = WSI
+			}
+		}
+	}
+}

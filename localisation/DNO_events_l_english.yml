@@ -1,0 +1,45 @@
+﻿l_english:
+ DNO_news.1.t:0 "Collapse of the Soviet Union"
+ DNO_news.1.desc:0 "German officials have just announced the surrendering of European Russia too the Wehrmacht, with Siberia and Central Asia breaking off. However, in the east the Japanese and its puppets have seized countrol over the former USSR's territories in the East due to the Red Army having moved its forces to the nations's western front."
+ DNO_news.1.a:0 "One less troublemaker in the world"
+ DNO_news.1.b:0 "Finally"
+ DNO_news.1.c:0 "One step closer to realising East Asia Co-Prosperity"
+ DNO_news.1.d:0 "Time to carve out our own path"
+ 
+ DNO_soviet.2.t:0 "A tale of two cities"
+ DNO_soviet.2.desc:0 "Following the stunning victory of German forces, the time has come to destroy the last vestiges of Bolshevist rule in Europe. Even now, the names of Stalin and Lenin disgrace two major cities in the new German Lebensraum, mocking the soldiers who gave their lives to take them. \n\nThe "Association of Veterans of the Weltkrieg" have presented the government with a suggestion to rectify this horrible state of affairs."
+ DNO_soviet.2.a:0 "Let us honor the heroes of the last war!"
+ DNO_soviet.2.b:0 "What a preposterous suggestion!"
+ 
+ DNO_britain.1.t:0 "Fate of the Empire"
+ DNO_britain.1.d:0 "With the Wehrmacht marching though England's fields the time has come to decide the fate of our empire."
+ DNO_britain.1.a:0 "Continue the war from Canada."
+ DNO_britain.1.b:0 "Surrender the Mothercounty."
+ DNO_britain.1.c:0 "Supersede the Empire."
+ 
+ DNO_britain.2.t:0 "Triumph in Britain"
+ DNO_britain.2.d:0 "Our victory in Britain is complete. The British government has evacuated to Canada, leaving us in control of the mainland. We can now create a puppet regime under Edward VIII, not Mosley, as his dislike of war makes him unsuitable for such a position."
+ DNO_britain.2.a:0 "Establish British puppet state."
+ DNO_britain.2.b:0 "Establish British and Scottish puppet states."
+ DNO_britain.2.c:0 "Rather not."
+ 
+ DNO_britain.3.t:0 "Triumph in Ireland"
+ DNO_britain.3.d:0 "Our victory in Ireland is complete. The Irish  government has fled, leaving us in control of the mainland. We can now create a puppet regime under Irish politician Eoin O'Duffy."
+ DNO_britain.3.a:0 "Establish Irish puppet state."
+ DNO_britain.3.b:0 "Rather not."
+ 
+ DNO_news.1.t:0 "Commonwealth moves to Canada"
+ DNO_news.1.d:0 "With the fall of the British Isles [ENG.GetLeader] has relocated the Empire's government to Ottawa, in order to continue the war from overseas.\n\nYet it remains to be seen whether the shift in power will destabilize the Empire, and keep up the fight after such a loss."
+ DNO_news.1.a:0 "The British are defiant."
+ DNO_news.1.b:0 "We will never surrender!"
+ 
+ DNO_news.2.t:0 "Britain cedes the Empire"
+ DNO_news.2.d:0 "With the fall of the British Isles [ENG.GetLeader] has ceded the British overseas territories to the now former Dominions in order to keep them out of [GER.GetNameDef]'s hands.\n\nYet it remains to be seen whether the new successors to the Empire will be able to remain in tact."
+ DNO_news.2.a:0 "The sun seems to be seting."
+ DNO_news.2.b:0 "A new dawn for the Empire!"
+ 
+ DNO_news.3.t:0 "Armistice of London"
+ DNO_news.3.d:0 "An armistice between the German Reich and the United Kingdom has been signed at Westminster, in Royal Gallery below the large paintings of important moments in British military history.\n\nUnder the terms of the armistice, a British government under King Edward VIII will continue to administer the British mainland."
+ DNO_news.3.a:0 "Disturbing."
+ DNO_news.3.b:0 "Excellent!"
+ DNO_news.3.c:0 "England lives and marches on!"

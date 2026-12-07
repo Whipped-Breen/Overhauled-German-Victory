@@ -1,0 +1,50 @@
+ideas = {
+
+	country = {
+		reichskommissariat_slave_labor = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = GFX_idea_saf_history_of_segregation
+			
+			modifier = {
+				conscription = -0.5
+				industrial_capacity_factory = 0.3
+				industrial_capacity_dockyard = 0.3
+			}
+		}
+		reichskommissariat_export_labor = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = GFX_idea_saf_ossewabrandwag_fascism
+			
+			modifier = {
+				cic_to_overlord_factor = 0.3
+			}
+		}
+		reichskommissariat_german_command = {
+		
+			allowed_civil_war = {
+				has_government = fascism
+			}
+		
+			removal_cost = -1
+
+			picture = GFX_idea_saf_ossewabrandwag_fascism
+			
+			modifier = {
+				master_ideology_drift = 0.5
+				army_org_factor = -0.1
+			}
+		}
+	}
+}

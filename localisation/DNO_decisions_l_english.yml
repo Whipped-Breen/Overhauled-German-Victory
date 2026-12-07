@@ -1,0 +1,13 @@
+﻿l_english:
+ DNO_surrender:0 "Surrender"
+ DNO_peace:0 "Surrender European USSR"
+ soviet_collapse_tooltip:0 "Surrenders the Soviet Union to the Axis Powers"
+ 
+ GER_reichskommissariat_schweden:0 "Reichskommissariat Schweden"
+ GER_reichskommissariat_moskowien:0 "Reichskommissariat Moskowien"
+ GER_reichskommissariat_kaukasus:0 "Reichskommissariat Kaukasus"
+ GER_reichskommissariat_burgund:0 "Order-State of Burgund"
+ GER_rename_cites:0 "Rename Soviet Cites"
+ 
+ british_puppet_regime_tooltip:0 "Creates pro Axis §Y[ENG.GetAdjective]§! puppet regime."
+ british_puppet_regime_1tooltip:0 "Creates pro Axis §Y[ENG.GetAdjective]§! and §Y[SCO.GetAdjective]§! puppet regimes."
